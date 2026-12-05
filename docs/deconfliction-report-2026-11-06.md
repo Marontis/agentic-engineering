@@ -67,3 +67,4 @@
 4. **Single Acceptance Gate (`recursive-improvement.md`) vs. Post-Migration Differential Boundary Gating (`arXiv:2611.08269`)**
    - **Files**: [`rules/agent-evaluation-quality.md`](../rules/agent-evaluation-quality.md) and [`rules/recursive-improvement.md`](../rules/recursive-improvement.md)
    - **Resolution**: Added a `Tension with` note in `agent-evaluation-quality.md` specifying that when applying the single acceptance gate to library/interpreter/database runtime migrations (`A_0 -> A_1`), typical consumer tests (`T`) and repairer self-tests (`S`) suffer `0.278–0.410` false acceptance (`0.990` on hard distractors), so the frozen acceptance gate must include fail-closed blind release-note boundary inputs (`W_3`).
+

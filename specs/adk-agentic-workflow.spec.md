@@ -142,6 +142,7 @@ edges = [
 - [ ] Delivery daemon dispatches `Part(function_response=FunctionResponse(id=call_id, response={...}))`
 - [ ] Verified that completed upstream nodes do not re-execute upon resumption
 - [ ] For **stateful, interactive scientific/CAD/CAE simulation engines** (`minutes–hours` per run coexisting with a live human console, `arXiv:2611.33926`) where full workflow suspension would blind mid-solve diagnostics, pair `2` zero-embedding `BM25`/`browse` manual tools (`< 3%` manual token read) with `5` orthogonal sync/async primitives (`execute_code` parked at a single-timestep `cycle hold`, `execute_task`, lock-free `check_task_status`, post-loop-deferred `interrupt_task`, `list_tasks`) and bidirectional human `console_history` injection ([`shared-console-async-simulation-mcp`](../skills/shared-console-async-simulation-mcp/SKILL.md)).
+- [ ] For **interactive human-steered multi-stage asset/document pipelines** requiring surgical post-hoc edits without downstream graph replay (`WeaveMX`, `arXiv:2611.35783`), bind flat local-alias worker specs via two-tier symbolic-wave + zero-LLM MCP port verification (`weave_verify`/`weave_update` over 7-key `weave.md` manifests), isolate intra-stage waves inside ephemeral per-stage sub-orchestrators (`21.1%` coordination share across `51` workers), and propagate surgical edits via recorded `conversation_id` `send_message` wakeups (`11.3%` uncached cost, `0` new spawns across `6` stages; [`port-contract-manifest-orchestration`](../skills/port-contract-manifest-orchestration/SKILL.md)).
 
 ---
 

@@ -69,3 +69,4 @@ This audit covers the 8 strictly agentic `cs.AI`-only high-tier (`score >= 8.0`)
   - `scale-induced-semantic-shift-vlm-web-agents.md` triggers two informational `copied-stat` pair notices because `SISS-Bench` evaluates `N = 300` cases, producing exact `1/300`-grid percentages (`1.00%`, `4.00%`, `9.00%`, `38.67%`, `51.00%`) that also appear in unrelated `300`-sample benchmarks. Every figure was verified verbatim against `2611.16744` (`Table I`: `9.00%`; `Table II`: `1.00%`, `4.00%`; `Supplementary §III-A`: `38.67%`, `51.00%`) and preserved unmodified per `AGENTS.md`.
 - **`kb_lint.py` Audit**:
   - Running `python -X utf8 scripts/kb_lint.py --base origin/master` across both `bo-praxis/output` and `agentic-engineering` passed with **`0 error(s)`** and **`0` `conflict:` warnings**.
+

@@ -144,9 +144,11 @@ triggers:
 - **Impact triggers**: changes affecting >N files, >N users, or
   >$N in cost
 
-**Scope:** AI-Native SDLC coding and deployment workflows (Claude Academy playbook); practitioner design guidance, not a controlled empirical benchmark.
+**Scope:** AI-Native SDLC coding and deployment workflows (Claude Academy playbook, practitioner design guidance); `MultiVerse` multi-turn cross-service delegation evaluation (`100 MT` + `99 MTIF` validation tasks across `35` simulated services, `12` models x `5` harnesses x `3` runs; `18,000` `MT` attempts against a reticent user simulator, `arXiv:2611.37957`).
 
-> Source: The AI-Native SDLC Playbook (Claude Academy)
+**Evidence**: Even when explicitly instructed in the `MT` system prompt (`arXiv:2611.37957`) to *"ask the user for it instead of guessing"* whenever information is absent from connected apps, agents ended **`29.5%` (`5,311 / 18,000`) of `MT` attempts after `1` turn without consulting the user** (`99/100` audited one-turn attempts asked no substantive question), dropping success from **`50.5%`** (with consultation) to **`4.7%`** (`248/5,311`, of which `68.1%` [`169/248`] passed solely by model-default candidate coincidence). Consultation varied from `47.7%` (`Gemini 3.5 Flash`) to `96.2%` (`GPT 6 Astra`), `Clarification and Assumptions` had a `13%` rubric violation rate across `IF`/`MTIF`, `OpenHands` raised `Claude Opus 4.6`'s unconsulted `MT` rate from `30.3%` to `42.7%` (`-10.7` pp `MT` drop), and `OpenClaw`'s *"Be resourceful before asking"* guidance drove `GPT 5.6 Sol` into `151–159` futile search calls instead of asking the user (see [multiverse-cross-harness-delegation-benchmark](../research-briefs/multiverse-cross-harness-delegation-benchmark.md)).
+
+> Source: The AI-Native SDLC Playbook (Claude Academy); MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses (arXiv:2611.37957)
 
 ### DON'T: Treat agent output as implicit authorization
 

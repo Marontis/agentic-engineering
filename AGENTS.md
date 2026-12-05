@@ -4,15 +4,16 @@ A curated knowledge base of rules, skills, spec templates and research briefs
 for building LLM agent systems, distilled from arXiv papers. It is knowledge,
 not code: the only code is `scripts/kb_lint.py`.
 
-Papers are scanned and ingested with the praxis pipeline in the sibling repo
-`tools/praxis` (skill: `.agents/skills/praxis-batch-ingest/SKILL.md`). This
+This directory is `praxis/output`, the single source of truth for the
+knowledge base. Papers are scanned and ingested with the praxis pipeline one
+level up (skill: `../.agents/skills/praxis-batch-ingest/SKILL.md`). This
 file sets the standard for what lands here.
 
-## Commands
+## Commands (run from this directory)
 - Lint everything: `python scripts/kb_lint.py`
 - Lint a branch before a PR: `python scripts/kb_lint.py --base origin/master`
-- Check a proposed rule against existing ones (in praxis):
-  `python scripts/scrape_arxiv.py check-rule --file entry.md --strict`
+- Check a proposed rule against existing ones:
+  `python ../scripts/scrape_arxiv.py check-rule --file entry.md --strict`
 
 ## Layout
 - `rules/`: always-active DO/DON'T entries. The most load-bearing content.

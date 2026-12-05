@@ -91,6 +91,10 @@ edges = [
 ]
 ```
 
+**Scope:** Google ADK 2 explicit graph workflow edge routing (`Workflow` / `DEFAULT_ROUTE`, Google ADK Codelab Step 5).
+
+Tension with "DO: Override MCP identity and backend-routing parameters from authoritative session state rather than relying on model inputs, hardcoded defaults, or chat history" (agent-sandbox-safety.md): graph orchestrators need an explicit `DEFAULT_ROUTE` error/quarantine branch so unhandled tags never hang, whereas inside parameterized MCP tools (`arXiv:2611.36609`), defaulting an omitted backend selector (`proof_type`) to a live production service (`logistic_accuracy`) silently queries the wrong microservice port (`267` wrong-port `404`s)—resolve omitted tool selectors from authoritative session state or fail closed.
+
 > Source: Google ADK Codelab: Agentic Workflow with ADK (Step 5)
 
 ---
