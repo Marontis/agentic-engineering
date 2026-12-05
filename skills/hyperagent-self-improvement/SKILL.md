@@ -314,6 +314,8 @@ learned elsewhere.
 | DGM-H w/o open-ended exploration | Collapses (p < 0.05) | Archive-based diversity is essential |
 | Both present (DGM-H full) | Sustained improvement | Both components necessary together |
 
+> **Baseline-prompt caveat (`arXiv:2612.06167`, §4.4)**: A `5`-seed reanalysis of public `HyperAgents` on paper review and robotics walking showed that appending `{eval_path}` (the directory of prior generations' patches, scores, and trajectories) plus an explicit unattended RSI objective to the `1`-line starting prompt closed the median joint-score gap between `DGM-H` and fixed-editor `DGM-H w/o self-improve`, while frozen-weight meta-agent evolution primarily reduced completion tokens per edit rather than single-edit quality across reward-spaced archive swaps (see [`waiting-for-godel-editor-advantage-rsi-measurement`](../../research-briefs/waiting-for-godel-editor-advantage-rsi-measurement.md)).
+
 ## Safety Constraints
 
 | Measure | Implementation |

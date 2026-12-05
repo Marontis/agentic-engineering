@@ -141,3 +141,7 @@ Export DPO preference pairs from clause-level || Trust child-process stdout ackn
 
 # Wave 17 (2026-12-03) reviewed non-contradictory pairs:
 Keep reference-trajectory matching diagnostic-only || Trust MCP tool metadata without trace-aware vetting || unrelated scope: keeping reference tool-call sequence matching diagnostic-only in live MCP benchmarks (PhiLiveBench, arXiv:2612.03735) vs registration-time vetting against trace-optimized MCP tool-metadata hijacking (A2M, arXiv:2609.26761)
+
+# Wave 18 (2026-12-04) reviewed non-contradictory pairs:
+Pair pre-fix and submission-order post-fix snapshots || Treat HTTP 200 / success tool return codes || homonym and unrelated scope: benchmarking code-verification agents on pre-fix/post-fix source snapshots (StageGate-RSI, arXiv:2612.06134) vs verifying observable state after HTTP 200 tool return codes (arXiv:2609.15397)
+Pair pre-fix and submission-order post-fix snapshots || Rely on dense semantic embeddings alone || unrelated scope: paired pre/post-fix repository vulnerability verification benchmarks (StageGate-RSI, arXiv:2612.06134) vs execution-verifying dense-embedding code retrieval (ExecRetrieval, arXiv:2609.01865)
