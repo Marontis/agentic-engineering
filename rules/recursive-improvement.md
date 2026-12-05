@@ -1111,7 +1111,7 @@ Tension with "DON'T: Equate episode correctness with utterance trustworthiness i
 
 Scaffolding, multi-turn ideation, and problem decomposition do not benefit all models equally and can cause severe negative transfer on models with uncalibrated reasoning priors or sparse Mixture-of-Experts (MoE) architectures with low active parameter counts. In uncalibrated models, multi-turn deliberation frequently talks the agent out of optimal solutions into flawed, over-engineered approximations.
 
-**Scope:** LiveCodeBench Hard (100 latest problems), GVS5H manager-worker ledger scaffold; dense 27B and GPT-5.6 models vs one sparse-MoE model (Qwen3.6-35B-A3B). Numbers are from paper v1; v2 (21 Sep 2026) revised them (e.g. GPT-5.6-Luna +10.8, GPT-5.6-Terra +7.2).
+**Scope:** LiveCodeBench Hard (100 latest problems), GVS5H manager-worker ledger scaffold; dense 27B and GPT-5.6 models vs one sparse-MoE model (Qwen3.6-35B-A3B). Numbers are from paper v1; v2 (21 Sep 2026) revised them (e.g. GPT-5.6-Luna +10.8, GPT-5.6-Terra +7.2); `PhiLiveBench` (`261` live/hybrid Earth Observation tasks across `10` `MCP` servers in `Google ADK` across `12` `4B–675B` configurations, `arXiv:2612.03735`).
 
 **Evidence**: While a manager-worker ledger scaffold improved Qwen3.8-27B by +23.4 points, GPT-5.6-Luna by +10.6 points and GPT-5.6-Terra by +8.0 points on LiveCodeBench Hard, it degraded Qwen3.6-35B-A3B (3B active parameters) by -1.2 points (16k) and -9.0 points (128k with reasoning off). Its ideation stage actively rejected optimal algorithms (such as Convex Hull Trick DP) as "too complex for Python" and implemented slower, buggy fallbacks. Always benchmark scaffold interventions per model family before deployment.
 
@@ -1121,9 +1121,11 @@ but mostly cut cost (with small success losses) for stronger ones, and
 predefined tools helped weak-bash models while bash-capable models
 worked well with bash only at substantially lower cost.
 
+On `PhiLiveBench` (`261` live/hybrid Earth Observation tasks across `10` `MCP` servers in `Google ADK`, `[0, 2]` scale; `arXiv:2612.03735`), hierarchical `1`-supervisor + `10`-sub-agent delegation flipped sign across matched `24B` dense models—lifting domain-specialized `EVE-Instruct` by **`+51.0%` (`0.361 -> 0.545`, `Sequential Reasoning` `0.443 -> 0.694`, `Cross-agent Synthesis` `0.146 -> 0.401`, though `Numerical` fell `0.273 -> 0.069`)** while **degrading `Mistral-Small-3.2` by `-37.5%` (`0.464 -> 0.290`, `Numerical` `0.295 -> 0.036`)** via premature supervisor termination (`0.59x` call-count ratio vs. `0.90x` single-agent). Across all `12` configurations, **total parameter count** correlated strongly with overall `Meta Score` (**Spearman $\rho = 0.74, p = 0.006$**) whereas **active parameter count** showed no overall association (**$\rho = 0.14, p = 0.67$**), because once above `CypherMAS`'s `3B–5.1B` pure-relay active-parameter cliff, `6.5B–18B`-active MoEs (`Mistral-Small-4` `119B/6.5B` at `0.717`, `DeepSeek-V4-Flash-Vision-Exp-multi` `284B/13B` at `0.856`) leveraged total expert knowledge capacity on `2`-hop `ADK` synthesis (see [`philivebench-live-mcp-earth-observation-agent-benchmark`](../research-briefs/philivebench-live-mcp-earth-observation-agent-benchmark.md)).
+
 See also: skill-system-design.md — "DO: Decouple agent context into file ledgers to prevent runaway reasoning loops" (same paper); multi-agent-coordination.md — "DO: Bound multi-agent routing diameter to two hops and preflight parallel tool-call batching and active-parameter floors before deploying peer relays" (`CypherMAS`, `arXiv:2611.33242`, confirming `Qwen3.6-35B-A3B`'s `3B`-active MoE collapse to `0.07`/`0.00` SR on `Chain`/`Ring` vs. dense `Qwen3.6-27B`'s `0.36`/`0.57`).
 
-> Source: Zero-Shot Self-Orchestration with Ledger-Based Control (arXiv:2608.26480); An Empirical Study of Harness Design for Coding Agents (arXiv:2609.20804)
+> Source: Zero-Shot Self-Orchestration with Ledger-Based Control (arXiv:2608.26480); An Empirical Study of Harness Design for Coding Agents (arXiv:2609.20804); PhiLiveBench: Benchmarking LLMs in Agentic Frameworks for Earth Observation (arXiv:2612.03735)
 
 ---
 
