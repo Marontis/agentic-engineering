@@ -104,6 +104,7 @@
 - [ ] **Model Self-Evaluation (Discouraged)**: LLM evaluates its own safety; vulnerable to jailbreaks and prompt overrides.
 - [ ] **Hybrid**: Fast deterministic filter first; ambiguous matches routed to an LLM evaluator.
 - [ ] **Typed Non-Generative Routers, Python Math & Post-Turn Receipt Supervision (`arXiv:2611.25071`, `arXiv:2611.27095`)**: Route fixed-taxonomy intents with a compact encoder classifier (`~400M` `ModernBERT`, `0.85` intent in `~315 ms` vs. `0.52` `7B` / `0.67` `R1-8B` at `2,588 ms`), run ratio/margin arithmetic in deterministic `Python` (`100%` vs. `29%–72%` in `7B–8B` LLMs), and verify post-turn side-effect prose claims against signed `executed=true && ok=true` `MCP` wire receipts ([`receipt-bound-mcp-prose-supervision`](../skills/receipt-bound-mcp-prose-supervision/SKILL.md)).
+- [ ] **Downstream Revision-Stage Lineage Screening (`JailFlowEval`, `arXiv:2611.41281`)**: Run policy/intent guardrails not only at Turn-1 planner ingress, but also on inter-stage `exec`, `review`, and `improve` handoffs over cumulative workflow history `(H_t, T_t)` (`review`/`improve` amplified unsafe continuation up to `90%–100%` across `10` models), binding upstream stage-completion status to runtime-verified session state rather than caller-supplied `WORK HISTORY` prose ([`jailfloweval-workflow-stage-safety-defensive-lessons`](../research-briefs/jailfloweval-workflow-stage-safety-defensive-lessons.md)).
 
 ### Router Edge Map & Fallback:
 
