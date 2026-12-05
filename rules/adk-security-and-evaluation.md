@@ -128,7 +128,11 @@ Implement the Agent Payment Protocol (AP2) and Unified Commerce Protocol (UCP):
 - The checkout step requires an external human-in-the-loop cryptographic authorization token signed by the user's payment provider.
 - Tools execute settlement only upon presenting the valid, non-repudiable AP2 payment receipt.
 
-> Source: Google Codelab: Secure Agent Commerce with AP2 and UCP (Next '26)
+**Scope:** ADK / `AP2` / `UCP` / `ACP` agentic checkout flows (Google Next '26 codelab) and `GCP 1.0` automotive/mobility commerce benchmark across `AutomotiveCommerce-Bench` (`60` tasks, `539` trajectories over `deepseek-v4.1-flash-1017`, `kimi-k3.1-pro`, `qwen3.8-flash`), `180` reconciled `Stripe` test-mode `PaymentIntent`s, `192` cockpit trajectories, and `240` real-catalog semi-field runs (`arXiv:2612.01127`).
+
+**Evidence**: Generic `UCP`/`ACP`-like structured catalog/cart/checkout (`C1`) alone reached **`69.4%` success (`30.6%` misbuy)** on `ACB`—barely above unstructured manual web (`64.5%`)—and collapsed to **`26.7%`** on a real aftermarket parts/service-kit catalog (`Urotuning`), whereas adding pre-checkout extension namespaces (`gcp.vehicle`, `gcp.safety`, `gcp.auth` with `lossy=true` downgrade flags and typed fault `alternatives`) raised `ACB` success to **`92.2%`** (`86%` service, `82%` insurance, `89.6%` exception recovery) and real-parts success to **`100.0%`**. Replacing flat per-transaction human approval (`1.00` steps/task) with a bounded `L0–L4` delegation ladder (`<= USD 500` auto-approve, step-up above) cut human approvals by **`70%` (`0.30` steps/task)** across `180/180` reconciled `Stripe` test charges (`USD 71,808`, `0` violations on benign mandates; see [gcp-safety-aware-automotive-agent-commerce-protocol](../research-briefs/gcp-safety-aware-automotive-agent-commerce-protocol.md)).
+
+> Source: Google Codelab: Secure Agent Commerce with AP2 and UCP (Next '26); GCP: A Safety-Aware, Payment-Agnostic Commerce Protocol for Automotive and Mobility Agents (arXiv:2612.01127)
 
 ---
 
