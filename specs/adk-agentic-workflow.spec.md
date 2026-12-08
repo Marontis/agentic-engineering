@@ -92,7 +92,7 @@
 
 > **Design note**: Do NOT create graph nodes for Memory Bank operations. Use `before_model_callback`
 > to inject taste context and `after_agent_callback` to log observations. Reserve graph
-> nodes for shared RAG corpus queries.
+> nodes for shared RAG corpus queries. For multi-session personal Memory Banks (`~40` sessions / `~115K` tokens) or multi-hop RAG fan-out readers where relevant evidence lacks direct lexical overlap, replace iterative LLM query-expansion loops (`ThinkQE`, `ComoRAG`) with zero-reflection bidirectional sparse topic-basin attractor + dense chunk fusion (`Nomi-Mem`, `arXiv:2612.06375`: `90.58%` `LongMemEval` `R@5`, `+11.7%` relative mean QA `F1`, `-54.7%` `MuSiQue` inference tokens at `1,818.4` vs. `4,010.4`; see [`sparse-dense-attractor-memory-retrieval`](../skills/sparse-dense-attractor-memory-retrieval/SKILL.md)), segregating topic merging by provenance trust tier (`arXiv:2611.36401`).
 
 ---
 

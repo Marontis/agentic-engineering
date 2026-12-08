@@ -145,3 +145,7 @@ Keep reference-trajectory matching diagnostic-only || Trust MCP tool metadata wi
 # Wave 18 (2026-12-04) reviewed non-contradictory pairs:
 Pair pre-fix and submission-order post-fix snapshots || Treat HTTP 200 / success tool return codes || homonym and unrelated scope: benchmarking code-verification agents on pre-fix/post-fix source snapshots (StageGate-RSI, arXiv:2612.06134) vs verifying observable state after HTTP 200 tool return codes (arXiv:2609.15397)
 Pair pre-fix and submission-order post-fix snapshots || Rely on dense semantic embeddings alone || unrelated scope: paired pre/post-fix repository vulnerability verification benchmarks (StageGate-RSI, arXiv:2612.06134) vs execution-verifying dense-embedding code retrieval (ExecRetrieval, arXiv:2609.01865)
+
+# Wave 19 (2026-12-07) reviewed non-contradictory pairs:
+Bind self-evolved skills and consolidated memory || Gate post-migration code repairs on typical inputs || homonym and unrelated scope: binding self-evolved skills/memory notes to origin policy keys and filtering before retrieval ranking (EvoPrivacy, arXiv:2612.07857) vs behavioral differential testing of post-migration API bindings without LLM-filtered assertions (arXiv:2611.08269)
+Bind self-evolved skills and consolidated memory || Rely on multi-agent consensus, demographic masking || unrelated scope: per-key confinement of self-evolved skills/memory notes across role/purpose contexts (EvoPrivacy, arXiv:2612.07857) vs multi-agent consensus and self-consistency fairness across demographic attributes in clinical triage (arXiv:2611.27042)

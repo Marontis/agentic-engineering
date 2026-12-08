@@ -105,6 +105,7 @@ Each skill should contain:
 - [ ] Token length (for budget planning)
 - [ ] Category/tags
 - [ ] Cross-references to related skills
+- [ ] Origin policy-key scope $C(a) = (r, p, \mathrm{ext}_d)$ minted by the harness from authenticated recipient role, declared purpose, and consent state (`arXiv:2612.07857`)
 
 ### Deduplication strategy:
 
@@ -121,6 +122,7 @@ Each skill should contain:
 - [ ] Embedding similarity (dense retrieval)
 - [ ] BM25 (keyword matching)
 - [ ] Hybrid (dense + sparse)
+- [ ] Bidirectional sparse topic-basin attractor + dense chunk fusion (`Nomi-Mem`, `arXiv:2612.06375`: $T = 3$ spectrally inhibited $\kappa_0(q) > \lambda_{\max}(\mathbf{B}(q))$ semantic+associative settling, stop-gradient dense-to-sparse KL feedback, and `softplus` adaptive gating; [`sparse-dense-attractor-memory-retrieval`](../skills/sparse-dense-attractor-memory-retrieval/SKILL.md))
 - [ ] LLM-based routing (model selects by description)
 - [ ] Graph traversal (follow semantic edges)
 
@@ -274,6 +276,7 @@ Before deploying the skill library, verify:
 - [ ] Cross-task repair memories (`ChipArc`) regex-strip task IDs/paths/literals, enforce strict same-task exclusion across initial and restart trails, retain non-improving attempt records (`60.7%` of cited entries), and budget memory-index prompt tokens ([`verifier-ranked-repair-cross-task-memory`](../skills/verifier-ranked-repair-cross-task-memory/SKILL.md), arXiv:2611.37679); provenance-gated memories never merge `trusted` user statements with `untrusted` external notes (`min(trust)`/`min(TTL)` downgrades cost `11–16 pp` clean completion) and attach document `source_id`s to model-written notes ([`provenance-gated-agent-memory-cost-and-lifecycle`](../research-briefs/provenance-gated-agent-memory-cost-and-lifecycle.md), arXiv:2611.36401); compacted scientific timelines maintain revisable `MERGED` / `REVISED` / `ACTIVE` tags ([`cytocoscientist-within-task-biological-rsi`](../research-briefs/cytocoscientist-within-task-biological-rsi.md), arXiv:2611.37495); and zero-code Markdown workflow specs separate run-local preferences ($C_{\mathrm{taste}}$) from audited systemic edits ($C_{\mathrm{sys}}$) ([`port-contract-manifest-orchestration`](../skills/port-contract-manifest-orchestration/SKILL.md), arXiv:2611.35783)
 - [ ] Amortized KV-cache compaction of trusted procedural `SKILL.md` prompts (`Anchor`) keeps low-weight document-reconstruction anchoring ($\mu = 0.2$, $\alpha = 3$ identifier upweighting, `NoPE` hidden-state pooling) active during Stage-2 forward-KL distillation, pairs compacted procedural prefixes with verbatim API schemas (`12.6%` tokens lifting `Call-F1` `0.497 -> 0.565`), and avoids compacting code-dense software skills (`-0.049` to `-0.321` `SWE-Skills-Bench` drop; [`anchor-procedural-skill-kv-compaction-and-domainbench`](../research-briefs/anchor-procedural-skill-kv-compaction-and-domainbench.md), arXiv:2612.02283)
 - [ ] Correction-distilled skill libraries (`SC2SE`) enforce itemwise solver-role calibration (`\mathcal{A}_{\mathrm{cal}}`) **both before and after** library merging (`+7.1 pp` initial, `+3.5 pp` post-correction lift), cap cross-dataset packs (`<= 30` skills / `<= 8,000` tokens), keep runtime stepwise verifiers unconditioned on evolved skills, and gate multi-round retention via validation rollback + the acceptance gate (`preventing Update-4 70.0% -> 53.3% regression`; [`role-calibrated-correction-skill-distillation`](../skills/role-calibrated-correction-skill-distillation/SKILL.md), arXiv:2612.03069)
+- [ ] Multi-role self-evolved skills and consolidated memory notes (`EvoPrivacy`) partition consolidation per canonical `(role, purpose, consent)` key ($C(a) = \bigcap_{b \in P(a)} C(b)$), filter ineligible artifacts **before** top-$k$ ranking with zero unfiltered fallback or total-library-size side channel, and pass byte-identical out-of-support prompt-equality + pre-deletion selection-invariance conformance tests (`7/7` selector faults caught, `0/3,672` out-of-support drift; [`policy-key-bound-artifact-confinement`](../skills/policy-key-bound-artifact-confinement/SKILL.md), arXiv:2612.07857); multi-session/multi-hop memory retrieval (`Nomi-Mem`) pairs $T = 3$ spectrally inhibited topic-basin settling with `softplus` adaptive sparse–dense gating (`> 20` pp `2Wiki` `R@5` loss under a fixed scalar weight; `-13.58` to `-24.15` pp multi-hop `R@5` loss without `SA`) while restricting LLM topic merging within matching provenance tiers ([`sparse-dense-attractor-memory-retrieval`](../skills/sparse-dense-attractor-memory-retrieval/SKILL.md), arXiv:2612.06375)
 - [ ] Every admitted or updated skill passed the acceptance gate (δ margin; strict security testbed)
 - [ ] The system works correctly with zero skills (graceful degradation)
 
@@ -300,3 +303,5 @@ Before deploying the skill library, verify:
 - Ask, Forget, Repair (Provenance-Gated Agent Memory Consolidation): arXiv:2611.36401
 - Anchor (Amortized KV-Cache Compaction for Procedural Skills & DomainBench): arXiv:2612.02283
 - SC2SE (From Self-Correction to Self-Evolution: Role-Calibrated Skill Distillation): arXiv:2612.03069
+- EvoPrivacy (Policy-Key-Bound Confinement for Self-Evolved Skills & Notes): arXiv:2612.07857
+- Nomi-Mem (Hippocampus-Neocortex Sparse-Dense Memory Self-Organization): arXiv:2612.06375

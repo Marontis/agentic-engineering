@@ -88,8 +88,9 @@
 - [ ] **Typed UI Component Props (Zero Raw HTML/Markdown Injection)**:
   - Never render raw LLM or MCP strings via `dangerouslySetInnerHTML` or unsanitized Markdown/iframe links.
   - Stream structured, Zod-validated data objects from the BFF into typed React components (`Generative UI`), and bind critical numbers/citations directly to verified tool-return receipts (`MCPHallu`, `arXiv:2611.07689`) rather than letting the LLM re-transcribe tables from memory.
-- [ ] **End-to-End UI-to-State Dataflow Verification (`FlowCheck`, `arXiv:2608.28880`)**:
+- [ ] **End-to-End UI-to-State Dataflow Verification (`FlowCheck`, `arXiv:2608.28880`; `Signals of Need`, `arXiv:2612.06954`)**:
   - Verify that every interactive UI form, toggle, or action button in the Next.js frontend is wired to a real, schema-validated Server Action / API route and persists to the expected backend state (preventing "vibe-coded" dead UI controls).
+  - Decouple pending backend database write checklists from conversational response pacing in the BFF/harness state ledger: when public-facing service agents slow down or adapt pacing (`"one step at a time"`) after users disclose accessibility, cognitive, literacy, or hardship barriers, exact database mutation completion otherwise drops **`-12.8` to `-21.6` pp** (`78.4% -> 56.8%` on `Claude Sonnet 4.6` despite `95.5%–99.3%` signal recognition; [`signals-of-need-support-adaptation-agent-benchmark`](../research-briefs/signals-of-need-support-adaptation-agent-benchmark.md)).
 
 ---
 
