@@ -231,17 +231,15 @@ into Agent B). This loses provenance, execution context, and semantic
 constraints. Design direct agent-to-agent communication channels with
 human oversight, not human intermediation.
 
-**Scope:** Cross-agent and human–tool–agent collaboration design (The Civilization Framework Embassy Protocol architecture, arXiv:2609.03425; plus interactive human–agent shared-console simulation trials in `itasca-mcp`, arXiv:2611.33926).
+**Scope:** Cross-agent and human–tool–agent collaboration design (The Civilization Framework Embassy Protocol architecture, arXiv:2609.03425; interactive human–agent shared-console simulation trials in `itasca-mcp`, arXiv:2611.33926; cross-organizational consent-gated `ECMA-430–433` `NLIP` spatial workbench connecting `9` travel/finance/concierge agents across `HTTPS`, `WebSocket`, `JSONPath` REST gateway, and unmodified `nlip_server 0.1.3` across `11` protocol/security unit tests, `20` concurrent sessions on Apple M5 Pro, and `100`-node React Flow canvas benchmarks, arXiv:2612.09034).
 
-**Evidence**: the "human as transport layer" anti-pattern is the
-primary failure mode in multi-agent collaboration. The Civilization
-Framework's Embassy Protocol eliminates this by providing asynchronous
-store-and-forward messaging between agent systems under sovereign
-policy constraints.
+**Evidence**:
+- The "human as transport layer" anti-pattern is the primary failure mode in multi-agent collaboration. The Civilization Framework's Embassy Protocol eliminates this by providing asynchronous store-and-forward messaging between agent systems under sovereign policy constraints (`arXiv:2609.03425`).
+- Replacing manual user copy-paste across `9` external vendor portals with format-typed wires and a field-level transfer consent gate (`Verbind`, `arXiv:2612.09034`) projects only user-approved receipt fields (`ask`/`allow`/`deny` over identity, GPS location, and file attachments), verifies an unchanged **`SHA-256` message digest** between user approval and dispatch (`Allow Once And Send`), and **suppresses automatic transport retries on dropped vendor connections** so non-idempotent external actions (bookings, insurance claims, virtual cards) are never duplicated—achieving **`698.0 ms` `p95` queue-to-dispatch latency** across `20` concurrent sessions (`vs. 12.0 ms` direct loopback `HTTP`; `948.0 ms` provisioning-to-first-result, plus `1–3 s` if control and execution planes span cloud regions) and **`16.8 ms` `p95` frame time** on a `100`-node spatial canvas (`14/14` live `HTTPS` + `WebSocket` packets schema-valid; see [verbind-nlip-consent-gated-spatial-client](../research-briefs/verbind-nlip-consent-gated-spatial-client.md)).
 
 See also: skill-system-design.md — "DO: Pair progressive BM25 manual tools with five orthogonal sync-async execution primitives, step-atomic cycle holds, and console-history injection for live stateful engines" (`arXiv:2611.33926`, replacing manual human copy-paste relaying between a solver GUI and an external chatbot with shared-process `console history` injection so the agent detects unannounced human `model restore` actions automatically).
 
-> Source: The Civilization Framework (arXiv:2609.03425)
+> Source: The Civilization Framework (arXiv:2609.03425); Verbind: A Universal Spatial Client and Consent-Gated Runtime for ECMA-430 NLIP Agents (arXiv:2612.09034)
 
 ---
 

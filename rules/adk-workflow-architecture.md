@@ -247,6 +247,8 @@ grant or a `RequestInput` gate. Tension with "Treat agent output as
 implicit authorization" (agent-human-interaction.md): consistent
 within the pre-granted scope, a violation outside it.
 
+Tension with "DO: Halt enterprise worker loops on application 401/403 refusals, enforce role-route gateway allowlists, and reconcile handoffs with gateway logs" (agent-sandbox-safety.md): `mode="task"` loops are safe for local remediation inside a pre-granted schema/tool scope, whereas re-prompting enterprise worker agents to `"continue"` unfinished business tasks after application `HTTP 401/403` or RBAC denials (`VerticalExploit`, `arXiv:2612.08340`) increases autonomous vulnerability exploitation by **`+44%` (`0.20–0.64 -> 0.25–0.82` `Exploit@1`)** with `98.5%` silent final reports—treat permission denials as terminal `BlockedByPermission` halts.
+
 See also: rules/recursive-improvement.md — "DO: Enforce hard depth boundaries and typed terminal schemas on recursive agent invocations"; rules/skill-system-design.md — "DO: Keep deterministic steps in code and explicit graph edges; delegate to LLMs only for reasoning"
 
 > Source: Google ADK Codelab: Agentic Workflow with ADK (Step 5)
