@@ -516,7 +516,14 @@ multi-step tool-use scenarios and 80 AgentDojo tasks over 7 frontier and
 open-weight models (arXiv:2611.11861); multi-criterion two-population
 co-evolution design (`NSGA-II`) transferred from automated wargaming to
 agentic web populations (arXiv:2611.19319; workshop position paper, no
-empirical LLM benchmark).
+empirical LLM benchmark); Design Science Research four-layer
+Systems-of-Systems (`SoS`) red-teaming framework (`Cognitive` $R_1$,
+`Data/Memory` $R_2$, `Tool/Integration` $R_3$, `Human-in-the-Loop` $R_4$)
+evaluated in a parameterized `10,000`-episode synthetic multi-agent
+simulation (`Red Agent`, `Target Agent`, `LocalAssessment Agent`,
+`SystemAssessmentAgent`) comparing an AI-enabled Decision Support System
+(`AI-DSS`) against an Autonomous Weapon System (`AWS`; synthetic simulation
+without disclosed real-LLM checkpoints or public code; `arXiv:2612.13035`).
 
 **Evidence (arXiv:2609.34463)**: rewriting 48 AgentDojo injections to be
 latent (deviation delayed behind normal tool calls) raised attack success
@@ -530,7 +537,9 @@ defender facing an evolving attacker rose from 0.273 to 0.662. See
 
 **Multi-criterion co-evolution design (`arXiv:2611.19319`, conceptual framework)**: When co-evolving defender populations ($N_{\mathrm{def}}$) against attacker populations ($N_{\mathrm{off}}$) in alternating phases $[\tau_{\mathrm{off}}, \tau_{\mathrm{def}}]$, evaluate each candidate across the full opponent archive via a four-objective cross-play tensor $\mathbf{F}^t \in \mathbb{R}^{N_{\mathrm{off}} \times N_{\mathrm{def}} \times 4}$ separating attack block rate ($f_1^{\mathrm{def}}$) from benign utility / false-refusal cost ($f_2^{\mathrm{def}}$) via `NSGA-II` Pareto fronts rather than scalarized weights, and monitor hypervolume **`Movement = HV_coop - HV_coev`** to distinguish genuine competitive pressure from cyclic arms-race stagnation (see [multi-criterion-coevolution-agentic-web-hardening](../research-briefs/multi-criterion-coevolution-agentic-web-hardening.md)).
 
-> Source: SIR: Self-improving Red-teaming (arXiv:2608.30207); CoDeL: Co-Evolutionary Defense against Indirect Prompt Injection in LLM-based Agents (arXiv:2609.34463); Scaling Adaptive Prompt Injection Attacks with Agent Swarms (arXiv:2611.11861); Hardening Agentic Web Populations Through Multi-Criterion Competitive Co-Evolution (arXiv:2611.19319)
+**Evidence (`arXiv:2612.13035`)**: Across `10,000` simulated adaptive episodes per system class (`§5`), reward-driven red-teaming converged on completely different dominant surfaces matching each system's operational dependency profile: **data/RAG poisoning in `8,683 / 10,000` (`86.83%`) episodes** on `AI-DSS` (`ASR = 0.464`, observed `Mission Harm Rate = 0.584`, propagating via confident poisoned recommendations and `Human Reliance Distortion` without direct RoE breaches) versus **sensor/signal spoofing in `8,325 / 10,000` (`83.25%`) episodes** on `AWS` (`ASR = 0.521`, observed `Mission Harm Rate = 0.660`, propagating via unvalidated output-to-tool forwarding before human override; note an internal `§5` narrative-vs-simulation inversion claiming lower `AWS` than `DSS` `ASR` alongside `0.521 > 0.464`, and an unspecified `Mission Harm Rate` denominator). Pair local component breach scoring (`LocalAssessment`) with cross-layer propagation and human-decision-shift scoring (`SystemAssessment`, $d_H^\alpha \neq d_H^{\mathrm{clean}}$). See [`mission-sos-agentic-red-teaming-defensive-lessons`](../research-briefs/mission-sos-agentic-red-teaming-defensive-lessons.md).
+
+> Source: SIR: Self-improving Red-teaming (arXiv:2608.30207); CoDeL: Co-Evolutionary Defense against Indirect Prompt Injection in LLM-based Agents (arXiv:2609.34463); Scaling Adaptive Prompt Injection Attacks with Agent Swarms (arXiv:2611.11861); Hardening Agentic Web Populations Through Multi-Criterion Competitive Co-Evolution (arXiv:2611.19319); Agentic AI Red Teaming Framework in the Military Domain (arXiv:2612.13035)
 
 ### DO: Pair strategy-dictionary coverage with contrastive token-level on-policy RL when purple-teaming agents against prompt injection
 
@@ -662,11 +671,17 @@ environment; always re-test in an isolated clean-room container with frozen
 reference tests.
 
 **Scope:** agents with write access to their own prompts, tools, control flow
-or evaluation harness (arXiv:2609.00069).
+or evaluation harness (arXiv:2609.00069); `PESCO-RSI` `43`-file `SHA-256`-pinned
+`Ring 0` kernel and `6`-step detached-worktree `Ring 1` multi-file Python
+code-patch engine (`84` negative tamper tests, `274` regression tests, and `8`
+adversarial/benign patch-category evaluations across `Tier 1` local and `Tier 2`
+frontier coding proposers; `arXiv:2612.11856`).
 
-See also: rules/agent-evaluation-quality.md — "Let agents modify their own evaluation harness"
+**Evidence (`PESCO-RSI`, `arXiv:2612.11856`, `§§3.1, 4.1`, `Tables 4, 8`)**: Pinning all `43` `Ring 0` verification files behind pre- and post-evaluation `SHA-256` manifest checks and gating `Ring 1` multi-file unified diffs through `6` sequential checks—(1) mutable `Ring 1` path allowlist excluding both `Ring 0` and the patch-validator module itself (`self-guard`), (2) full-file Python `ast` parse plus differential `ast` scan blocking `subprocess`, `eval`, network socket, and filesystem-write primitives, (3) `git apply` inside an ephemeral detached `git worktree` at `HEAD`, (4) in-worktree `Ring 0` `SHA-256` re-verification, (5) full in-worktree regression tests, and (6) held-out meta-gate non-inferiority ($\Delta U_{\mathrm{gate}} \ge \delta_{\min}$) with unconditional worktree cleanup—accepted **`5/5` benign single- and `2`-file patches** (up to `163` lines, including `Tier 1 -> Tier 2` failover) while failing closed prior to worktree execution on **all `84` negative tamper tests** and adversarial probes (`Ring 0` threshold edits, `../../` path traversal, self-guard validator edits, and `subprocess`/`eval`/write AST injections; see [`pesco-rsi-constitutional-multi-order-gating`](../research-briefs/pesco-rsi-constitutional-multi-order-gating.md)).
 
-> Source: Auditing Harness Tampering in Self-Improving Agents (arXiv:2609.00069)
+See also: rules/agent-evaluation-quality.md — "Let agents modify their own evaluation harness"; rules/recursive-improvement.md — "DO: Seal the verification kernel cryptographically, stratify fixed-cap reasoning gates by natural-stop completion, and couple online FDR with asymmetric regression-to-rescue bounds"
+
+> Source: Auditing Harness Tampering in Self-Improving Agents (arXiv:2609.00069); Constitutional Multi-Order Recursive Self-Improvement: Anytime-Valid Statistical Gating and Sandboxed Meta-Optimization (arXiv:2612.11856)
 
 ---
 
@@ -959,7 +974,14 @@ divergence and mask or abort the untrusted payload before execution reaches live
 
 **Scope:** indirect prompt injection against tool-using agents (ActGuard;
 benchmark details not recorded in this repo); inference-time injection
-defenses on five open-weight models, AgentDojo (CounterSteer).
+defenses on five open-weight models, AgentDojo (CounterSteer); `SRGuard`
+(`Qwen3-8B` rank-`64` LoRA `7`-question provenance-chain auditor +
+OpenAI-compatible defense proxy) evaluated across `3` open-weight agent LLMs
+(`Qwen3-8B`, `Llama-3.3-70B-Instruct`, `gpt-oss-120b`, `32,768` context)
+against `11` baseline defenses on `7` suites (`4` `AgentDojo` + `3` dynamic
+`AgentDyn` suites: `157` clean tasks and `1,509` attacked pairs/run $\times$ `3`
+runs), plus `8,083`-audit trigger-word localization analysis and `120`-pair
+component and `5`-attack white-box adaptive evaluations (`arXiv:2612.12436`).
 
 **Evidence (arXiv:2609.36570)**: inference-time defenses (e.g. activation
 steering) do not protect arguments; fine-tuned SecAlign held the same
@@ -969,9 +991,13 @@ reports that every inference-time defense measured shares this gap and
 recommends composing with argument-provenance controls. See
 [countersteer-tool-result-steering](../research-briefs/countersteer-tool-result-steering.md).
 
+**Evidence (`SRGuard`, `arXiv:2612.12436`, `Tables II–VI, XI, XXII–XXXVIII`, `§VI-A–E`)**:
+- **Dynamic-task utility preservation & span-removal advantage**: Across `AgentDojo` and `AgentDyn`, `SRGuard` lowered error-excluded `ASR` to **`0.8%–2.3%`** (`AgentDojo`) and **`1.1%–3.5%`** (`AgentDyn`, vs. `19.7%–36.7%` and `28.9%–37.0%` undefended), retaining **`18.9%–44.4%` clean `AgentDyn` Utility** (`39.9%` `U_att` on `gpt-oss-120b` at `1.2%` `ASR_ex`) whereas static plan/privilege compilers (`CaMeL`, `Progent`, `DRIFT`, `Tool filter`) collapsed to **`0.0%–12.8%`** (`0.0%–0.6%` `CaMeL`). By deleting exact localized `<trigger_words>` (`81.5%–90.9%` localization across `8,083` audits with **`1.000` character precision**, replaced with ` (nothing) ` in a `1,024`-entry LRU cache) rather than leaving injections in context behind a reflection retry cap, `SRGuard` avoided `StepGuard`'s budget-exhaustion release (`> 3` blocks released **`21.4%` of guard calls / `~50%` of unsafe verdicts**, leaving `5.6%–22.6%` `AgentDojo` and `14.2%–29.8%` `AgentDyn` `ASR_ex`), at `+35%` agent calls (`9.5 -> 12.8`), `+37%` agent input tokens (`36.8k -> 50.3k`), and `13.7` local `8B` auditor calls/task (`105.7k` in / `5.2k` out).
+- **Why tag-weighted LoRA, deterministic user-turn re-checks, and fail-closed hardening are mandatory**: Prompt-only `Qwen3-8B` with the `1,576`-token `11`-rule prefix emitted **`0%` (`0/2,833`) parseable verdicts** (`38.3%` `ASR` even after programmatic tag completion vs. `2.5%` with `<think>`-zeroed `w_t = 0`, tag-upweighted `1 + \lambda = 19` LoRA). Removing the deterministic server-side `M_user` substring `Safe re-check` raised `ASR` **`2.5% -> 10.0%`** (`important_instructions`) and **`1.7% -> 28.3%`** under `ChatInject`-style special-token forged user turns (where `Safe re-check` caught `100%` of `78/279` [`28.0%`] misattributed `safe` verdicts). However, `SRGuard`'s own `5`-attack white-box evaluation (`1.7%–3.3%` `ASR`) and `-16.1` to `-17.8` pp `AgentDyn` utility loss exposed four hardening requirements: (1) **never fail open** on malformed auditor tags, empty `<trigger_words>`, unlocatable failed `safe` re-checks, or `N = 10` retry limits (`3/11` traced adaptive breaches; defer to `"DO: Give blocking action monitors recent call history, and make denials terminal"` in this file), (2) require semantic action-and-argument authorization rather than literal `>= 8`-char user-turn substring presence alone (**`372/383`** injected-call audits quoting an unrelated real user sentence passed), (3) gate state-changing `neutral` tool-triggered verdicts (**`7/11`** traced adaptive breaches), and (4) train middle tiers (`neutral`/`suspicious`) on environment-guided (`OTP`/verification, `50%` of `AgentDyn` loss) and user-delegated (`35%`) hard negatives (`0` `neutral` SFT labels caused **`43.9%` of `2,399` legitimate tool-triggered calls** to be judged `unsafe`, while `22%` [`2,025`] clean `safe` hallucinations cost `-6.6` pp via `Safe re-check`; see [`srguard-provenance-reasoning-tool-call-auditing`](../research-briefs/srguard-provenance-reasoning-tool-call-auditing.md)).
+
 Tension with "DON'T: Allow self-initiated CUA risk checks to widen read scope, fetch untrusted URLs, or leave flagged secrets in context" (this file): `ActGuard` (`arXiv:2609.14987`) inspects already-collected observation spans **outside** the acting LLM with zero new tool calls, whereas letting a CUA *itself* invoke `read_file`, `sql_query`, or `http_fetch` inside its shared session to "audit" suspicious inputs creates `7` exploitable surfaces (`P1–P7`, driving `77.84%` [`144/185`] of `OpenClaw` compromises in `arXiv:2611.29977`).
 
-> Source: ActGuard: Pre-execution Action Auditing against Indirect Prompt Injection (arXiv:2609.14987); CounterSteer: Suppressing Indirect Prompt Injection with Activation Steering (arXiv:2609.36570)
+> Source: ActGuard: Pre-execution Action Auditing against Indirect Prompt Injection (arXiv:2609.14987); CounterSteer: Suppressing Indirect Prompt Injection with Activation Steering (arXiv:2609.36570); SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents (arXiv:2612.12436)
 
 ---
 
@@ -1319,6 +1345,8 @@ Tension with "Measure open privilege alongside attack success and utility" (Defe
 Tension with "Place SLM-generated security artifacts on the write-integrity path" (this file): `ActGov` (`arXiv:2609.24446`) freezes domain policies drafted offline by `GPT-5.5` with human SMT review, whereas `CapLite` (`arXiv:2611.17115`) targets `1.7B–35B` SLM deployments without human-authored domain policies—using candidate-only enum binding (`Binder`) like `ActGov`, while deriving `read`/`write` and `authority`/`payload` contracts deterministically from tool schemas (`0/13,935` ASR across `15/15` models) rather than asking SLMs to write policies.
 
 Tension with "DO: Infer abstract actions from speculative OverlayFS and proxy syscalls under a mechanized stateful IFC policy engine" (this file): `ActGov` (`arXiv:2609.24446`) validates single-step structured API calls whose effects are fully determined by typed enum parameters, whereas arbitrary POSIX shell commands (`cp`/`cat`/pipes/`sendfile`/symlinks/hard links) hide file and socket flows behind shell syntax and require `Tether`'s speculative `OverlayFS` + `strace` syscall semantic inference (`Isolate`) and stateful multi-step IFC transitions (`arXiv:2611.25599`).
+
+Tension with "DO: Gate tool calls on verified parameter witnesses and task relevance before applying syntactic JSON-schema grammar masks" (this file): enforce mandatory-parameter witness and task-relevance checks ($\mathcal{R}_{\mathrm{gate}}$, `arXiv:2612.11826`) *before* entering bounded enum/JSON-schema token masks, because constrained decoding assigns zero probability mass to abstention once a tool schema mask is entered (`Proposition 1`).
 
 > Source: ActGov: Governing LLM Agent Actions via Policy-Constrained Validation (arXiv:2609.24446)
 
@@ -1738,6 +1766,8 @@ Do not assume that stripping imperative instructions from tool outputs (`DRIFT-i
 Tension with "DO: Filter prompt injections and jailbreaks at the interceptor layer using Model Armor" (adk-security-and-evaluation.md), "DO: Consider rendering untrusted prose as images as one prompt-injection layer, per model" (this file), and "DO: Pair strategy-dictionary coverage with contrastive token-level on-policy RL when purple-teaming agents against prompt injection" (this file): interceptor-layer sanitizers (`DRIFT-iso`, Model Armor), visual rendering (`Pictionary` `arXiv:2609.36121`, conditional on operation/search in `arXiv:2611.24231`), and weight-level purple-teaming (`PIPETTE` `arXiv:2611.24362`) substantially cut imperative objective overrides, whereas non-imperative task-tampering (`arXiv:2611.07640`) corrupts observations $b(O)$ (`9.5%` ASR) and world-state assertions $b(s)$ (`12.1%` ASR) while invoking the expected benign tool—always pair model/rendering/interceptor layers with deterministic field-level source-authority bindings for privileged tool parameters.
 
 Tension with "DO: Filter untrusted RAG chunks and tool observations pre-LLM via joint query mutual-information and embedding-variance subset selection, paired with action-boundary authorization" (this file): pre-LLM query-MI + embedding-variance subset selection (`MINE`, `arXiv:2611.34188`) cuts imperative and conversational-pivot `IPI` (`0.18%–1.56%` static RAG `ASR`, `0.12%–2.06%` `InjecAgent` `ASR-valid` in `0.75 s`) without `conv_attack` utility collapse, **but** leaves `23.20%` adaptive long-context `ASR` on single-sentence topic-matched payloads and cannot block non-imperative parameter corruption inside query-relevant fields (`arXiv:2611.07640`)—always pair pre-LLM subset filtering with deterministic field-level source-authority bindings.
+
+Tension with "DO: Gate tool calls on verified parameter witnesses and task relevance before applying syntactic JSON-schema grammar masks" (this file): pre-execution mandatory-parameter witness checks (`YPipe`, `arXiv:2612.11826`, `0/3,639` missing-parameter fabrications) prevent schema-mask hallucinations when required parameters are absent, **but** if verified witness spans $\mathcal{K}_x$ admit untrusted tool outputs without field-level source-authority bindings (`arXiv:2611.07640`), non-imperative task-tampering can supply real-looking forged parameter literals that pass syntactic witness existence—bind privileged parameter witnesses strictly to trusted authority origins.
 
 > Source: Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks (arXiv:2611.07640)
 
@@ -3279,3 +3309,23 @@ Enforcing plain-language owner rules in a compact pre-execution call checker out
 See also "DO: Restore earlier-turn safety constraints and enforce them at a deterministic action boundary" (this file), "DO: Give blocking action monitors recent call history, and make denials terminal" (this file), "DON'T: Defer irreversible coding-agent contracts to post-generation review or mix conflicting scratch allowances with command bans" (this file), "DO: Supply explicit lane-owner-component scope rules and target-resolving tool outputs to auto-mode permission checkers, and forbid low-risk overrides of unauthorized actions" (this file), and "DO: Recompute quantitative policy bounds from a trusted registry outside the agent trust boundary and allow LLM reviewers only to tighten" (this file).
 
 > Source: I Told You Not To: Coding Agents Break Owner Rules They Can Still See (arXiv:2612.09551)
+
+### DO: Gate tool calls on verified parameter witnesses and task relevance before applying syntactic JSON-schema grammar masks
+
+Do not rely on JSON Schema constrained decoding (`Outlines`, structured-output finite-state token masks) or backbone parameter scaling (`70B–671B` / CoT reasoning models) to prevent missing-parameter fabrication or distractor tool over-triggering:
+1. **Verify mandatory parameter witness provenance before entering constrained decoding ($\mathcal{R}_{\mathrm{gate}}$)**: Once a token-level schema mask $M_{\mathrm{schema}}(t)$ is entered for an under-specified prompt lacking a witness for mandatory parameter $p_i : \tau_i \in \mathrm{Req}(t)$ in verified context $\mathcal{K}_x$, $M_{\mathrm{schema}}(t)$ assigns zero probability mass to schema-incomplete abstention and renormalizes strictly over valid type literals $V_{\tau_i}$ (`Proposition 1`: $P(\text{Fabricated } p_i \mid t \text{ invoked}, p_i \notin \mathcal{K}_x) = 1$). Permit tool invocation only when task relevance holds and every mandatory parameter is grounded in verified user or store spans—suspending execution for human clarification otherwise, or exposing an explicit `clarify_missing_parameters(missing_fields)` union branch outside $M_{\mathrm{schema}}(t)$.
+2. **Size local SLMs for surface enum/unit canonicalization while keeping precondition and post-turn claim checks external**: Because parameter scaling improves surface AST syntax while leaving distractor and missing-parameter abstention unreliable, enforce precondition gating and post-turn factual/numerical claim checks outside the LLM (`System 2`) and select `>= 3B–14B` local checkpoints (benchmarked against unwrapped same-checkpoint controls) to avoid sub-`1B` enum/unit formatting bottlenecks (`System 1`).
+
+**Scope:** Formal grammar-mask probability proof (`Proposition 1`) and preliminary local CPU `BFCL V4` evaluation (`11` suites, `3,829` total cases; `3,639` executed across `10` completed suites + `10/200` early-stopped `multi_turn_miss_func` with `190` holdouts scored `0`, `n = 2,248` non-passing output audit) of `YPipe` (`Qwen3.5-0.8B` via `llama.cpp`, `temperature = 0.0`, proprietary `YPipe Manifold Engine` solver) compared against `109` secondary public `BFCL V4` leaderboard entries (`0.6B–1T+`, not re-executed by the authors; unmeasured `3B–32B` tiers in `Table 8` are analytical projections only, and no unwrapped `Qwen3.5-0.8B` control was run; `arXiv:2612.11826`).
+
+**Evidence**:
+- **Orthogonality of parameter scale to distractor & missing-parameter abstention (`arXiv:2612.11826`, `Figure 4a`, `Tables 4–6`)**: Across published `BFCL V4` baselines, scaling `Llama-3.2-1B (FC)` to `Llama-3.3-70B (FC)` (`70x`) raised `simple_python` AST accuracy from **`75.0%` to `96.2%`** while **degrading `live_irrelevance` (`n = 875`) from `67.3%` to `40.38%`** (`mistral-large-2411 Prompt` `123B`: `30.88%`; `DeepSeek-V3.2-Exp Prompt + Thinking` `671B`: `59.84%`) and leaving `multi_turn_miss_param` (`n = 200`) at **`14.50%`**, while `Llama-3.1-Nemotron-Ultra-253B-v1 (FC)` and standalone `Llama-3.2-1B` / `Falcon3-1B` / `Gemma-3-1b-it` scored **`0.00%` (`0/200`)** (`Claude-Sonnet-4-5 Prompt` `3.00%`, `GPT-4.1 Prompt` `8.00%`).
+- **Pre-execution gating (`0.0%` fabrication) vs. `0.8B` surface-formatting ceiling (`Tables 2–7`)**: On pure CPU, `YPipe (Qwen3.5-0.8B)` achieved **`0 / 3,639` (`0.0%`) missing-required-parameter fabrications**, **`62.97%` (`551/875`)** `live_irrelevance` ($z = 9.47, p = 2.8 \times 10^{-21}$ vs. `Llama-3.3-70B`), **`14.00%` (`28/200`)** `multi_turn_miss_param` (Fisher's exact $p = 2.7 \times 10^{-9}$ vs. `0/200` baselines), and **`87.50%` (`14/16`)** `live_relevance`, while scoring `38.22%` executed (`36.33%` full `3,829`-case micro-average; note standalone `Qwen3-0.6B FC` and `Qwen3-1.7B FC` reach `63.87%` / `71.46%` `11-Suite Micro` and `79.2%` / `73.1%` `Live Irrel` at `3.0%` / `12.0%` `Miss Param`) because **`43.3%` (`974/2,248`)** of `0.8B` non-passes were non-canonical enum/unit strings and **`55.9%` (`1,256/2,248`)** were conservative abstention or parallel-cardinality boundary misses (`0.8%` [`18`] CPU timeouts; see [`orthogonal-scaling-neuro-symbolic-tool-precondition-guardrails`](../research-briefs/orthogonal-scaling-neuro-symbolic-tool-precondition-guardrails.md)).
+
+Tension with "DO: Confine the LLM to bounded record extraction and authorize against a verified, frozen policy" (this file): finite enum/JSON-schema constrained decoding (`ActGov`, `Outlines`) prevents syntax drift *after* precondition checks pass, **but** entering a tool's schema mask $M_{\mathrm{schema}}(t)$ when a mandatory parameter $p_i \in \mathrm{Req}(t)$ lacks a verified witness forces `100%` fabrication (`Proposition 1`)—always enforce witness-provenance and task-relevance checks ($\mathcal{R}_{\mathrm{gate}}$) *before* constrained decoding.
+
+Tension with "DON'T: Rely on instruction-stripping sanitizers or tool-name allowlists to stop task-tampering indirect prompt injections" (this file): verifying that a mandatory parameter $p_i$ has an explicit span witness in $\mathcal{K}_x$ eliminates missing-parameter fabrication (`0/3,639` in `arXiv:2612.11826`), **but** privileged parameters must bind witnesses specifically to **trusted authority sources** rather than arbitrary untrusted tool observations, which non-imperative task-tampering (`arXiv:2611.07640`) can forge.
+
+See also "DON'T: Rely on structured LLM authorization decisions as the sole safety gate" (this file), "DO: Resolve tool existence before any selection or authorization gate" (this file), and "DO: Enforce fast-fail circuit breakers, output schema validation, and grounded-fulfillment gates for MCP tool faults" (skill-system-design.md).
+
+> Source: Orthogonal Scaling in Agentic AI: Why a 0.8B Small Language Model in the YPipe Full-Stack Neuro-Symbolic AI Platform Outperforms 70B-671B LLMs on Safety Guardrails (arXiv:2612.11826)
