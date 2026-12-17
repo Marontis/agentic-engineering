@@ -1463,6 +1463,7 @@ For implementation details on the procedures behind these rules:
 - Proof or Hack? (cited from agent-evaluation-quality.md): arXiv:2612.15466
 - Policy Placement and Evidence Access in Multi-Agent EHR Workflows: arXiv:2612.17996
 - RedRSI-RL (cited from recursive-improvement.md): arXiv:2612.18215
+- Prover-Verifier Semiconductor RCA (cited from adk-workflow-architecture.md): arXiv:2612.19555
 
 ### DO: Bound population-simulation LLM deltas with deterministic clamps, snapshot-synchronized group diffusion, and frozen cohort memberships
 

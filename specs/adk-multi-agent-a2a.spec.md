@@ -140,3 +140,4 @@ gcloud alpha agent-engine agents create reservation-agent \
 - [ ] Provisioned service accounts with minimal IAM roles
 - [ ] Configured health check endpoint (`/healthz`)
 - [ ] Integrated Cloud Logging and Cloud Trace for distributed inter-agent visibility
+- [ ] For Prover–Verifier diagnostic pairs (`arXiv:2612.19555`), verified role separation against a tool-matched single-agent baseline (same Python sandbox, FDR-thresholded statistical tools, and `N_max = 3` turn budget), used cross-family or independent verifier backbones where possible, and defaulted unresolved `Challenge`/`Reject` states to `None + manual_review_flag` ([`adk-prover-verifier-semiconductor-rca`](../research-briefs/adk-prover-verifier-semiconductor-rca.md))

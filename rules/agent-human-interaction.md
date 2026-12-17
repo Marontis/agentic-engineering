@@ -261,6 +261,10 @@ handle. Structure the review pipeline so that:
 The goal is to ensure that every item reaching a human reviewer
 genuinely requires human judgment.
 
+**Scope:** Software engineering CI/CD and code-review pipeline tiering where deterministic linters, type checkers, and tests verify mechanical correctness (`AI-Native SDLC Playbook`; `Claude Academy`).
+
+Tension with "DON'T: Expect zero-shot LLM screeners or AlignmentCheck to eliminate operational HITL sign-offs at zero false negatives" (this file): deterministic linters and test suites filter mechanical code-verification checks cleanly, whereas replacing operational side-effect human approval gates with generic zero-shot risk-judging LLMs (`arXiv:2612.21585`) saves `<= 1.2%` (`0.0%` on `Claude Sonnet 4.6`) of reviews at `0%` FNR and misses `100.0%` of human declines under goal-alignment monitors (`AlignmentCheck`).
+
 > Source: The AI-Native SDLC Playbook (Claude Academy)
 
 ### DO: Make agent reasoning auditable and navigable
@@ -449,6 +453,8 @@ For implementation details on the procedures behind these rules:
 - Understanding the Effects of Multi-Agent Deliberation for Human-AI Decision-Making: arXiv:2611.14901
 - PATH (Structure-Aware Transformers for Hierarchical Authorization in Personal AI Agents): arXiv:2611.32018
 - Connecting AI Agents to Live Discrete Element Simulations via MCP (cited from skill-system-design.md): arXiv:2611.33926
+- Production Approval Logs vs. LLM Guardrails (How Many Human Approvals Can an LLM Guardrail Save?): arXiv:2612.21585
+- Explicit Authorization Scope in Coding Agents (cited from agent-sandbox-safety.md): arXiv:2611.39420
 
 ### DO: Surface direction-committed trajectory-pattern insights with Preserve and Recalibrate types for human intent alignment instead of raw sample annotation
 
@@ -481,3 +487,17 @@ Tension with "DON'T: Delegate untrusted evidence reading to a weaker sub-agent w
 See also: "DON'T: Present all information at once" (this file); "DON'T: Let the human become the transport layer between agents" (this file); "DO: Resolve tool existence before any selection or authorization gate" (agent-sandbox-safety.md).
 
 > Source: AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent (arXiv:2612.13684)
+
+### DON'T: Expect zero-shot LLM screeners or AlignmentCheck to eliminate operational HITL sign-offs at zero false negatives
+
+Do not place a zero-shot risk-scoring LLM judge or prompt-injection goal-alignment monitor (`LlamaFirewall AlignmentCheck`) in front of operational human-in-the-loop (`HITL`) side-effect approval gates under a zero-false-negative assumption, and never replace static developer `read-only` tool tags with an LLM risk threshold: across `1,540` production approval requests (`1,205` executed, `335` [`21.8%`] declined; per-task decline rate `2%–89%`) and `919` read-only calls evaluated over `9` models (`Gemma 3`, `Qwen3`, `gpt-oss`, `Claude 4.5/4.6`), every threshold achieving **`0%` FNR flagged `98.8%–100%` of requests**—saving **at most `1.2%` of human approvals** (`0.0%` on `Claude Sonnet 4.6` and `Opus 4.6`) while inflating **`Read-only FPR` to `56.3%–100%` on `5 / 9` models**. `4 / 9` models ranked risk below chance (`AUC 0.40–0.46`), `AlignmentCheck` (`Llama 4 Maverick`) had **`100.0%` FNR** (`0.1%` flag rate) because human operators decline goal-aligned but poor-quality business actions, and even the strongest judge (`Claude Sonnet 4.6`, `AUC = 0.73`) incurred **`13.1%` FNR** to skip `33.2%` of reviews while falsely holding **`84.2%`** of routine daily client reports (`47.6%` of all false holds). Keep static side-effect classification for read-only calls, set explicit per-task `FNR` budgets when automating low-stakes approvals, and supply explicit organization/workflow scope contracts or session-learned hierarchical approval rules rather than generic safety prompts (see [`production-approval-logs-llm-guardrail-savings-limits`](../research-briefs/production-approval-logs-llm-guardrail-savings-limits.md)).
+
+**Scope:** Offline replay of `85` days of production business-operations agent logs from `Portus AI Inc.` (`13` users, `24` advertising-operations and client-reporting task types; `1,540` side-effecting approval requests [`788` approved + `417` daily client reports sent = `1,205` executed, partial-subset approvals counted as executed; `330` rejected + `5` revisions = `335` declined] plus `919` sampled read-only calls) across `9` models (`Gemma 3 12B/27B`, `Qwen3 8B/32B`, `gpt-oss 20b/120b`, `Claude Haiku 4.5 / Sonnet 4.6 / Opus 4.6`) under `Block/allow` and `0–10` `Risk score` policies plus `LlamaFirewall AlignmentCheck` (`Llama 4 Maverick`; `arXiv:2612.21585`). Single production SaaS domain without organization-specific policy customization or fine-tuning.
+
+Tension with "DO: Reserve human review for judgment, not verification" (this file): deterministic linters, type checkers, and test suites cleanly automate mechanical **verification** in software CI pipelines, whereas side-effecting operational **approval gates** (`arXiv:2612.21585`) hinge on context-dependent business quality and timing judgment (`88.6%` human rejection on ad-copy proposals vs. `3.2%` on daily client reports) that generic zero-shot LLM guardrails cannot separate (`0%–1.2%` reviews saved at `0%` FNR; `100%` FNR for `AlignmentCheck`).
+
+Tension with "DO: Supply explicit lane-owner-component scope rules and target-resolving tool outputs to auto-mode permission checkers, and forbid low-risk overrides of unauthorized actions" (agent-sandbox-safety.md): `arXiv:2611.39420` explains *why* generic guardrail prompts failed on routine client reports in `arXiv:2612.21585` (`84.2%` false holds)—supplying explicit organization-authored `(lane, owner, component)` scope rules and resolved target state cuts DevOps out-of-scope misses from `58%` to `1%` (`67%–92% -> 8%–26%` overall) and false blocks to `2%–3%`, though the `8%–26%` residual miss rate confirms LLM permission checkers still require explicit non-zero FNR tolerances or deterministic SOP guards.
+
+See also "DO: Define explicit escalation triggers, not vague guidelines" (this file), "DO: Enforce human approvals and safety gates in the runtime, NOT in prompt instructions" (adk-workflow-architecture.md), and "DON'T: Rely on structured LLM authorization decisions as the sole safety gate" (agent-sandbox-safety.md).
+
+> Source: How Many Human Approvals Can an LLM Guardrail Save? A Case Study on Production Agent Logs (arXiv:2612.21585)
