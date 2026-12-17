@@ -164,6 +164,51 @@ Mix families.
         _, out = run(self.tmp)
         self.assertNotIn("conflict:", out)
 
+    def test_truncation_and_merge_markers_fail(self):
+        build(self.tmp, {
+            "rules/pools.md": CLEAN_RULE + "\n... [truncated for diff preview]\n",
+            "research-briefs/conflict.md": "<<<<<<< HEAD\nfoo\n=======\nbar\n>>>>>>> branch\n",
+        })
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        self.assertIn("truncation: rules/pools.md", out)
+        self.assertIn("truncation: research-briefs/conflict.md", out)
+
+    def test_protected_acceptance_gate_rule_enforced(self):
+        build(self.tmp, {"rules/recursive-improvement.md": CLEAN_RULE})
+        code, out = run(self.tmp)
+        self.assertEqual(code, 1)
+        self.assertIn("protected-rule: rules/recursive-improvement.md", out)
+
+        protected = CLEAN_RULE + (
+            "\n### DO: Pass every self-modification through one acceptance gate\n\n"
+            "Gate every edit.\n\n**Scope:** RSI.\n\n> Source: Gate (arXiv:2609.17306)\n"
+        )
+        build(self.tmp, {"rules/recursive-improvement.md": protected})
+        code2, out2 = run(self.tmp)
+        self.assertEqual(code2, 0, out2)
+
+    def test_deleted_rule_against_base_fails_unless_allowed(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.tmp, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=self.tmp, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=self.tmp, check=True)
+        two_rules = CLEAN_RULE + (
+            "\n### DO: Audit tool trajectories before scoring\n\n"
+            "Check traces.\n\n**Scope:** eval.\n\n> Source: Audit (arXiv:2609.17306)\n"
+        )
+        build(self.tmp, {"rules/pools.md": two_rules})
+        subprocess.run(["git", "add", "."], cwd=self.tmp, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=self.tmp, check=True)
+
+        # Overwrite rules/pools.md dropping the second rule (simulating stale buffer save)
+        build(self.tmp, {"rules/pools.md": CLEAN_RULE})
+        code, out = run(self.tmp, "--base", "HEAD")
+        self.assertEqual(code, 1)
+        self.assertIn("deleted-rule: rules/pools.md", out)
+
+        code_ok, out_ok = run(self.tmp, "--base", "HEAD", "--allow-rule-deletions")
+        self.assertEqual(code_ok, 0, out_ok)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,12 +6,15 @@ Deterministic checks that keep rules, skills and briefs consistent as papers
 are added. Errors fail CI; warnings are printed for a human to judge.
 
 Errors:
-  links        relative .md links that don't resolve
-  encoding     mojibake (e.g. "â€”") or control characters in text files
-  placeholders scaffold text left in briefs/skills ("[Explain why ...]")
-  source       rule entries without a "> Source:" line
-  scope        rule entries added or changed vs --base without a **Scope:** line
-  xref         "See also" / "Tension with" / "Refines" lines naming no existing heading
+  links          relative .md links that don't resolve
+  encoding       mojibake (e.g. "â€”") or control characters in text files
+  truncation     IDE diff-preview truncation markers or unresolved git merge markers
+  placeholders   scaffold text left in briefs/skills ("[Explain why ...]")
+  source         rule entries without a "> Source:" line
+  scope          rule entries added or changed vs --base without a **Scope:** line
+  deleted-rule   existing rule headings removed vs --base (override: --allow-rule-deletions)
+  protected-rule missing protected acceptance-gate rule in rules/recursive-improvement.md
+  xref           "See also" / "Tension with" / "Refines" lines naming no existing heading
 
 Warnings:
   conflict     a changed rule entry points opposite to an existing entry on the
@@ -44,6 +47,9 @@ MOJIBAKE_RE = re.compile(r"â€|Ã[\x80-\xbf©¨§¶¼½¾]|Â[\xa0-\xbf ]")
 CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 PLACEHOLDER_RE = re.compile(
     r"\[(Explain why|Document key|Bullet points on|Describe the|Add |TODO)[^\]]*\]")
+TRUNCATION_RE = re.compile(
+    r"\.\.\.\s*\[truncated for diff preview\]|^(?:<{7}|={7}|>{7})(?:\s|$)")
+PROTECTED_RULE_HEADING = "pass every self modification through one acceptance gate"
 XREF_RE = re.compile(r"\b(See also|Tension with|Refines)\b", re.IGNORECASE)
 ARXIV_RE = re.compile(r"\b(2[0-9]{3}\.[0-9]{4,5})\b")
 STAT_RE = re.compile(r"(?<![\d.])(\d{1,3}\.\d{2})%")
@@ -146,11 +152,49 @@ def changed_lines(base):
     return changed
 
 
+def deleted_rule_headings(base):
+    """Return [(rel_path, removed_heading)] for rule headings present in base but missing on disk."""
+    try:
+        prefix = subprocess.run(
+            ["git", "rev-parse", "--show-prefix"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        sys.exit(f"cannot inspect git prefix for {base}: {exc}")
+
+    removed = []
+    for path in sorted((ROOT / "rules").glob("*.md")):
+        git_rel = f"{prefix}{rel(path)}"
+        res = subprocess.run(
+            ["git", "show", f"{base}:{git_rel}"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if res.returncode != 0:
+            continue  # newly added rule file not yet in base
+        old_headings = {}
+        for line in res.stdout.splitlines():
+            m = HEADING_RE.match(line)
+            if m:
+                key = " ".join(norm_words(f"{m.group(1)}: {m.group(2)}"))
+                old_headings[key] = f"{m.group(1).upper()}: {m.group(2).strip()}"
+        cur_keys = set()
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = HEADING_RE.match(line)
+            if m:
+                cur_keys.add(" ".join(norm_words(f"{m.group(1)}: {m.group(2)}")))
+        for key, display in old_headings.items():
+            if key not in cur_keys:
+                removed.append((rel(path), display))
+    return removed
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--base", help="git ref; scope/conflict checks apply only to rule entries changed since it")
+    ap.add_argument("--base", help="git ref; scope/conflict/deleted-rule checks compare against it")
+    ap.add_argument("--allow-rule-deletions", action="store_true",
+                    help="permit removing or renaming existing rule headings vs --base")
     ap.add_argument("--strict-warnings", action="store_true", help="treat warnings as errors")
     ap.add_argument("--root", help="knowledge-base root (default: this repo)")
     args = ap.parse_args()
@@ -171,8 +215,23 @@ def main():
                 errors.append(f"encoding: {rel(p)}:{n} mojibake: {MOJIBAKE_RE.search(line).group(0)!r}")
             if CONTROL_RE.search(line):
                 errors.append(f"encoding: {rel(p)}:{n} control character")
+            if TRUNCATION_RE.search(line):
+                errors.append(f"truncation: {rel(p)}:{n} {TRUNCATION_RE.search(line).group(0)[:60]}")
             if p.parts[-2] != "templates" and "grill-spec" not in p.parts and PLACEHOLDER_RE.search(line):
                 errors.append(f"placeholders: {rel(p)}:{n} {PLACEHOLDER_RE.search(line).group(0)[:60]}")
+
+    rec_rule = ROOT / "rules" / "recursive-improvement.md"
+    if rec_rule.exists():
+        rec_headings = {
+            " ".join(norm_words(m.group(2)))
+            for line in texts.get(rec_rule, "").splitlines()
+            for m in [HEADING_RE.match(line)] if m
+        }
+        if PROTECTED_RULE_HEADING not in rec_headings:
+            errors.append(
+                "protected-rule: rules/recursive-improvement.md is missing protected heading "
+                "'DO: Pass every self-modification through one acceptance gate'"
+            )
 
     entries = rule_entries()
     for e in entries:
@@ -186,6 +245,9 @@ def main():
         for e in touched:
             if "**Scope:**" not in e.body:
                 errors.append(f"scope: {rel(e.path)}:{e.line} '{e.heading[:60]}' changed without a **Scope:** line")
+        if not args.allow_rule_deletions:
+            for rpath, heading in deleted_rule_headings(args.base):
+                errors.append(f"deleted-rule: {rpath} removed existing heading '{heading[:70]}' vs {args.base}")
 
     heads = all_headings()
     for p in list((ROOT / "rules").glob("*.md")) + list((ROOT / "skills").glob("**/SKILL.md")):
