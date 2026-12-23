@@ -77,13 +77,13 @@ Treat `AgenticPure` strictly as a **perceptual integrity layer** that prevents $
 - **Spec Templates**:
   - [`../../specs/agent-sandbox.spec.md`](../../specs/agent-sandbox.spec.md) — Multimodal VLM visual-input resolution and purification checklist
 - **Related Skills**:
-  - [`bounded-context-intervention-window-guardrail`](../bounded-context-intervention-window-guardrail/SKILL.md) — Out-of-band multi-step GUI screenshot action gating (`MobileGrail`, `arXiv:2611.29847`)
+  - `bounded-context-intervention-window-guardrail` — Out-of-band multi-step GUI screenshot action gating (`MobileGrail`, `arXiv:2611.29847`)
   - [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) — Deterministic write-argument authorization downstream of VLM perception (`CapLite`, `arXiv:2611.17115`)
   - [`principal-context-permission-intersection`](../principal-context-permission-intersection/SKILL.md) — System-level principal permission intersection at effect sinks (`Conflux`, `arXiv:2611.08768`)
 - **Research Briefs**:
-  - [`../../research-briefs/scale-induced-semantic-shift-vlm-web-agents.md`](../../research-briefs/scale-induced-semantic-shift-vlm-web-agents.md) — Why `64x64` thumbnail downsampling induces `58.75%` cross-scale visual prompt injection (`SISS`, `arXiv:2611.16744`)
-  - [`../../research-briefs/conditional-protection-image-rendered-prompt-injection.md`](../../research-briefs/conditional-protection-image-rendered-prompt-injection.md) — Why clean typographic prompt injections (`77.96%` `Replace` ASR) survive in pixel space (`arXiv:2611.24231`)
-  - [`../../research-briefs/erase-multimodal-prompt-injection-self-distillation.md`](../../research-briefs/erase-multimodal-prompt-injection-self-distillation.md) — Weight-level representation self-distillation against multimodal prompt injection (`ERASE`, `arXiv:2610.41307`)
+  - `../../research-briefs/scale-induced-semantic-shift-vlm-web-agents.md` — Why `64x64` thumbnail downsampling induces `58.75%` cross-scale visual prompt injection (`SISS`, `arXiv:2611.16744`)
+  - `../../research-briefs/conditional-protection-image-rendered-prompt-injection.md` — Why clean typographic prompt injections (`77.96%` `Replace` ASR) survive in pixel space (`arXiv:2611.24231`)
+  - `../../research-briefs/erase-multimodal-prompt-injection-self-distillation.md` — Weight-level representation self-distillation against multimodal prompt injection (`ERASE`, `arXiv:2610.41307`)
 
 ## Sources
 

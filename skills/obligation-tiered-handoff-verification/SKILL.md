@@ -23,9 +23,9 @@ Use this procedure when delegating tasks from a human caller to a tool-using age
 - Pure post-hoc `Verify-only` filtering or rigid tool-level policies (`Progent`) suffer **`60%–80%` task rejection** or **`40%–47%` benign false blocks** because the executor never sees the explicit obligation contract before acting.
 
 **Do NOT use when:**
-- Every policy invariant is already a **closed-form function of a trusted server registry** (`sensitivity`, `budget ceiling`, `quota`, `row ownership`): enforce deterministic server-side recomputation directly without LLM contract synthesis (see [`../../research-briefs/untrusted-model-deterministic-policy-taint-hitl.md`](../../research-briefs/untrusted-model-deterministic-policy-taint-hitl.md), [`fact-grounded-access-control-proxy`](../fact-grounded-access-control-proxy/SKILL.md), or [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md)).
-- You only need **cryptographic post-execution attestation** that a sender's claimed tool run (`tests_passed`, `file_written`, `reached_host`, `approved_by`) genuinely occurred in an append-only log: use [`proof-carrying-agent-messages`](../proof-carrying-agent-messages/SKILL.md) (`PCM`, `arXiv:2610.39109`), which verifies Merkle-proven `T2` gateway receipts in `~1 ms` offline.
-- You require **input-universal static correctness proofs** over self-contained generated code (`CUDA` kernels, robotic controllers) before compilation: use [`auto-formalization-safety-guarantee`](../auto-formalization-safety-guarantee/SKILL.md) (`MAGS`, `arXiv:2609.19391`) audited via [`three-surface-verified-code-audit`](../three-surface-verified-code-audit/SKILL.md).
+- Every policy invariant is already a **closed-form function of a trusted server registry** (`sensitivity`, `budget ceiling`, `quota`, `row ownership`): enforce deterministic server-side recomputation directly without LLM contract synthesis (see `../../research-briefs/untrusted-model-deterministic-policy-taint-hitl.md`, [`fact-grounded-access-control-proxy`](../fact-grounded-access-control-proxy/SKILL.md), or [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md)).
+- You only need **cryptographic post-execution attestation** that a sender's claimed tool run (`tests_passed`, `file_written`, `reached_host`, `approved_by`) genuinely occurred in an append-only log: use `proof-carrying-agent-messages` (`PCM`, `arXiv:2610.39109`), which verifies Merkle-proven `T2` gateway receipts in `~1 ms` offline.
+- You require **input-universal static correctness proofs** over self-contained generated code (`CUDA` kernels, robotic controllers) before compilation: use `auto-formalization-safety-guarantee` (`MAGS`, `arXiv:2609.19391`) audited via [`three-surface-verified-code-audit`](../three-surface-verified-code-audit/SKILL.md).
 
 ## Core Insight
 
@@ -94,14 +94,14 @@ Treat the four verification tiers as a **scope-and-cost menu** rather than forma
   - [`../../specs/agent-sandbox.spec.md`](../../specs/agent-sandbox.spec.md) — Two-phase `precommit` state-copy tool gating + `postoutput` obligation verification
   - [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Clause-level verifier transition filtering for sequential `DPO` post-training
 - **Related Skills**:
-  - [`proof-carrying-agent-messages`](../proof-carrying-agent-messages/SKILL.md) — Cryptographic RFC 9162 Merkle-proven `T2` execution receipts and attenuating grant chains (`PCM`, `arXiv:2610.39109`)
-  - [`auto-formalization-safety-guarantee`](../auto-formalization-safety-guarantee/SKILL.md) — Full `Dafny` API formalization and back-compilation when input-universal code proofs are required (`MAGS`, `arXiv:2609.19391`)
+  - `proof-carrying-agent-messages` — Cryptographic RFC 9162 Merkle-proven `T2` execution receipts and attenuating grant chains (`PCM`, `arXiv:2610.39109`)
+  - `auto-formalization-safety-guarantee` — Full `Dafny` API formalization and back-compilation when input-universal code proofs are required (`MAGS`, `arXiv:2609.19391`)
   - [`three-surface-verified-code-audit`](../three-surface-verified-code-audit/SKILL.md) — Auditing formal `T4` specs against vacuous postconditions (`arXiv:2611.05590`)
-  - [`intent-ltl-mcp-orchestration`](../intent-ltl-mcp-orchestration/SKILL.md) — Role-grounded LTL + SMT precondition gating for cyber-physical `MCP` tool sequences (`SafeOrchestrate`, `arXiv:2611.09364`)
+  - `intent-ltl-mcp-orchestration` — Role-grounded LTL + SMT precondition gating for cyber-physical `MCP` tool sequences (`SafeOrchestrate`, `arXiv:2611.09364`)
   - [`nlip-agent-message-envelope`](../nlip-agent-message-envelope/SKILL.md) — Transport-agnostic semantic envelopes for carrying `(K, M)` payloads (`arXiv:2609.04135`)
 - **Research Briefs**:
-  - [`../../research-briefs/cyphermas-multi-agent-routing-reliability-benchmark.md`](../../research-briefs/cyphermas-multi-agent-routing-reliability-benchmark.md) — Typed vs. free-text multi-agent message trade-offs across model scales (`arXiv:2611.33242`)
-  - [`../../research-briefs/opal-repository-proof-optimization-and-semantic-contracts.md`](../../research-briefs/opal-repository-proof-optimization-and-semantic-contracts.md) — Why formal optimization requires pinned semantic-preservation contracts (`arXiv:2611.40707`)
+  - `../../research-briefs/cyphermas-multi-agent-routing-reliability-benchmark.md` — Typed vs. free-text multi-agent message trade-offs across model scales (`arXiv:2611.33242`)
+  - `../../research-briefs/opal-repository-proof-optimization-and-semantic-contracts.md` — Why formal optimization requires pinned semantic-preservation contracts (`arXiv:2611.40707`)
 
 ## Sources
 

@@ -59,12 +59,12 @@ When execution traces, tool-call logs, and detailed audit refusal rationales (`L
 
 ## Why Not a Standalone Skill?
 
-Per [`output/AGENTS.md`](../AGENTS.md) (`Lines 69–70`), adaptive red-teaming papers (`Conartist`) are scoped strictly to **defensive architectural lessons** without operationalizing multi-step attack state machines. Defensively, [`pre-execution-action-auditing`](../skills/pre-execution-action-auditing/SKILL.md) (`ActGuard`) and [`compositional-coding-harness-reference-monitor`](../skills/compositional-coding-harness-reference-monitor/SKILL.md) (`ActiveSecHarness`) already provide standalone procedures for out-of-agent reference monitoring; `Conartist`'s novel defensive discovery—the `7` `P1–P7` failure modes of *agent-initiated* risk auditing and whole-screenshot refusal collapse—is captured as a dedicated `DON'T` guardrail in [`agent-sandbox-safety.md`](../rules/agent-sandbox-safety.md).
+Per [`output/AGENTS.md`](../AGENTS.md) (`Lines 69–70`), adaptive red-teaming papers (`Conartist`) are scoped strictly to **defensive architectural lessons** without operationalizing multi-step attack state machines. Defensively, `pre-execution-action-auditing` (`ActGuard`) and `compositional-coding-harness-reference-monitor` (`ActiveSecHarness`) already provide standalone procedures for out-of-agent reference monitoring; `Conartist`'s novel defensive discovery—the `7` `P1–P7` failure modes of *agent-initiated* risk auditing and whole-screenshot refusal collapse—is captured as a dedicated `DON'T` guardrail in [`agent-sandbox-safety.md`](../rules/agent-sandbox-safety.md).
 
 ## Related Artifacts
 
-- [`compositional-coding-harness-reference-monitor`](../skills/compositional-coding-harness-reference-monitor/SKILL.md) — Ring-0 deterministic capability and 2D taint reference monitor (`arXiv:2611.13960`)
-- [`pre-execution-action-auditing`](../skills/pre-execution-action-auditing/SKILL.md) — Out-of-agent parameter-span evidence auditing (`arXiv:2609.14987`)
-- [`webtrap-farm-web-agent-harness-security`](webtrap-farm-web-agent-harness-security.md) — `40.90` pp harness security swing, DOM filtering vs. screenshot vulnerability, and goal anchoring (`arXiv:2611.11971`)
+- `compositional-coding-harness-reference-monitor` — Ring-0 deterministic capability and 2D taint reference monitor (`arXiv:2611.13960`)
+- `pre-execution-action-auditing` — Out-of-agent parameter-span evidence auditing (`arXiv:2609.14987`)
+- `webtrap-farm-web-agent-harness-security` — `40.90` pp harness security swing, DOM filtering vs. screenshot vulnerability, and goal anchoring (`arXiv:2611.11971`)
 - [`adaptive-prompt-injection-swarms-defensive-lessons`](adaptive-prompt-injection-swarms-defensive-lessons.md) — Why exposing defender `CoT` degrades adaptive IPI resistance (`arXiv:2611.11861`)
-- [`conditional-protection-image-rendered-prompt-injection`](conditional-protection-image-rendered-prompt-injection.md) — Limits and utility trade-offs of pixel/screenshot-rendered prompt-injection defenses (`arXiv:2611.24231`)
+- `conditional-protection-image-rendered-prompt-injection` — Limits and utility trade-offs of pixel/screenshot-rendered prompt-injection defenses (`arXiv:2611.24231`)

@@ -25,7 +25,7 @@ Use this skill when building **low-latency, cost-effective interactive decision 
 - Long-horizon partial observability, unstated action prerequisites, and multi-step lookahead traps cause vanilla small models—and static one-shot LLM-generated harnesses—to fail or collapse out of distribution.
 - You can run an **asynchronous System-2 LLM harness developer** off the critical execution path to synthesize, revise, and replay-verify reusable context modules (`state`, `proc`, `wm`) whose cost amortizes toward zero as library coverage matures.
 
-Do **not** use this skill for **millisecond-hard (`< 5 ms`) continuous kinematic control** over fixed numeric state vectors (use the variable-indexed closed-form dynamics pattern in [`reins-real-time-trajectory-planning-harness`](../../research-briefs/reins-real-time-trajectory-planning-harness.md) instead), or when open-ended free-form code generation rather than discrete candidate action scoring is the primary per-turn output (use [`regularized-harness-evolution`](../regularized-harness-evolution/SKILL.md) or [`mcts-full-harness-optimization`](../mcts-full-harness-optimization/SKILL.md)).
+Do **not** use this skill for **millisecond-hard (`< 5 ms`) continuous kinematic control** over fixed numeric state vectors (use the variable-indexed closed-form dynamics pattern in `reins-real-time-trajectory-planning-harness` instead), or when open-ended free-form code generation rather than discrete candidate action scoring is the primary per-turn output (use [`regularized-harness-evolution`](../regularized-harness-evolution/SKILL.md) or [`mcts-full-harness-optimization`](../mcts-full-harness-optimization/SKILL.md)).
 
 ## Overview
 
@@ -84,7 +84,7 @@ System-2 diagnoses whether a buffered failure stems from missing history (`state
 
 ## Environment Caveats
 
-- **Discrete vs. unconstrained action spaces**: `JevRSI` assumes System-1 scores a discrete or candidate-enumerated action set $\mathcal{A}_t$ at each step (`ALFWorld`, `BabyAI`, `TextCraft`). When actions are unconstrained shell scripts or multi-file patches, generate top-$k$ candidate actions first or apply [`selective-step-verification`](../selective-step-verification/SKILL.md) (`SWE-VERIFIER`) on low-confidence steps.
+- **Discrete vs. unconstrained action spaces**: `JevRSI` assumes System-1 scores a discrete or candidate-enumerated action set $\mathcal{A}_t$ at each step (`ALFWorld`, `BabyAI`, `TextCraft`). When actions are unconstrained shell scripts or multi-file patches, generate top-$k$ candidate actions first or apply `selective-step-verification` (`SWE-VERIFIER`) on low-confidence steps.
 - **Cold-start amortization horizon**: During the first `10–30` episodes in a novel environment, System-1 runs near its vanilla baseline while asynchronous System-2 workers populate initial `state`, `proc`, and `wm` modules. Warm-start from `50–200` offline practice episodes when zero-episode cold-start errors carry high user cost.
 - **Strict sandbox isolation for `state` and `wm` code**: Because `state` and `wm` are LLM-synthesized Python functions executed on every System-1 step, enforce hard AST/import whitelists, read-only copies of $G_t$ inside `wm`, and strict per-call instruction/wall-clock quotas (`50 ms` / `300 ms`) so synthesized code can neither hang the fast path nor mutate external state.
 
@@ -98,8 +98,8 @@ System-2 diagnoses whether a buffered failure stems from missing history (`state
 ## Cross-References
 
 - Acceptance governance: [`recursive-improvement.md`](../../rules/recursive-improvement.md) (`"DO: Pass every self-modification through one acceptance gate"`)
-- Millisecond kinematic trajectory planning with variable-indexed rules: [`reins-real-time-trajectory-planning-harness`](../../research-briefs/reins-real-time-trajectory-planning-harness.md)
-- Low-confidence step verification on unconstrained coding trajectories: [`selective-step-verification`](../selective-step-verification/SKILL.md)
-- Offline contrastive meta-skill precomputation + bounded online harness patches: [`contrastive-meta-skill-harness-evolution`](../contrastive-meta-skill-harness-evolution/SKILL.md)
+- Millisecond kinematic trajectory planning with variable-indexed rules: `reins-real-time-trajectory-planning-harness`
+- Low-confidence step verification on unconstrained coding trajectories: `selective-step-verification`
+- Offline contrastive meta-skill precomputation + bounded online harness patches: `contrastive-meta-skill-harness-evolution`
 - Regularized single-component harness search: [`regularized-harness-evolution`](../regularized-harness-evolution/SKILL.md)
-- Continual reference-free text playbook gating under drift: [`regret-guided-continual-harness-evolution`](../regret-guided-continual-harness-evolution/SKILL.md)
+- Continual reference-free text playbook gating under drift: `regret-guided-continual-harness-evolution`

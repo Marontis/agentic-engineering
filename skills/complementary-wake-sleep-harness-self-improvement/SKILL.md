@@ -21,8 +21,8 @@ Use this procedure when evolving a **frozen-model agent harness** $H$ (always-on
 - You need to separate **efficacy and locality** on recent failures and solved tasks (`fast wake stage`) from **generality** across unseen inputs outside a skill's load domain $\Omega_p$ (`slow sleep stage`) before promoting any rule into the always-on core prompt.
 
 **Do NOT use when:**
-- Outcomes rely on **noisy continuous or uncalibrated LLM-as-a-judge grades** without binary verifiers: elevated re-evaluation disagreement $\rho$ widens the sleep-stage noise margin $m(n) = \lceil z \sqrt{\rho n} \rceil$ and weakens paired-flip signal (`§5`; calibrate judges first with [`assurance-grade-llm-judge-calibration-reporting`](../assurance-grade-llm-judge-calibration-reporting/SKILL.md), `arXiv:2612.25066`).
-- Your candidate generator evaluates **$K \ge 4$ competing whole-scaffold edits per step** on one shared validation batch without out-of-fold confirmation: pair `CLS-RSI`'s two-speed memory consolidation with [`cross-fitted-double-checked-rsi-acceptance`](../cross-fitted-double-checked-rsi-acceptance/SKILL.md) (`Double-CF`, `arXiv:2612.35155`) to eliminate Winner's Curse selection bias across $K$ parallel candidates, and pass every persistent self-modification through `"DO: Pass every self-modification through one acceptance gate"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md).
+- Outcomes rely on **noisy continuous or uncalibrated LLM-as-a-judge grades** without binary verifiers: elevated re-evaluation disagreement $\rho$ widens the sleep-stage noise margin $m(n) = \lceil z \sqrt{\rho n} \rceil$ and weakens paired-flip signal (`§5`; calibrate judges first with `assurance-grade-llm-judge-calibration-reporting`, `arXiv:2612.25066`).
+- Your candidate generator evaluates **$K \ge 4$ competing whole-scaffold edits per step** on one shared validation batch without out-of-fold confirmation: pair `CLS-RSI`'s two-speed memory consolidation with `cross-fitted-double-checked-rsi-acceptance` (`Double-CF`, `arXiv:2612.35155`) to eliminate Winner's Curse selection bias across $K$ parallel candidates, and pass every persistent self-modification through `"DO: Pass every self-modification through one acceptance gate"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md).
 - You run **single-instance (`B = 1`) or overly coarse (`4–20` step) training batches**: `B = 1` overfits isolated failures (`HotpotQA` drops to `58.67 < 59.00` initial) while overly coarse batches starve wake updates (`Terminal-Bench 2.0` drops to `63.33% < 66.67%` initial, `§4.4`, `Figure 4`).
 
 ## Core Insight
@@ -105,15 +105,15 @@ After the final batch (`Algorithm 1 line 17`, `§3.3`, `Appendix D.1`):
   - [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Two-speed wake/sleep harness schedules, paired-flip locality accounting, and core-consolidation gates
   - [`../../specs/skill-library.spec.md`](../../specs/skill-library.spec.md) — Scoped applicability conditions ($\Omega_p$), ablation-replay pruning, and skill-to-rule consolidation
 - **Related Skills**:
-  - [`cross-fitted-double-checked-rsi-acceptance`](../cross-fitted-double-checked-rsi-acceptance/SKILL.md) — Two-half cross-fitted candidate selection (`Double-CF`, `arXiv:2612.35155`) eliminating Winner's Curse bias when choosing among $K$ candidate edits
+  - `cross-fitted-double-checked-rsi-acceptance` — Two-half cross-fitted candidate selection (`Double-CF`, `arXiv:2612.35155`) eliminating Winner's Curse bias when choosing among $K$ candidate edits
   - [`behavioral-rubric-guided-harness-evolution`](../behavioral-rubric-guided-harness-evolution/SKILL.md) — Implementation-agnostic `(behavior, context, boundary)` rubrics and hierarchical provenance memory (`RHE`, `arXiv:2612.33053`)
-  - [`coupled-mechanism-recursive-deterioration-audit`](../coupled-mechanism-recursive-deterioration-audit/SKILL.md) — `2 × 2` factorial and one-round Jacobian auditing of coupled RSI feedback loops (`RSD`, `arXiv:2612.31822`)
+  - `coupled-mechanism-recursive-deterioration-audit` — `2 × 2` factorial and one-round Jacobian auditing of coupled RSI feedback loops (`RSD`, `arXiv:2612.31822`)
   - [`regularized-harness-evolution`](../regularized-harness-evolution/SKILL.md) — Baseline-calibrated noise floor $\delta$ (`RRSI`, `arXiv:2609.24972`)
-  - [`rolling-verified-stream-self-improvement`](../rolling-verified-stream-self-improvement/SKILL.md) — Rolling out-of-source paired verification and resetting dependency-closure rollback (`RoVeRSI`, `arXiv:2612.25282`)
-  - [`single-backbone-mdl-and-semantic-harness-verification`](../single-backbone-mdl-and-semantic-harness-verification/SKILL.md) — Conditional-MDL and zero-rollout `LOHO` hunk pruning for small-suite harness RSI (`arXiv:2612.19209`)
+  - `rolling-verified-stream-self-improvement` — Rolling out-of-source paired verification and resetting dependency-closure rollback (`RoVeRSI`, `arXiv:2612.25282`)
+  - `single-backbone-mdl-and-semantic-harness-verification` — Conditional-MDL and zero-rollout `LOHO` hunk pruning for small-suite harness RSI (`arXiv:2612.19209`)
   - [`knowledge-compounding-loop`](../knowledge-compounding-loop/SKILL.md) — Consolidating raw traces into persistent knowledge that survives skill rollbacks (`WikiSkill`, `arXiv:2608.27454`)
 - **Research Briefs**:
-  - [`../../research-briefs/reliable-self-evolution-two-gate.md`](../../research-briefs/reliable-self-evolution-two-gate.md) — Two-Gate theory bounding retained-task flip budgets alongside admission thresholds (`arXiv:2609.08175`)
+  - `../../research-briefs/reliable-self-evolution-two-gate.md` — Two-Gate theory bounding retained-task flip budgets alongside admission thresholds (`arXiv:2609.08175`)
 
 ## Sources
 

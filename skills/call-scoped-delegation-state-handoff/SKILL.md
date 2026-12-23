@@ -28,7 +28,7 @@ license: CC-BY-4.0
 
 **Do NOT use when**:
 - An agent executes arbitrary unmediated native binaries whose child processes, raw filesystem writes, and direct socket syscalls bypass the host mediator (`§2.2`, `§7`; pair with OS/kernel mediation such as [`mcp-kernel-causal-cone-attribution`](../mcp-kernel-causal-cone-attribution/SKILL.md)).
-- The sole requirement is single-step cross-interface canonicalization and TOCTOU prepare-commit ticket fencing across `GUI`/`CLI`/`MCP` fallbacks for the *same* logical action (use [`cross-interface-route-bound-authorization`](../cross-interface-route-bound-authorization/SKILL.md), and combine with this skill when control returns across multiple steps with shared quotas).
+- The sole requirement is single-step cross-interface canonicalization and TOCTOU prepare-commit ticket fencing across `GUI`/`CLI`/`MCP` fallbacks for the *same* logical action (use `cross-interface-route-bound-authorization`, and combine with this skill when control returns across multiple steps with shared quotas).
 - An audit requirement demands full historical attribution of *why* a capability became unavailable rather than decision equivalence alone (for example, distinguishing "exhausted all public send units" from "read an internal note" when both yield decision class `0`; `§4.1`, `Appendix A.2`).
 
 ---
@@ -107,9 +107,9 @@ Signed snapshots prove only what an issuer observed earlier—two concurrent bra
 ## Cross-References
 
 - **Related Skills**:
-  - [`cross-interface-route-bound-authorization`](../cross-interface-route-bound-authorization/SKILL.md) — Normalizes `GUI`/`CLI`/`API`/`script`/`MCP` calls into `10`-field canonical effects and fences prepare tickets on mid-step route switches, complementing this skill's multi-step round-trip ceiling restoration, horizon-capped state sizing, and branch-folded silent-refusal checks.
-  - [`multi-hop-delegation-auth-propagation`](../multi-hop-delegation-auth-propagation/SKILL.md) — Origin-signed transitive `A2A` delegation envelopes and separated hop/workflow replay caches when hops cross distinct autonomous agent principals rather than one planner's CLI and MCP executors.
-  - [`security-context-composition`](../security-context-composition/SKILL.md) — Composable security-context contracts (`CONTINUITY`) across multi-component boundaries.
+  - `cross-interface-route-bound-authorization` — Normalizes `GUI`/`CLI`/`API`/`script`/`MCP` calls into `10`-field canonical effects and fences prepare tickets on mid-step route switches, complementing this skill's multi-step round-trip ceiling restoration, horizon-capped state sizing, and branch-folded silent-refusal checks.
+  - `multi-hop-delegation-auth-propagation` — Origin-signed transitive `A2A` delegation envelopes and separated hop/workflow replay caches when hops cross distinct autonomous agent principals rather than one planner's CLI and MCP executors.
+  - `security-context-composition` — Composable security-context contracts (`CONTINUITY`) across multi-component boundaries.
   - [`sink-scoped-provenance-minting-and-recovery`](../sink-scoped-provenance-minting-and-recovery/SKILL.md) — `{U, T, E, D}` lexical provenance minting and user-task-reference resolver recovery when an untrusted observation taints a sink target ($K_e$).
 - **Related Rules**:
   - [`../../rules/agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md) — `"DO: Normalize multi-surface computer-use actions into interface-erased canonical effects and fence route-bound prepare tickets on interface switches"`

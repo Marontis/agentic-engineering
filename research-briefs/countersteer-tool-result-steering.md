@@ -63,7 +63,7 @@ untouched. No extra model calls or tokens are added; prefill latency was
   model-side injection defense: check that each sensitive tool argument
   traces to the user's request or trusted data, deterministically and
   outside the model. See
-  [`pre-execution-action-auditing`](../skills/pre-execution-action-auditing/SKILL.md),
+  `pre-execution-action-auditing`,
   [`necessary-tool-evidence-path`](../skills/necessary-tool-evidence-path/SKILL.md)
   and `rules/agent-sandbox-safety.md` "Audit agent tool invocations
   against localized evidence spans before dispatch".
@@ -74,7 +74,7 @@ untouched. No extra model calls or tokens are added; prefill latency was
 - **Measure benign cost on instruction-following, not only task
   success**, per `rules/agent-sandbox-safety.md` "Measure each defense's
   benign cost on a matched benign arm, on the assembled stack".
-- Related: [active-adaptation-preventative-steering](active-adaptation-preventative-steering.md)
+- Related: `active-adaptation-preventative-steering`
   (steering as a training-time defense).
 
 > Source: CounterSteer: Suppressing Indirect Prompt Injection with Activation Steering (arXiv:2609.36570)

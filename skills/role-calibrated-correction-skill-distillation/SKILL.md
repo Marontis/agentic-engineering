@@ -22,10 +22,10 @@ Use this procedure when building a test-time or offline skill-evolution loop aro
 - You have at least a **moderate per-problem call budget (`>= 32` model calls/problem)** across the adaptation batch (or are distilling a reusable `<= 30`-skill library offline for zero-shot deployment to unseen tasks).
 
 **Do NOT use when:**
-- **No executable or programmatic claim check exists** and you only want cheap single-problem inference scaling: use neutral full-solution Markovian carryover (`< 1,000` prompt tokens, `f / (f + b) > acc_1`) in [`markovian-refinement-test-time-scaling`](../markovian-refinement-test-time-scaling/SKILL.md) (`TT-RSI`, `arXiv:2611.30965`), or `2–3` rounds of lightweight feedback under tight `< 16`-call/problem caps (`Self-Refine` beats `SC2SE` at `16` calls: `65.9%` vs. `55.3%` in `Table 19`).
+- **No executable or programmatic claim check exists** and you only want cheap single-problem inference scaling: use neutral full-solution Markovian carryover (`< 1,000` prompt tokens, `f / (f + b) > acc_1`) in `markovian-refinement-test-time-scaling` (`TT-RSI`, `arXiv:2611.30965`), or `2–3` rounds of lightweight feedback under tight `< 16`-call/problem caps (`Self-Refine` beats `SC2SE` at `16` calls: `65.9%` vs. `55.3%` in `Table 19`).
 - **Your base model falls below a `~25%` initial competence floor** on the domain without a held-out validation rollback gate: on `GPT-5.6-Luna` (`23.5%` base `ACC`), unvalidated skill accumulation trailed skill-free stepwise correction (`48.2%` vs. `52.4%`, `Table 2`).
 - **You are patching `SKILL.md` around inspectable local CLI/Python helper scripts** where errors stem from API flag/contract mismatches rather than domain reasoning: use AST-indexed script-contract alignment in [`tool-implementation-grounded-skill-revision`](../tool-implementation-grounded-skill-revision/SKILL.md) (`VISE`, `arXiv:2611.32480`) instead.
-- **Training trajectories or external feedback channels may be adversarially poisoned**: pair literal abstraction with leave-one-edit-out (`LOEO`) carrier decoupling in [`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md) (`arXiv:2611.09348`).
+- **Training trajectories or external feedback channels may be adversarially poisoned**: pair literal abstraction with leave-one-edit-out (`LOEO`) carrier decoupling in `feedback-poisoning-skill-promotion-guard` (`arXiv:2611.09348`).
 
 ## Core Insight
 
@@ -64,11 +64,11 @@ Never merge raw reflection edits directly into $L^{(i)}$. Pass proposals through
 2. **Stage 2b — Merge, Post-Aggregation Role Re-Check & Budgeted Ranking**:
    - Run `\mathcal{A}_{\mathrm{evo}}^{\mathrm{merge}}(E_{\mathrm{ref}}^{(i)}, L^{(i)})` to reconcile duplicates and conflicts while preserving applicability conditions.
    - **Immediately run `\mathcal{A}_{\mathrm{cal}}` a second time** on the merged proposals (`E_{\mathrm{merge}}^{(i)}`, reusing cached approvals for unchanged text) to catch **merge-induced role drift**; on any technical/schema error in `\mathcal{A}_{\mathrm{cal}}`, fail closed to $L^{(i+1)} = L^{(i)}$.
-   - Rank surviving proposals within per-round edit cap $b_i$ (`|E_{\mathrm{sel}}^{(i)}| \le b_i$; always run generality/anti-trigger screening per [`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md) if inputs are untrusted) and validate target IDs before programmatic `Apply` to form candidate $L^{(i)\prime}$.
+   - Rank surviving proposals within per-round edit cap $b_i$ (`|E_{\mathrm{sel}}^{(i)}| \le b_i$; always run generality/anti-trigger screening per `feedback-poisoning-skill-promotion-guard` if inputs are untrusted) and validate target IDs before programmatic `Apply` to form candidate $L^{(i)\prime}$.
 
 ### Step 4: Gate Library Retention & Cross-Task Selection
 
-1. **Do NOT accept all structurally valid edits blindly across fixed rounds**: In `SC2SE`'s raw `4`-round same-pool loop, accepting every structurally valid edit caused `Qwen3.6-35B-A3B` on `AIME 2025` to peak at **`70.0%` initial `ACC` at Update 3 before dropping `-16.7` pp to `53.3%` at Update 4** (`6.7%` repair vs. `13.3%` regression vs. empty library, `Table 16`). Track verification pass rate and held-out validation performance each round, stop early on plateau per [`self-evolution-stopping-rule`](../self-evolution-stopping-rule/SKILL.md), and pass any persistent skill library $L^{(T)}$ through `"DO: Pass every self-modification through one acceptance gate"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md) (verifying zero regression beyond baseline noise margin $\delta$ on protected previously-correct cases and held-out tasks, plus strict zero tolerance on your negative security testbed).
+1. **Do NOT accept all structurally valid edits blindly across fixed rounds**: In `SC2SE`'s raw `4`-round same-pool loop, accepting every structurally valid edit caused `Qwen3.6-35B-A3B` on `AIME 2025` to peak at **`70.0%` initial `ACC` at Update 3 before dropping `-16.7` pp to `53.3%` at Update 4** (`6.7%` repair vs. `13.3%` regression vs. empty library, `Table 16`). Track verification pass rate and held-out validation performance each round, stop early on plateau per `self-evolution-stopping-rule`, and pass any persistent skill library $L^{(T)}$ through `"DO: Pass every self-modification through one acceptance gate"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md) (verifying zero regression beyond baseline noise margin $\delta$ on protected previously-correct cases and held-out tasks, plus strict zero tolerance on your negative security testbed).
 2. **Bound prompt size for cross-dataset deployment**: When pooling evolved libraries across cohorts (`90–200` cumulative additions in `Table 15a`), select a compact set (`~30` skills, `<= 8,000` rendered tokens) jointly optimizing actionability, coverage, and complementarity (`+7.1` pp zero-shot `SC2SE_init` lift in `Appendix B.2`; see [`capability-aware-skill-selection`](../capability-aware-skill-selection/SKILL.md)).
 
 ### Step 5: Execute Two-Stage Inference (`Skill-Assisted Solve -> Skill-Blind Stepwise Correction`)
@@ -99,14 +99,14 @@ At deployment on target task $x$ with frozen gated library $L^*$ (`Eq. 5`):
   - [`../../specs/skill-library.spec.md`](../../specs/skill-library.spec.md) — Dual-stage solver-role skill admission, `8k`-token selection caps, and rollback gating
   - [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Separating skill-guided solving from skill-blind stepwise verification
 - **Related Skills**:
-  - [`markovian-refinement-test-time-scaling`](../markovian-refinement-test-time-scaling/SKILL.md) — Tool-free neutral Markovian refinement (`TT-RSI`, `arXiv:2611.30965`)
+  - `markovian-refinement-test-time-scaling` — Tool-free neutral Markovian refinement (`TT-RSI`, `arXiv:2611.30965`)
   - [`tool-implementation-grounded-skill-revision`](../tool-implementation-grounded-skill-revision/SKILL.md) — AST-grounded `SKILL.md` revision when helper scripts exist (`VISE`, `arXiv:2611.32480`)
-  - [`anti-leakage-sparse-feedback-memory-distillation`](../anti-leakage-sparse-feedback-memory-distillation/SKILL.md) — Verdict-anchored memory distillation under binary pass/fail (`ZhuLong-SE`, `arXiv:2611.26912`)
-  - [`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md) — Literal-abstraction and `LOEO` defenses for `SkillOpt`-style edit loops (`arXiv:2611.09348`)
+  - `anti-leakage-sparse-feedback-memory-distillation` — Verdict-anchored memory distillation under binary pass/fail (`ZhuLong-SE`, `arXiv:2611.26912`)
+  - `feedback-poisoning-skill-promotion-guard` — Literal-abstraction and `LOEO` defenses for `SkillOpt`-style edit loops (`arXiv:2611.09348`)
   - [`capability-aware-skill-selection`](../capability-aware-skill-selection/SKILL.md) — Set-level complementary skill selection under token budgets (`arXiv:2608.19993`)
-  - [`self-evolution-stopping-rule`](../self-evolution-stopping-rule/SKILL.md) — Sequential stopping before late-round library regressions (`arXiv:2610.04756`)
+  - `self-evolution-stopping-rule` — Sequential stopping before late-round library regressions (`arXiv:2610.04756`)
 - **Research Briefs**:
-  - [`../../research-briefs/e2l-gradient-aligned-experience-distillation.md`](../../research-briefs/e2l-gradient-aligned-experience-distillation.md) — Weight-space experience distillation (`E2L`, `arXiv:2611.32390`)
+  - `../../research-briefs/e2l-gradient-aligned-experience-distillation.md` — Weight-space experience distillation (`E2L`, `arXiv:2611.32390`)
 
 ## Sources
 

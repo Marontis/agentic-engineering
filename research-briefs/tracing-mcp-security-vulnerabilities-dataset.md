@@ -6,7 +6,7 @@
 
 ## Why Not a Skill?
 
-This paper constructs a curated vulnerability dataset of `24` validated Model Context Protocol (MCP) CVEs (frozen February 2026 snapshot), performs a multi-dimensional empirical breakdown across severity, CWE classes, affected stack layers, and root causes, and presents six defensive CVE case studies. Because its contribution is an empirical vulnerability measurement study and reproducible CVE curation dataset rather than a standalone reusable agent procedure—and its implementation-hardening takeaways complement existing MCP skills ([`mcp-server-design`](../skills/mcp-server-design/SKILL.md), [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), and [`mcp-tool-hijacking-defense`](../skills/mcp-tool-hijacking-defense/SKILL.md))—it belongs as a research brief paired with defensive rule updates.
+This paper constructs a curated vulnerability dataset of `24` validated Model Context Protocol (MCP) CVEs (frozen February 2026 snapshot), performs a multi-dimensional empirical breakdown across severity, CWE classes, affected stack layers, and root causes, and presents six defensive CVE case studies. Because its contribution is an empirical vulnerability measurement study and reproducible CVE curation dataset rather than a standalone reusable agent procedure—and its implementation-hardening takeaways complement existing MCP skills (`mcp-server-design`, [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), and `mcp-tool-hijacking-defense`)—it belongs as a research brief paired with defensive rule updates.
 
 ---
 

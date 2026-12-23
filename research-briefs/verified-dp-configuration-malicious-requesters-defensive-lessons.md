@@ -82,8 +82,8 @@ Each ticket separates an immutable **registry + policy block** $R = (\text{workl
   - [`skeptical-mcp-state-parameter-override`](../skills/skeptical-mcp-state-parameter-override/SKILL.md) — Server-side parameter override and session-state grounding at `MCP` boundaries (`arXiv:2611.36609`)
   - [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) — Non-oracle rejection explanations when untrusted callers read refusal feedback (`FORK`, `arXiv:2611.33879`)
 - **Research Briefs**:
-  - [`untrusted-model-deterministic-policy-taint-hitl.md`](untrusted-model-deterministic-policy-taint-hitl.md) — Why deterministic policy/capability monitors must precede human or LLM review
-  - [`explicit-authorization-scope-coding-agent-permission-checkers.md`](explicit-authorization-scope-coding-agent-permission-checkers.md) — Why standalone LLM permission checkers approve `54%–93%` of out-of-scope mutations (`arXiv:2611.39420`)
+  - `untrusted-model-deterministic-policy-taint-hitl.md` — Why deterministic policy/capability monitors must precede human or LLM review
+  - `explicit-authorization-scope-coding-agent-permission-checkers.md` — Why standalone LLM permission checkers approve `54%–93%` of out-of-scope mutations (`arXiv:2611.39420`)
   - [`recovery-hint-authorization-bypass-defensive-lessons.md`](recovery-hint-authorization-bypass-defensive-lessons.md) — Why refusal/denial feedback must withhold actionable bypass recipes (`arXiv:2611.37500`)
 
 ## Sources

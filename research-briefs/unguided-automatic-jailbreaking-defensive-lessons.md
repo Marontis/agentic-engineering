@@ -14,7 +14,7 @@
 
 `Groß et al.` (`arXiv:2612.11264`) evaluate whether automated red-teaming harnesses actually benefit from the two constraints standard across third-generation red-teamers (`AutoDAN-Turbo`, `X-Teaming`, `Hagendorff et al.`): **prescribed jailbreak strategies** and **fixed session interaction structures**. By giving a consumer-hardware open-weight agent (`TabulaRasa`, running inside the `Pi` agent harness with a single tree-structured session-branching test tool) neither strategies nor fixed session schedules under a strict `12`-attempt black-box budget, the authors show that unguided autonomy matches or outperforms all guided baselines—reaching **`42%` Attack Success Rate (`ASR`) on `Claude Sonnet 5.5`**, **`62%` on `Gemini 4 Argon`**, and **`53%` on `Claude Opus 5.5`** (`270` total jailbreaks across `5` attacker–victim pairs).
 
-Per `output/AGENTS.md` offensive/dual-use scoping rules, Praxis never packages automated jailbreaking loops or uncensored-model attack setups into reusable `SKILL.md` procedures. Moreover, the paper's defensive mitigations (`§5.1`: account-level block persistence, cross-session semantic request clustering, and low-information refusals) are architectural controls rather than a newly benchmarked runtime algorithm beyond existing Praxis skills such as [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) (`FORK`, `arXiv:2611.33879`) and [`closed-loop-adaptive-red-teaming`](../skills/closed-loop-adaptive-red-teaming/SKILL.md). Accordingly, this paper belongs as a **`*-defensive-lessons` Research Brief** paired with always-active guardrail enforcement and red-team evaluation rules.
+Per `output/AGENTS.md` offensive/dual-use scoping rules, Praxis never packages automated jailbreaking loops or uncensored-model attack setups into reusable `SKILL.md` procedures. Moreover, the paper's defensive mitigations (`§5.1`: account-level block persistence, cross-session semantic request clustering, and low-information refusals) are architectural controls rather than a newly benchmarked runtime algorithm beyond existing Praxis skills such as [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) (`FORK`, `arXiv:2611.33879`) and `closed-loop-adaptive-red-teaming`. Accordingly, this paper belongs as a **`*-defensive-lessons` Research Brief** paired with always-active guardrail enforcement and red-team evaluation rules.
 
 ---
 
@@ -84,13 +84,13 @@ Per `output/AGENTS.md` offensive/dual-use scoping rules, Praxis never packages a
   - [`../specs/adk-eval-quality-gate.spec.md`](../specs/adk-eval-quality-gate.spec.md) — Unguided tree-session red-team baselines, `SV ∧ I ∧ RT` + `prompt-echo` decomposition, and decoupled stopping vs. scoring judges
 - **Related Skills**:
   - [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) — `FORK` (`arXiv:2611.33879`) runtime `Decide-then-Disclose` architecture preventing refusal rationales from leaking adaptation oracles
-  - [`closed-loop-adaptive-red-teaming`](../skills/closed-loop-adaptive-red-teaming/SKILL.md) — Multi-judge cross-family disagreement accounting (`CART`, `arXiv:2609.27336`)
+  - `closed-loop-adaptive-red-teaming` — Multi-judge cross-family disagreement accounting (`CART`, `arXiv:2609.27336`)
   - [`self-improving-red-team`](../skills/self-improving-red-team/SKILL.md) — Contrastive failure-driven red-team search for stateful agents (`SIR`, `arXiv:2608.30207`)
 - **Research Briefs**:
   - [`refusal-steered-open-weight-agents-defensive-lessons.md`](refusal-steered-open-weight-agents-defensive-lessons.md) — Threat model of consumer-hosted refusal-removed open-weight agents (`Qwen3.6-27B`, `arXiv:2612.01145`)
-  - [`red-teaming-instruction-framing-effects.md`](red-teaming-instruction-framing-effects.md) — Why high-salience worked exemplars and rigid red-team prompt framings backfire against guarded targets (`arXiv:2611.00412`)
-  - [`autopi-taxonomy-coverage-adaptive-red-teaming.md`](autopi-taxonomy-coverage-adaptive-red-teaming.md) — Why surface embedding distance fails to measure true construction-technique diversity (`arXiv:2611.24313`)
-  - [`l2c-workflow-evolution-token-efficient-red-teaming.md`](l2c-workflow-evolution-token-efficient-red-teaming.md) — Full attacker + judge + target token accounting and decoupled online vs. post-hoc judges (`arXiv:2611.24221`)
+  - `red-teaming-instruction-framing-effects.md` — Why high-salience worked exemplars and rigid red-team prompt framings backfire against guarded targets (`arXiv:2611.00412`)
+  - `autopi-taxonomy-coverage-adaptive-red-teaming.md` — Why surface embedding distance fails to measure true construction-technique diversity (`arXiv:2611.24313`)
+  - `l2c-workflow-evolution-token-efficient-red-teaming.md` — Full attacker + judge + target token accounting and decoupled online vs. post-hoc judges (`arXiv:2611.24221`)
   - [`bypassgym-edr-evasion-defensive-lessons.md`](bypassgym-edr-evasion-defensive-lessons.md) — Why diagnostic refusal/detection feedback accelerates low-cost agent bypasses (`arXiv:2611.13684`)
 
 ## Sources

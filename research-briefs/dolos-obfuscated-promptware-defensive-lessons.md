@@ -80,13 +80,13 @@
   - [`native-resolution-agentic-input-purification`](../skills/native-resolution-agentic-input-purification/SKILL.md) — `4`-step overlapping native-resolution tiled diffusion purification (`DC-4` / `DC-4+`) against bounded $\ell_\infty$ visual perturbations (`arXiv:2611.34181`)
   - [`schema-derived-write-integrity-gate`](../skills/schema-derived-write-integrity-gate/SKILL.md) — Deterministic tool-argument write commitments and request n-gram grounding (`CapLite`, `arXiv:2611.17115`)
   - [`principal-context-permission-intersection`](../skills/principal-context-permission-intersection/SKILL.md) — Runtime principal-permission intersection blocking untrusted-input privilege escalation (`Conflux`, `arXiv:2611.08768`)
-  - [`compositional-coding-harness-reference-monitor`](../skills/compositional-coding-harness-reference-monitor/SKILL.md) — Ring-0 2D taint-lattice and capability reference monitoring for coding agents (`ActiveSecHarness`, `arXiv:2611.13960`)
+  - `compositional-coding-harness-reference-monitor` — Ring-0 2D taint-lattice and capability reference monitoring for coding agents (`ActiveSecHarness`, `arXiv:2611.13960`)
 - **Research Briefs**:
-  - [`repeat-after-me-black-box-adaptive-visual-pro.md`](repeat-after-me-black-box-adaptive-visual-pro.md) — Black-box adaptive visual prompt injection inducing native tool calls (`arXiv:2609.04533`)
-  - [`scale-induced-semantic-shift-vlm-web-agents.md`](scale-induced-semantic-shift-vlm-web-agents.md) — Cross-scale thumbnail downsampling visual injections and `ScaleGuard` (`arXiv:2611.16744`)
-  - [`conditional-protection-image-rendered-prompt-injection.md`](conditional-protection-image-rendered-prompt-injection.md) — Whole-page visual feature spread and limits of text-to-image rendering (`arXiv:2611.24231`)
-  - [`erase-multimodal-prompt-injection-self-distillation.md`](erase-multimodal-prompt-injection-self-distillation.md) — Representation self-distillation against multimodal prompt injection (`arXiv:2610.41307`)
-  - [`mpidetector-multimodal-prompt-injection-reasoning.md`](mpidetector-multimodal-prompt-injection-reasoning.md) — Visual-semantic decoupling for visible multimodal injection screening (`arXiv:2610.30202`)
+  - `repeat-after-me-black-box-adaptive-visual-pro.md` — Black-box adaptive visual prompt injection inducing native tool calls (`arXiv:2609.04533`)
+  - `scale-induced-semantic-shift-vlm-web-agents.md` — Cross-scale thumbnail downsampling visual injections and `ScaleGuard` (`arXiv:2611.16744`)
+  - `conditional-protection-image-rendered-prompt-injection.md` — Whole-page visual feature spread and limits of text-to-image rendering (`arXiv:2611.24231`)
+  - `erase-multimodal-prompt-injection-self-distillation.md` — Representation self-distillation against multimodal prompt injection (`arXiv:2610.41307`)
+  - `mpidetector-multimodal-prompt-injection-reasoning.md` — Visual-semantic decoupling for visible multimodal injection screening (`arXiv:2610.30202`)
 
 ## Sources
 

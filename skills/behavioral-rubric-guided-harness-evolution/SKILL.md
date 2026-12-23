@@ -71,7 +71,7 @@ From the same parent $H_t$, frozen $\mathcal{R}_t$, and `TopK = 3` linked eviden
 
 ### Step 4: Update Provenance Links, Screen Applicability Before Cross-Domain Transfer, and Gate Final Acceptance
 
-1. **Persist all evaluated candidates and select the next parent**: Record every generated candidate—**including unselected and failed realizations**—with its evaluation metrics in $(\mathbb{M}_{t+1}^I, \mathcal{L}_{t+1}^{RI})$. When selecting among candidates on $\mathcal{D}_{\mathrm{evo}}$, pair held-in selection (`Eq. 16`) with cross-fitted confirmation ([`cross-fitted-double-checked-rsi-acceptance`](../cross-fitted-double-checked-rsi-acceptance/SKILL.md)) when $K$ grows, and pass the final evolved harness through `"DO: Pass every self-modification through one acceptance gate"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md) on untouched held-out tasks and strict security testbeds.
+1. **Persist all evaluated candidates and select the next parent**: Record every generated candidate—**including unselected and failed realizations**—with its evaluation metrics in $(\mathbb{M}_{t+1}^I, \mathcal{L}_{t+1}^{RI})$. When selecting among candidates on $\mathcal{D}_{\mathrm{evo}}$, pair held-in selection (`Eq. 16`) with cross-fitted confirmation (`cross-fitted-double-checked-rsi-acceptance`) when $K$ grows, and pass the final evolved harness through `"DO: Pass every self-modification through one acceptance gate"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md) on untouched held-out tasks and strict security testbeds.
 2. **Enforce `3`-criterion applicability screening before cross-environment rubric transfer (`§4.4.2`, `Appendix G.8`)**: Transfer **only** rubric tuples $(g_\rho, a_\rho, b_\rho)$ into the target rubric bank (never source patches, traces, or harness code), and admit a source rubric **only** if an independent target-aware judge scores `cross_environment_relevance >= 4`, `behavioral_generality >= 4`, and `overall_score = (relevance + generality + transfer_risk) / 3 >= 4.0` (`5 / 8` overlap [`62.5%` precision, `83.3%` recall, `55.6%` Jaccard] with human screening, `Table 14` [`PDF`]), allowing target-environment evolution to confirm, refine, or deactivate imported rubrics before editing.
 
 ## Environment Caveats
@@ -101,14 +101,14 @@ From the same parent $H_t$, frozen $\mathcal{R}_t$, and `TopK = 3` linked eviden
 - **Related Skills**:
   - [`skill-design-methodology`](../skill-design-methodology/SKILL.md) — Subtask-level decomposition and specificity $\times$ abstractness auditing (`arXiv:2608.20274`)
   - [`complementary-wake-sleep-harness-self-improvement`](../complementary-wake-sleep-harness-self-improvement/SKILL.md) — Paired-flip wake locality probes and sleep-stage core consolidation (`CLS-RSI`, `arXiv:2612.35114`)
-  - [`cross-fitted-double-checked-rsi-acceptance`](../cross-fitted-double-checked-rsi-acceptance/SKILL.md) — Cross-fitted out-of-fold candidate selection across multiple proposals (`Double-CF`, `arXiv:2612.35155`)
+  - `cross-fitted-double-checked-rsi-acceptance` — Cross-fitted out-of-fold candidate selection across multiple proposals (`Double-CF`, `arXiv:2612.35155`)
   - [`lean-state-machine-harness-contract-verification`](../lean-state-machine-harness-contract-verification/SKILL.md) — Verifying structural harness modifications against Lean 4 state-machine contracts (`KiroLean`, `arXiv:2612.33911`)
-  - [`trace-diagnosed-gated-harness-building`](../trace-diagnosed-gated-harness-building/SKILL.md) — Trace-diagnosed gated harness construction
+  - `trace-diagnosed-gated-harness-building` — Trace-diagnosed gated harness construction
   - [`reference-trajectory-harness-evolution`](../reference-trajectory-harness-evolution/SKILL.md) — Reference-trajectory credit assignment in harness evolution (`HarnessEvolve`, `arXiv:2609.00829`)
   - [`tool-implementation-grounded-skill-revision`](../tool-implementation-grounded-skill-revision/SKILL.md) — AST/tool-implementation-grounded skill revision (`VISE`, `arXiv:2611.32480`)
   - [`knowledge-compounding-loop`](../knowledge-compounding-loop/SKILL.md) — Three-layer trace-to-knowledge consolidation surviving rollbacks (`WikiSkill`, `arXiv:2608.27454`)
 - **Research Briefs**:
-  - [`../../research-briefs/rubric-artifact-bias-in-llm-judges.md`](../../research-briefs/rubric-artifact-bias-in-llm-judges.md) — Guarding rubric evaluators against surface artifact bias
+  - `../../research-briefs/rubric-artifact-bias-in-llm-judges.md` — Guarding rubric evaluators against surface artifact bias
 
 ## Sources
 

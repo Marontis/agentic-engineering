@@ -8,7 +8,7 @@
 
 The findings reduce to a short set of authoring guidelines for tool error
 text, which belong in the existing
-[`mcp-server-design`](../skills/mcp-server-design/SKILL.md) skill (a section
+`mcp-server-design` skill (a section
 was added there). This brief holds the evidence.
 
 ---

@@ -78,7 +78,7 @@ gpt-oss; 12 trojan behavior types; 5 replicates):
   their scores").
 - **Review skills as a package, not file by file.**
 - **Red-team the assembled pipeline with an adaptive attacker**
-  ([closed-loop-adaptive-red-teaming](../skills/closed-loop-adaptive-red-teaming/SKILL.md)),
+  (`closed-loop-adaptive-red-teaming`),
   and score false positives on benign skills alongside detection.
 
 ## Relevance to Praxis

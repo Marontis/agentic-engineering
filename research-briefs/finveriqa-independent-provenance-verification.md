@@ -59,6 +59,6 @@ On **every single corrupted item** across both models (`0` exceptions out of `10
 
 - [`rag-hallucination-repair`](../skills/rag-hallucination-repair/SKILL.md) — Claim-level source verification and repair (`arXiv:2608.29307`)
 - [`rag-evidence-triage`](../skills/rag-evidence-triage/SKILL.md) — Classifying retrieved evidence sufficiency and conflict (`arXiv:2608.27661`)
-- [`receipt-bound-mcp-prose-supervision`](../skills/receipt-bound-mcp-prose-supervision/SKILL.md) — Provenance-gated durable memory and wire-mirror de-syndication (`Epistemic Guard`, `arXiv:2611.27095`)
+- `receipt-bound-mcp-prose-supervision` — Provenance-gated durable memory and wire-mirror de-syndication (`Epistemic Guard`, `arXiv:2611.27095`)
 - [`rules/adk-security-and-evaluation.md`](../rules/adk-security-and-evaluation.md) — `"DON'T: Feed unverified single-sided evidence passages into fact-checking judges without provenance and rebuttal checks"`
 - [`rules/skill-system-design.md`](../rules/skill-system-design.md) — `"DO: Keep deterministic steps in code and explicit graph edges; delegate to LLMs only for reasoning"`

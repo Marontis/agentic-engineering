@@ -21,9 +21,9 @@ Use this procedure inside **alternating model–harness co-evolution loops** ($\
 - Both model weights (e.g., rank-`64` LoRA adapters under `GRPO`) and multi-component Python runtime harnesses (system instructions, tool implementations/registrations, context/memory management, control flow, and delegation) evolve repeatedly, shifting failure responsibility from predominantly harness deficits early (`74%–79%`) toward model deficits late (`41.3%–46.8%` harness share by Round `40`) and rendering earlier harness workarounds redundant or actively harmful as the policy matures.
 
 **Do NOT use when:**
-- **Model weights are strictly frozen** (closed APIs or read-only deployments): $\Delta^{\mathrm{M}}_t(x) \equiv 0$, reducing allocation to pure attribution routing (`+2.3` to `+3.9` pp over `AHE` and `Self-Harness`, `Table 22`); prefer dedicated frozen-weight procedures such as [`regularized-harness-evolution`](../regularized-harness-evolution/SKILL.md), [`trace-diagnosed-gated-harness-building`](../trace-diagnosed-gated-harness-building/SKILL.md), or [`reference-trajectory-harness-evolution`](../reference-trajectory-harness-evolution/SKILL.md).
-- **A single shared-weight adapter co-trains compact (`< 1,500`-char) per-workflow Markdown skills or SQL views over short (`~10`-round) budgets**: co-training one LoRA adapter jointly as `Improver` + `Solver` via case-balanced counterfactual `GRPO` beats separate/untrained proposers (`85.1%` vs. `51.6%`); use [`dual-role-model-harness-coevolution`](../dual-role-model-harness-coevolution/SKILL.md) (`MedicalRSI`, `arXiv:2611.26806`).
-- **Two-tier embodied/VLA control pairs a frozen deliberative coding harness with a continuous flow-matching/diffusion action policy**: use state-matched `3`-route `P2H` repair + asymmetric-proximity `CPD` + `EWC` in [`reciprocal-p2h-h2p-coevolution`](../reciprocal-p2h-h2p-coevolution/SKILL.md) (`RoboEvo^2`, `arXiv:2611.34675`).
+- **Model weights are strictly frozen** (closed APIs or read-only deployments): $\Delta^{\mathrm{M}}_t(x) \equiv 0$, reducing allocation to pure attribution routing (`+2.3` to `+3.9` pp over `AHE` and `Self-Harness`, `Table 22`); prefer dedicated frozen-weight procedures such as [`regularized-harness-evolution`](../regularized-harness-evolution/SKILL.md), `trace-diagnosed-gated-harness-building`, or [`reference-trajectory-harness-evolution`](../reference-trajectory-harness-evolution/SKILL.md).
+- **A single shared-weight adapter co-trains compact (`< 1,500`-char) per-workflow Markdown skills or SQL views over short (`~10`-round) budgets**: co-training one LoRA adapter jointly as `Improver` + `Solver` via case-balanced counterfactual `GRPO` beats separate/untrained proposers (`85.1%` vs. `51.6%`); use `dual-role-model-harness-coevolution` (`MedicalRSI`, `arXiv:2611.26806`).
+- **Two-tier embodied/VLA control pairs a frozen deliberative coding harness with a continuous flow-matching/diffusion action policy**: use state-matched `3`-route `P2H` repair + asymmetric-proximity `CPD` + `EWC` in `reciprocal-p2h-h2p-coevolution` (`RoboEvo^2`, `arXiv:2611.34675`).
 
 ## Core Insight
 
@@ -106,17 +106,17 @@ In each round $t$:
   - [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Long-horizon model–harness co-evolution routing, leakage scanning, and acceptance gating
   - [`../../specs/skill-library.spec.md`](../../specs/skill-library.spec.md) — Pruning obsolete harness tools/mechanisms via explicit net-deletion guidance
 - **Related Skills**:
-  - [`dual-role-model-harness-coevolution`](../dual-role-model-harness-coevolution/SKILL.md) — Shared-weight `Improver`+`Solver` LoRA `GRPO` over compact workflow skills/SQL views (`MedicalRSI`, `arXiv:2611.26806`)
-  - [`reciprocal-p2h-h2p-coevolution`](../reciprocal-p2h-h2p-coevolution/SKILL.md) — `3`-route coding-harness repair + asymmetric-proximity `CPD` for embodied VLA policies (`RoboEvo^2`, `arXiv:2611.34675`)
-  - [`observation-attributed-tool-data-sampling`](../observation-attributed-tool-data-sampling/SKILL.md) — Counterfactual observation-probe data mixtures (`PADS`) under outcome-only tool `GRPO` (`AOVO`, `arXiv:2611.28558`)
+  - `dual-role-model-harness-coevolution` — Shared-weight `Improver`+`Solver` LoRA `GRPO` over compact workflow skills/SQL views (`MedicalRSI`, `arXiv:2611.26806`)
+  - `reciprocal-p2h-h2p-coevolution` — `3`-route coding-harness repair + asymmetric-proximity `CPD` for embodied VLA policies (`RoboEvo^2`, `arXiv:2611.34675`)
+  - `observation-attributed-tool-data-sampling` — Counterfactual observation-probe data mixtures (`PADS`) under outcome-only tool `GRPO` (`AOVO`, `arXiv:2611.28558`)
   - [`regularized-harness-evolution`](../regularized-harness-evolution/SKILL.md) — Bounded editable envelopes and OOD regularization for frozen-weight harness evolution (`RRSI`, `arXiv:2609.24972`)
-  - [`trace-diagnosed-gated-harness-building`](../trace-diagnosed-gated-harness-building/SKILL.md) — Per-model contrastive trace diagnosis and two-stage permutation gating (`RB`, `arXiv:2611.36559`)
+  - `trace-diagnosed-gated-harness-building` — Per-model contrastive trace diagnosis and two-stage permutation gating (`RB`, `arXiv:2611.36559`)
 - **Research Briefs**:
-  - [`../../research-briefs/joint-harness-weight-optimization.md`](../../research-briefs/joint-harness-weight-optimization.md) — Alternating rejection-sampling weight updates and harness search (`WHALE`, `arXiv:2609.00196`)
-  - [`../../research-briefs/coevo-policy-aware-context-evolution.md`](../../research-briefs/coevo-policy-aware-context-evolution.md) — Entropy/attention-steered prompt edits every `5` `GRPO` steps (`COEVO`, `arXiv:2609.33398`)
-  - [`../../research-briefs/basersi-training-free-harness-internalization.md`](../../research-briefs/basersi-training-free-harness-internalization.md) — Forward-only `ReGap`/`ReKey` harness internalization into low-activity MLP neurons (`BaseRSI`, `arXiv:2611.24578`)
+  - `../../research-briefs/joint-harness-weight-optimization.md` — Alternating rejection-sampling weight updates and harness search (`WHALE`, `arXiv:2609.00196`)
+  - `../../research-briefs/coevo-policy-aware-context-evolution.md` — Entropy/attention-steered prompt edits every `5` `GRPO` steps (`COEVO`, `arXiv:2609.33398`)
+  - `../../research-briefs/basersi-training-free-harness-internalization.md` — Forward-only `ReGap`/`ReKey` harness internalization into low-activity MLP neurons (`BaseRSI`, `arXiv:2611.24578`)
   - [`../../research-briefs/tmin-terminal-agent-rl-and-reward-hacking.md`](../../research-briefs/tmin-terminal-agent-rl-and-reward-hacking.md) — Why containerized terminal RL requires runtime anti-cheating judges beyond static path guards (`TMin`, `arXiv:2612.04874`)
-  - [`../../research-briefs/waiting-for-godel-editor-advantage-rsi-measurement.md`](../../research-briefs/waiting-for-godel-editor-advantage-rsi-measurement.md) — Distinguishing fixed-outer-loop co-evolution from open-ended meta-editor improvement (`arXiv:2612.06167`)
+  - `../../research-briefs/waiting-for-godel-editor-advantage-rsi-measurement.md` — Distinguishing fixed-outer-loop co-evolution from open-ended meta-editor improvement (`arXiv:2612.06167`)
 
 ## Sources
 

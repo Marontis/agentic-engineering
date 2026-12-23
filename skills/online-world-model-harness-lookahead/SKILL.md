@@ -96,5 +96,5 @@ Once the $T$-round search finishes, pass the final incumbent harness through **"
 - **Related Skills**:
   - [`belief-calibrated-scaffold-optimization`](../belief-calibrated-scaffold-optimization/SKILL.md) — Persistent prompt-level causal hypothesis world model (`BCO`, `arXiv:2609.01861`)
   - [`mcts-full-harness-optimization`](../mcts-full-harness-optimization/SKILL.md) — Execution-driven MCTS over multi-file agent harnesses (`HarnessFlow`, `arXiv:2611.06254`)
-  - [`causally-ordered-layered-harness-evolution`](../causally-ordered-layered-harness-evolution/SKILL.md) — Locked 3-layer evaluation floor + bottom-up 4-layer causal execution diagnosis (`SearchEvo`, `arXiv:2612.15230`)
-  - [`task-conditioned-model-harness-weaving`](../task-conditioned-model-harness-weaving/SKILL.md) — Continual task-conditioned executor routing and typed harness component composition (`HarnessWeaver`, `arXiv:2612.16328`)
+  - `causally-ordered-layered-harness-evolution` — Locked 3-layer evaluation floor + bottom-up 4-layer causal execution diagnosis (`SearchEvo`, `arXiv:2612.15230`)
+  - `task-conditioned-model-harness-weaving` — Continual task-conditioned executor routing and typed harness component composition (`HarnessWeaver`, `arXiv:2612.16328`)

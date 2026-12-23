@@ -95,10 +95,10 @@ Live inspection (`execute_code` during `execute_task`) and mid-solve cancellatio
   - [`adk-agentic-workflow.spec.md`](../../specs/adk-agentic-workflow.spec.md) — Long-running asynchronous tool execution and live state coordination
   - [`agent-sandbox.spec.md`](../../specs/agent-sandbox.spec.md) — Loopback bridge binding, exclusive-compute scheduling, and status-polling limits
 - **Related Skills**:
-  - [`mcp-server-design`](../mcp-server-design/SKILL.md) — General MCP tool schema, pagination, and error-formatting conventions
-  - [`tiered-contract-readiness-gate`](../tiered-contract-readiness-gate/SKILL.md) — Keeping model inference out of MCP servers via deterministic server-side logic
-  - [`pooled-prover-verification-service`](../pooled-prover-verification-service/SKILL.md) — Managing warm, stateful interactive verification engines (`Isabelle/PIDE`) across concurrent agent sessions
-  - [`serial-slot-accelerator-command-scheduling`](../serial-slot-accelerator-command-scheduling/SKILL.md) — Separating fast parallel inspection from exclusive serial compute slots
+  - `mcp-server-design` — General MCP tool schema, pagination, and error-formatting conventions
+  - `tiered-contract-readiness-gate` — Keeping model inference out of MCP servers via deterministic server-side logic
+  - `pooled-prover-verification-service` — Managing warm, stateful interactive verification engines (`Isabelle/PIDE`) across concurrent agent sessions
+  - `serial-slot-accelerator-command-scheduling` — Separating fast parallel inspection from exclusive serial compute slots
 - **Research Briefs**:
   - [`mcp-code-mode-return-shape-stubs-vs-routers.md`](../../research-briefs/mcp-code-mode-return-shape-stubs-vs-routers.md) — Two-meta-tool `Code Mode` (`search + execute`) trade-offs on stateless tool catalogs
   - [`mcp-vs-cli-tool-integration-analysis.md`](../../research-briefs/mcp-vs-cli-tool-integration-analysis.md) — Progressive disclosure token economics (`71%–99%` schema reduction)

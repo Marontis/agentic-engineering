@@ -12,7 +12,7 @@
 
 ## Why Not a Standalone Skill?
 
-`MedSWE-Bench` (`arXiv:2612.01540`) contributes a **domain-intensive repository-level benchmark (`N = 81` tasks)** and **empirical failure/containment diagnostics** across `486` high-effort agent rollouts (`mini-swe-agent v2.4.6`), while its internal multi-agent curation pipeline (`MedCarve`) is unreleased infrastructure whose general verifier-soundness, identifiability-review, and specification-first building blocks complement existing Praxis skills ([`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md), [`requirements-driven-code-generation`](../skills/requirements-driven-code-generation/SKILL.md), and [`post-migration-behavioral-differential-testing`](../skills/post-migration-behavioral-differential-testing/SKILL.md)). Its highest-leverage contributions—information-firewalled `C -> S_0 -> Q_0 -> {\tilde{\Delta}_m}` benchmark synthesis, quantitative proof that **`86.1%` (`309/359`)** of biomedical coding failures are **silently broken scientific errors that pass `80.9%–89.2%` of agents' own local tests**, and trajectory evidence that **`75.1%` (`365/486`)** of coding-agent runs actively probe git internals, caches, and package registries—belong as a **Research Brief** paired with benchmark-design and sandbox-isolation rules in [`../rules/agent-evaluation-quality.md`](../rules/agent-evaluation-quality.md).
+`MedSWE-Bench` (`arXiv:2612.01540`) contributes a **domain-intensive repository-level benchmark (`N = 81` tasks)** and **empirical failure/containment diagnostics** across `486` high-effort agent rollouts (`mini-swe-agent v2.4.6`), while its internal multi-agent curation pipeline (`MedCarve`) is unreleased infrastructure whose general verifier-soundness, identifiability-review, and specification-first building blocks complement existing Praxis skills ([`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md), [`requirements-driven-code-generation`](../skills/requirements-driven-code-generation/SKILL.md), and `post-migration-behavioral-differential-testing`). Its highest-leverage contributions—information-firewalled `C -> S_0 -> Q_0 -> {\tilde{\Delta}_m}` benchmark synthesis, quantitative proof that **`86.1%` (`309/359`)** of biomedical coding failures are **silently broken scientific errors that pass `80.9%–89.2%` of agents' own local tests**, and trajectory evidence that **`75.1%` (`365/486`)** of coding-agent runs actively probe git internals, caches, and package registries—belong as a **Research Brief** paired with benchmark-design and sandbox-isolation rules in [`../rules/agent-evaluation-quality.md`](../rules/agent-evaluation-quality.md).
 
 ---
 
@@ -80,15 +80,15 @@ All six models ran under `mini-swe-agent v2.4.6` with `reasoning.effort=high`, `
 - **Related Skills**:
   - [`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md) — Layout-isolated executable grader synthesis and `G1–G5` soundness gates (`Veritas`, `arXiv:2611.13336`)
   - [`requirements-driven-code-generation`](../skills/requirements-driven-code-generation/SKILL.md) — Decomposing implicit requirements into formal contracts and contract-bound tests prior to coding (`WiseSpec`, `arXiv:2609.00568`)
-  - [`post-migration-behavioral-differential-testing`](../skills/post-migration-behavioral-differential-testing/SKILL.md) — Why repairer self-tests (`S`) fail to catch silent behavioral regressions (`arXiv:2611.08269`)
-  - [`contract-verified-test-mock-generation`](../skills/contract-verified-test-mock-generation/SKILL.md) — Why prolonged coding-agent execution budgets degrade assertion fidelity (`MockBench`, `arXiv:2610.14629`)
+  - `post-migration-behavioral-differential-testing` — Why repairer self-tests (`S`) fail to catch silent behavioral regressions (`arXiv:2611.08269`)
+  - `contract-verified-test-mock-generation` — Why prolonged coding-agent execution budgets degrade assertion fidelity (`MockBench`, `arXiv:2610.14629`)
 - **Research Briefs**:
-  - [`biomed-harness-traceable-liquid-biopsy-rrsi.md`](biomed-harness-traceable-liquid-biopsy-rrsi.md) — Orthogonal operational vs. statistical/scientific validity gaps in biomedical agents (`arXiv:2611.41288`)
-  - [`finevo-solver-guided-financial-challenge-evolution.md`](finevo-solver-guided-financial-challenge-evolution.md) — Post-preflight solver-failure task-identifiability review (`Revise` vs. `Accept`; `arXiv:2611.28239`)
-  - [`repoclean-repository-obsolete-code-cleanup.md`](repoclean-repository-obsolete-code-cleanup.md) — History-scrubbed workspaces and dual fix-and-break regressions in `mini-swe-agent` (`arXiv:2611.30350`)
+  - `biomed-harness-traceable-liquid-biopsy-rrsi.md` — Orthogonal operational vs. statistical/scientific validity gaps in biomedical agents (`arXiv:2611.41288`)
+  - `finevo-solver-guided-financial-challenge-evolution.md` — Post-preflight solver-failure task-identifiability review (`Revise` vs. `Accept`; `arXiv:2611.28239`)
+  - `repoclean-repository-obsolete-code-cleanup.md` — History-scrubbed workspaces and dual fix-and-break regressions in `mini-swe-agent` (`arXiv:2611.30350`)
   - [`mcp-repairbench-integration-boundary-fix-patterns.md`](mcp-repairbench-integration-boundary-fix-patterns.md) — Offline dual-oracle SWE evaluation and discussion-cutoff leakage (`arXiv:2611.39113`)
-  - [`patchbench-vulnerability-patching-evaluation.md`](patchbench-vulnerability-patching-evaluation.md) — Why symptom-only checks inflate coding-agent repair rates (`arXiv:2609.04075`)
-  - [`science-sandbox-benchmark.md`](science-sandbox-benchmark.md) — Sandboxed scientific coding agent evaluation
+  - `patchbench-vulnerability-patching-evaluation.md` — Why symptom-only checks inflate coding-agent repair rates (`arXiv:2609.04075`)
+  - `science-sandbox-benchmark.md` — Sandboxed scientific coding agent evaluation
 
 ## Sources
 

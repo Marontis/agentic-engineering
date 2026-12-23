@@ -28,9 +28,9 @@ Use this skill when a manager or orchestrator agent decomposes a complex task in
 - You want **zero LLM-judge token overhead** at the per-subtask aggregation barrier while preserving clean-task utility statistically indistinguishable from LLM summarization.
 
 **When to prefer an alternative:**
-- **Executable or formally verifiable outputs** (code patches, Lean 4 proofs, GPU kernels, SQL queries): Score candidates directly with an isolated deterministic verifier rather than semantic embedding consensus (see [`parallel-small-team-tts-scaling`](../parallel-small-team-tts-scaling/SKILL.md) and [`certified-task-verifier-harness`](../certified-task-verifier-harness/SKILL.md)).
+- **Executable or formally verifiable outputs** (code patches, Lean 4 proofs, GPU kernels, SQL queries): Score candidates directly with an isolated deterministic verifier rather than semantic embedding consensus (see `parallel-small-team-tts-scaling` and [`certified-task-verifier-harness`](../certified-task-verifier-harness/SKILL.md)).
 - **Subjective preference or pluralistic policy consultations**: Trimming the $f_i + 1$ farthest responses intentionally discards outliers; when minorities represent good-faith viewpoints rather than Byzantine adversaries, preserve minority dissent per `"DO: Preserve minority viewpoints in agent voting and consensus"` in [`multi-agent-coordination.md`](../../rules/multi-agent-coordination.md).
-- **Single-worker evidence reading ($m_i = 1$) over untrusted files**: A group of size `1` is a single point of failure (`1.00` ASR); either expand to a redundant group or forward verbatim primary source records to a strong grounded verifier (see [`weakest-agent-delegation-safety-collapse.md`](../../research-briefs/weakest-agent-delegation-safety-collapse.md)).
+- **Single-worker evidence reading ($m_i = 1$) over untrusted files**: A group of size `1` is a single point of failure (`1.00` ASR); either expand to a redundant group or forward verbatim primary source records to a strong grounded verifier (see `weakest-agent-delegation-safety-collapse.md`).
 
 ---
 
@@ -136,7 +136,7 @@ $$C(m_i, f_i) = 1 + 2\sqrt{\frac{m_i - f_i - 2}{m_i - 2f_i - 1}}.$$
 | Failure Mode | Trigger | Mitigation |
 |:---|:---|:---|
 | **Benign dispersion / multi-modal subtasks** | Subtask is open-ended (e.g., creative design) or too hard for benign workers ($\sigma_i$ large, `Assumption 1` violated; `Section 9`) | Decompose into narrower verifiable subtasks first; monitor mean neighbor cosine $\bar{s}_i$ and abstain/escalate on high dispersion |
-| **Shared benign misconceptions or poisoned shared corpus** | Majority of workers read the same forged file or share identical model blind spots | Diversify LLM families (`2 -> 8` models), partition retrieval sources, and forward primary source records to a grounded verifier ([`weakest-agent-delegation-safety-collapse.md`](../../research-briefs/weakest-agent-delegation-safety-collapse.md)) |
+| **Shared benign misconceptions or poisoned shared corpus** | Majority of workers read the same forged file or share identical model blind spots | Diversify LLM families (`2 -> 8` models), partition retrieval sources, and forward primary source records to a grounded verifier (`weakest-agent-delegation-safety-collapse.md`) |
 | **Under-provisioned fault bound ($f_i$ too small or $m_i < 2f_i + 2$)** | Setting $f_i = 1$ when `2` workers collude (`Fig. 8`), or $m_i = 2f_i + 1$ (zero denominator in $C(m_i, f_i)$) | Enforce $m_i \ge 2f_i + 2$ and set conservative default $f_i = \lfloor (m_i - 2)/2 \rfloor$ |
 | **Subtle numeric/negation inversions in long prose** | Embedding cosine stays high (`> 0.95`) despite a single flipped number, sign, or entity in a malicious candidate | Extract structured JSON/atomic fields before embedding or run deterministic entity/number consistency checks across $N_i^{k^*}$ |
 | **Cost of $m_i \times$ parallel worker calls** | Running $m_i = 10$ workers per subtask inflates token spend on low-risk internal subtasks | Apply `SecMAS` selectively on untrusted/federated worker boundaries and benchmark against compute-matched baselines ([`pace-multi-agent-compute-parity-synthesis.md`](../../research-briefs/pace-multi-agent-compute-parity-synthesis.md)) |
@@ -151,11 +151,11 @@ $$C(m_i, f_i) = 1 + 2\sqrt{\frac{m_i - f_i - 2}{m_i - 2f_i - 1}}.$$
   - [`recursive-improvement.md`](../../rules/recursive-improvement.md) — `"DO: Pass every self-modification through one acceptance gate"`
 - **Related Skills**:
   - [`debate-consensus-memory-calibration`](../debate-consensus-memory-calibration/SKILL.md) — Experience-memory confidence reweighting when interactive deliberation is used instead of independent parallel solving (`arXiv:2609.03619`)
-  - [`tainted-message-clean-room-recovery`](../tainted-message-clean-room-recovery/SKILL.md) — Clean-room state recovery after tainted inter-agent messages (`arXiv:2609.26072`)
-  - [`proof-carrying-agent-messages`](../proof-carrying-agent-messages/SKILL.md) — Merkle-proven execution log receipts for verifying claimed tool side effects across handoffs (`arXiv:2610.39109`)
-  - [`parallel-small-team-tts-scaling`](../parallel-small-team-tts-scaling/SKILL.md) — Verifier-selected parallel flat teams when an exact executable scorer replaces embedding consensus (`arXiv:2611.09798`)
+  - `tainted-message-clean-room-recovery` — Clean-room state recovery after tainted inter-agent messages (`arXiv:2609.26072`)
+  - `proof-carrying-agent-messages` — Merkle-proven execution log receipts for verifying claimed tool side effects across handoffs (`arXiv:2610.39109`)
+  - `parallel-small-team-tts-scaling` — Verifier-selected parallel flat teams when an exact executable scorer replaces embedding consensus (`arXiv:2611.09798`)
 - **Related Research Briefs**:
-  - [`weakest-agent-delegation-safety-collapse.md`](../../research-briefs/weakest-agent-delegation-safety-collapse.md) — Why ungrounded single-worker delegation (`m_i = 1`) and ungrounded aggregators inherit `94.7%–98.0%` of corrupted worker errors (`arXiv:2611.17520`)
+  - `weakest-agent-delegation-safety-collapse.md` — Why ungrounded single-worker delegation (`m_i = 1`) and ungrounded aggregators inherit `94.7%–98.0%` of corrupted worker errors (`arXiv:2611.17520`)
   - [`pace-multi-agent-compute-parity-synthesis.md`](../../research-briefs/pace-multi-agent-compute-parity-synthesis.md) — Auditing multi-agent token/cost parity ($\mathbf{R}$) against $k$-sample single-agent baselines (`arXiv:2611.17610`)
 
 ## Sources

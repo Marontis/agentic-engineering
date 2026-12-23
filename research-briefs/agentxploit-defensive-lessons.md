@@ -74,7 +74,7 @@ argument, and the tool's own validation doesn't match what actually executes.
   runtime testing of the deployed agent each miss findings the other
   catches (71.8% path recovery vs 88.0% oracle exploitation). Pair code
   review with adaptive runtime red-teaming
-  ([`closed-loop-adaptive-red-teaming`](../skills/closed-loop-adaptive-red-teaming/SKILL.md))
+  (`closed-loop-adaptive-red-teaming`)
   under the controls in
   [`pentest-harness-assurance`](../skills/pentest-harness-assurance/SKILL.md).
 - **A low attack-success rate on one benchmark is not a security

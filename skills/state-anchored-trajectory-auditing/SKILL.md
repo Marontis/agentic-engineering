@@ -99,5 +99,5 @@ Combine the deterministic anchors (`SDI`, `CII`, `VAD`) and calibrated semantic 
 
 - [`verified-policy-action-governance`](../verified-policy-action-governance/SKILL.md) — Pre-execution SMT verification of bounded per-call records against frozen deterministic policies (use at synchronous single-action boundaries; combine with this skill for cross-session multi-agent drift).
 - [`dependency-scoped-plan-validation`](../dependency-scoped-plan-validation/SKILL.md) — Validates that pending tool calls derive from un-superseded memory dependencies before dispatch.
-- [`pre-execution-action-auditing`](../pre-execution-action-auditing/SKILL.md) — Audits individual tool calls against localized evidence spans prior to execution.
+- `pre-execution-action-auditing` — Audits individual tool calls against localized evidence spans prior to execution.
 - [`black-box-trajectory-risk-monitoring`](../black-box-trajectory-risk-monitoring/SKILL.md) — Early trajectory risk prediction from observable macro/micro behavioral features.

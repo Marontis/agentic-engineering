@@ -6,7 +6,7 @@
 
 ## Why Not a Skill?
 
-The paper is a benchmark measuring one design variable, how functionality is split into MCP tools. The takeaway is a design heuristic for MCP server authors, so it has been added to the existing [`mcp-server-design`](../skills/mcp-server-design/SKILL.md) skill ("Monolithic Single Tool" anti-pattern and a checklist item) instead of becoming a new skill.
+The paper is a benchmark measuring one design variable, how functionality is split into MCP tools. The takeaway is a design heuristic for MCP server authors, so it has been added to the existing `mcp-server-design` skill ("Monolithic Single Tool" anti-pattern and a checklist item) instead of becoming a new skill.
 
 ## Core Concept
 
@@ -30,8 +30,8 @@ The domain logic and data store stay the same; only the tool schemas change, acr
 
 ## Relevance to Praxis
 
-- Extends [`mcp-server-design`](../skills/mcp-server-design/SKILL.md). That skill already warns against 1:1 endpoint-to-tool mapping (the L4 end). This paper adds evidence against the other end, the single "do everything" tool with an operation argument.
-- Complements brief [`closed-world-tool-hallucination`](closed-world-tool-hallucination.md): larger argument schemas are where small models fail, so schema-level validation matters most at L1/L2.
+- Extends `mcp-server-design`. That skill already warns against 1:1 endpoint-to-tool mapping (the L4 end). This paper adds evidence against the other end, the single "do everything" tool with an operation argument.
+- Complements brief `closed-world-tool-hallucination`: larger argument schemas are where small models fail, so schema-level validation matters most at L1/L2.
 - Decision heuristic for edge or small-model deployments: group tools by task class (about 4 per server surface) and keep each tool's arguments simple. Re-benchmark granularity per target model (see M7 in the deconfliction report).
 
 > Source: Paschalides et al., "MCP-GRANITE Benchmark: GRANularity Interface TEsting for MCP-Based LLM Agents" (arXiv:2609.24161)

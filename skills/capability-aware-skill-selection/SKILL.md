@@ -223,7 +223,7 @@ the true optimum, where δ is the optimization error (0 for BPS).
 - You have no execution records to fit κ
 
 Note: the <10 threshold here is for *selection*. The <30 threshold in
-[`graph-of-skills-scaling`](../graph-of-skills-scaling/SKILL.md) is for
+`graph-of-skills-scaling` is for
 whether to build a skill graph at all. When a graph is used, it
 produces the candidate pool and this skill selects the final set from
 it.

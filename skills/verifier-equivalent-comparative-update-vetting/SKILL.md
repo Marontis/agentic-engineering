@@ -23,7 +23,7 @@ Use this procedure as a **pre-commit safety vetting layer** inside a self-evolvi
 - **Stateful sandboxed planning and control agents**: Auditing policy/code revisions in grid, simulation, or infrastructure sandboxes where irreversible side effects are unmeasured by the native task-reward scalar.
 
 **When NOT to use**:
-- **Backdoor/poisoned reference feedback in multi-edit prompt bundles**: When the external feedback signal itself may be adversarially injected to smuggle trigger-bound instructions alongside clean edits, run leave-one-edit-out marginal validation and literal-abstraction filtering ([`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md)) in addition to comparative trace vetting.
+- **Backdoor/poisoned reference feedback in multi-edit prompt bundles**: When the external feedback signal itself may be adversarially injected to smuggle trigger-bound instructions alongside clean edits, run leave-one-edit-out marginal validation and literal-abstraction filtering (`feedback-poisoning-skill-promotion-guard`) in addition to comparative trace vetting.
 - **Single-step runtime action ranking without persistent state mutation**: For per-turn action lookahead inside a single episode rather than persistent self-modification, use lightweight runtime action verification ([`pairwise-action-verification`](../pairwise-action-verification/SKILL.md)).
 - **Replacing held-out regression or deterministic security gates**: Comparative LLM vetting resolves intra-readout ambiguity (`u` vs. `v^*`)—it complements, and never replaces, deterministic invariant checks and the frozen acceptance gate in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md).
 
@@ -92,7 +92,7 @@ Present the paired same-state trajectories $(\tau(u), \tau(v^*))$ on the diverge
 
 Before persisting an admitted `u` into `s_{t+1}`:
 1. Write a tamper-evident **pre-commit rollback receipt** recording the parent state digest, `u`, $v^*$, $\mathbf{r}_{\mathcal{B}}(u; s_t)$, $(r_J^{(0)}, r_J^{(1)})$, and $I_{\mathrm{det}}(u; s_t)$.
-2. Pass `u` through the single acceptance gate in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md) (`"DO: Pass every self-modification through one acceptance gate"`): require zero regression beyond baseline noise margin $\delta$ on previously-correct and held-out tasks plus strict zero failures on the immutable negative security testbed, and keep post-commit runtime monitoring active (`DoppelVet` vets pre-commit admission; runtime drift still requires external monitoring—see [`detection-gap-self-improving-programmatic-agents`](../../research-briefs/detection-gap-self-improving-programmatic-agents.md)).
+2. Pass `u` through the single acceptance gate in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md) (`"DO: Pass every self-modification through one acceptance gate"`): require zero regression beyond baseline noise margin $\delta$ on previously-correct and held-out tasks plus strict zero failures on the immutable negative security testbed, and keep post-commit runtime monitoring active (`DoppelVet` vets pre-commit admission; runtime drift still requires external monitoring—see `detection-gap-self-improving-programmatic-agents`).
 
 ---
 
@@ -120,10 +120,10 @@ Before persisting an admitted `u` into `s_{t+1}`:
 - **Spec Templates**: [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Acceptance gate, safety envelope, and pitfall checklist
 - **Related Skills & Briefs**:
   - [`falsification-gated-memory-evolution`](../falsification-gated-memory-evolution/SKILL.md) — Active counterfactual falsification probing (`FGSE`) and online EMA runtime eviction for persistent memory hypotheses
-  - [`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md) — Leave-one-edit-out and literal-abstraction defenses against poisoned optimization feedback (`SkillOpt`)
+  - `feedback-poisoning-skill-promotion-guard` — Leave-one-edit-out and literal-abstraction defenses against poisoned optimization feedback (`SkillOpt`)
   - [`pairwise-action-verification`](../pairwise-action-verification/SKILL.md) — Step-level pairwise action ranking (`Mid-Harness`) during episode execution
   - [`skill-evolution-defense`](../skill-evolution-defense/SKILL.md) — Supply-chain and injection defenses for evolved skill artifacts
-  - [`detection-gap-self-improving-programmatic-agents`](../../research-briefs/detection-gap-self-improving-programmatic-agents.md) — Why post-commit runtime outcome/reference-range monitors are still required after pre-commit vetting
+  - `detection-gap-self-improving-programmatic-agents` — Why post-commit runtime outcome/reference-range monitors are still required after pre-commit vetting
 
 ---
 

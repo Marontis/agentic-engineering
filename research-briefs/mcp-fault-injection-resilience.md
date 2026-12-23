@@ -87,4 +87,4 @@ This paper presents an ecosystem-wide fault study (`57,240` threads across `1,77
 ## Cross-References
 
 - **Related Rules**: [`adk-workflow-architecture`](../rules/adk-workflow-architecture.md), [`agent-evaluation-quality`](../rules/agent-evaluation-quality.md), [`agent-sandbox-safety`](../rules/agent-sandbox-safety.md)
-- **Related Skills**: [`transactional-coding-sandbox`](../skills/transactional-coding-sandbox/SKILL.md), [`necessary-tool-evidence-path`](../skills/necessary-tool-evidence-path/SKILL.md), [`pre-execution-action-auditing`](../skills/pre-execution-action-auditing/SKILL.md)
+- **Related Skills**: [`transactional-coding-sandbox`](../skills/transactional-coding-sandbox/SKILL.md), [`necessary-tool-evidence-path`](../skills/necessary-tool-evidence-path/SKILL.md), `pre-execution-action-auditing`

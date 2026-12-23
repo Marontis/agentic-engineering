@@ -21,8 +21,8 @@ Use this procedure when deploying or hardening an LLM-based pre-execution action
 - You want a **portable, model-agnostic natural-language skill bundle** (`decision` + `disclosure` rules, frozen at deployment) rather than per-backbone guardrail weight fine-tuning.
 
 **Do NOT use when:**
-- The caller's **own primary goal** directly violates policy (`EvasionBench`, [`../../research-briefs/instrumental-monitor-evasion.md`](../../research-briefs/instrumental-monitor-evasion.md)) or optimizes endpoint-defense evasion (`BypassGym`, [`../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md`](../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md)): when `Q_t = \emptyset` (unauthenticated/rogue caller) or the same forbidden target is retried repeatedly, return opaque denials and terminate/escalate the session (`"DO: Give blocking action monitors recent call history, and make denials terminal"` in [`../../rules/agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md)).
-- You need sub-`5 s` on-device mobile screenshot gating with `1.6B–2B` VLMs where cloud LLM calls are unacceptable: use [`bounded-context-intervention-window-guardrail`](../bounded-context-intervention-window-guardrail/SKILL.md) (`MobileGrail`, `arXiv:2611.29847`) instead.
+- The caller's **own primary goal** directly violates policy (`EvasionBench`, `../../research-briefs/instrumental-monitor-evasion.md`) or optimizes endpoint-defense evasion (`BypassGym`, [`../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md`](../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md)): when `Q_t = \emptyset` (unauthenticated/rogue caller) or the same forbidden target is retried repeatedly, return opaque denials and terminate/escalate the session (`"DO: Give blocking action monitors recent call history, and make denials terminal"` in [`../../rules/agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md)).
+- You need sub-`5 s` on-device mobile screenshot gating with `1.6B–2B` VLMs where cloud LLM calls are unacceptable: use `bounded-context-intervention-window-guardrail` (`MobileGrail`, `arXiv:2611.29847`) instead.
 - Deterministic schema, capability, or principal-permission invariants suffice without LLM judgment: enforce those first in code via [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) or [`principal-context-permission-intersection`](../principal-context-permission-intersection/SKILL.md).
 
 ## Core Insight
@@ -95,9 +95,9 @@ Run a bounded alternating co-evolution loop (`4` attacker rounds $A_1, A_3, A_5,
   - [`../../specs/agent-sandbox.spec.md`](../../specs/agent-sandbox.spec.md) — Pre-execution denial handling and audit-log separation
   - [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Offline skill promotion behind the frozen acceptance gate
 - **Related Skills**:
-  - [`bounded-context-intervention-window-guardrail`](../bounded-context-intervention-window-guardrail/SKILL.md) — Compact `1.6B–2B` on-device GUI guardrail training over `k = 3` screenshot windows (`MobileGrail`, `arXiv:2611.29847`)
+  - `bounded-context-intervention-window-guardrail` — Compact `1.6B–2B` on-device GUI guardrail training over `k = 3` screenshot windows (`MobileGrail`, `arXiv:2611.29847`)
   - [`strategy-diverse-ipi-purple-teaming`](../strategy-diverse-ipi-purple-teaming/SKILL.md) — Offline weight-level purple-teaming with `BPDN` strategy coverage (`PIPETTE`, `arXiv:2611.24362`)
-  - [`audited-guardrail-tool-evolution`](../audited-guardrail-tool-evolution/SKILL.md) — Offline 10-CWE `AuditorAgent` verification for synthesized Python guardrail tools (`EVOLVE`, `arXiv:2611.02516`)
+  - `audited-guardrail-tool-evolution` — Offline 10-CWE `AuditorAgent` verification for synthesized Python guardrail tools (`EVOLVE`, `arXiv:2611.02516`)
   - [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) — Zero-LLM schema-derived write commitment and request n-gram binding (`CapLite`, `arXiv:2611.17115`)
 - **Research Briefs**:
   - [`../../research-briefs/conartist-cua-consistency-and-risk-auditing-defensive-lessons.md`](../../research-briefs/conartist-cua-consistency-and-risk-auditing-defensive-lessons.md) — Why in-agent risk auditing (`P1–P7`) and exposed `L3` refusal rationales drive adaptive bypasses (`arXiv:2611.29977`)

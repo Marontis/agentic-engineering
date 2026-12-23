@@ -118,4 +118,4 @@ Allocate telemetry retention and instrumentation budgets along the two-scale ope
 - **Spec**: [Agent Sandbox Spec](../../specs/agent-sandbox.spec.md)
 - **Skill**: [State-Anchored Trajectory Auditing](../state-anchored-trajectory-auditing/SKILL.md)
 - **Skill**: [Targeted Failure Attribution](../targeted-failure-attribution/SKILL.md)
-- **Skill**: [Sealed Replayable Agent Audit Log](../sealed-replayable-agent-audit-log/SKILL.md)
+- **Skill**: `Sealed Replayable Agent Audit Log`

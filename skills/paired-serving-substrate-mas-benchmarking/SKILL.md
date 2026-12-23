@@ -12,7 +12,7 @@ Use this procedure whenever benchmarking multi-agent workflow topologies (`Star`
 
 Multi-agent workflow rankings are **not invariant to the serving substrate**. Even when models, prompts, tasks, and workflow plans are held byte-identical, changing KV-cache memory, CPU contention, serving engine, or arrival rate (`JPS`) routinely **inverts topology rankings** (`Star` flipping `1st -> 4th` against `Chain` `4th -> 1st` in `10/10` blocks under tight KV cache; `Chain` vs. `FSM` reversing across `vLLM`/`SGLang` vs. `Continuum`/`ORLA+vLLM`), hides `28–38 pp` end-to-end quality collapses behind flat scored-subset averages (`Q_eval`), and creates **latency survivorship bias** where a backend shedding `~80%+` of heavy jobs at the deadline appears `273.4 s` *faster* at raw survivor `P95` while actually running `+244.0 s` *slower* on matched surviving jobs (`arXiv:2611.28671`).
 
-Complements [`serving-stack-eval-checklist`](../serving-stack-eval-checklist/SKILL.md) (which audits single-agent local tool-call templates, constrained-decoding loops, and turn-vs-instance pooling before running evals) and [`pace-multi-agent-compute-parity-synthesis`](../../research-briefs/pace-multi-agent-compute-parity-synthesis.md) (which enforces sample/token/cost parity between single-agent and multi-agent baselines).
+Complements `serving-stack-eval-checklist` (which audits single-agent local tool-call templates, constrained-decoding loops, and turn-vs-instance pooling before running evals) and [`pace-multi-agent-compute-parity-synthesis`](../../research-briefs/pace-multi-agent-compute-parity-synthesis.md) (which enforces sample/token/cost parity between single-agent and multi-agent baselines).
 
 ---
 
@@ -76,5 +76,5 @@ Because multi-agent DAGs overlap parallel branches and external tool sandboxes, 
 ## Related Artifacts
 
 - **Rules**: [`agent-evaluation-quality.md`](../../rules/agent-evaluation-quality.md) (*"DO: Replay frozen plan-task-arrival schedules across serving substrates and report submitted-job Effective Quality alongside survivor-matched intersection P95"*, *"DON'T: Claim coordination gains over greedy decoding without sample-parity and compute-parity baselines and 6D PACE accounting"*, *"DO: Certify benchmark tasks with reference-pass and empty-fail preflights, lock the verifier's evidence view, and fingerprint baseline bytes before reusing grading sandboxes"*)
-- **Skills**: [`serving-stack-eval-checklist`](../serving-stack-eval-checklist/SKILL.md), [`serial-slot-accelerator-command-scheduling`](../serial-slot-accelerator-command-scheduling/SKILL.md)
+- **Skills**: `serving-stack-eval-checklist`, `serial-slot-accelerator-command-scheduling`
 - **Research Briefs**: [`pace-multi-agent-compute-parity-synthesis`](../../research-briefs/pace-multi-agent-compute-parity-synthesis.md)

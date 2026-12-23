@@ -113,11 +113,11 @@ Control what the executed code block emits to `stdout` (`Figure 5`, `§4`):
   - [`necessary-tool-evidence-path`](../necessary-tool-evidence-path/SKILL.md) — Aligning pre-call intents with explicit evidence gaps and verifying post-call extraction (`NTEP`, `arXiv:2609.03493`)
   - [`speculative-macro-commit`](../speculative-macro-commit/SKILL.md) — Sandbox snapshot pre-execution of recurring multi-tool skeletons when a fast drafter is available (`SMC`, `arXiv:2609.03236`)
   - [`irreversibility-gated-speculative-execution`](../irreversibility-gated-speculative-execution/SKILL.md) — Halting speculative multi-step execution at irreversible side-effect boundaries (`HybridSpec-CUA`, `arXiv:2612.00870`)
-  - [`program-level-kv-reuse-agentic-reflection`](../program-level-kv-reuse-agentic-reflection/SKILL.md) — Orthogonal serving-engine KV-cache retention across remaining multi-turn steps (`TurboReflect`, `arXiv:2612.27680`)
-  - [`capability-tree-failure-guided-tool-data-synthesis`](../capability-tree-failure-guided-tool-data-synthesis/SKILL.md) — Synthesizing state-consistent multi-hop MCP tool trajectories (`EvoSynth`, `arXiv:2612.29131`)
+  - `program-level-kv-reuse-agentic-reflection` — Orthogonal serving-engine KV-cache retention across remaining multi-turn steps (`TurboReflect`, `arXiv:2612.27680`)
+  - `capability-tree-failure-guided-tool-data-synthesis` — Synthesizing state-consistent multi-hop MCP tool trajectories (`EvoSynth`, `arXiv:2612.29131`)
 - **Research Briefs**:
   - [`../../research-briefs/mcp-code-mode-return-shape-stubs-vs-routers.md`](../../research-briefs/mcp-code-mode-return-shape-stubs-vs-routers.md) — Independent confirmation that explicit return-shape hints (`+39.5` pp) govern programmatic MCP reliability (`arXiv:2611.19123`)
-  - [`../../research-briefs/evaluating-rsi-for-agent-token-efficiency.md`](../../research-briefs/evaluating-rsi-for-agent-token-efficiency.md) — Why global token-brevity prompts backfire (`+104.55%` tokens) whereas reducing unnecessary reasoning turns cuts real spend (`arXiv:2612.22689`)
+  - `../../research-briefs/evaluating-rsi-for-agent-token-efficiency.md` — Why global token-brevity prompts backfire (`+104.55%` tokens) whereas reducing unnecessary reasoning turns cuts real spend (`arXiv:2612.22689`)
 
 ## Sources
 

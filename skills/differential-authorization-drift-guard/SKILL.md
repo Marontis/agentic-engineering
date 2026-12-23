@@ -23,7 +23,7 @@ Use this procedure whenever an agent runtime employs **dynamic authorization**�
 - **Runtime user approvals must be accommodated without permitting forged in-band grants**: Strict narrowing-only SMT checks (`deny-exp`) or disabled updates (`no-update`) block `100%` (`0 / 24`) of tasks requiring post-start user delegation, whereas you must accept expansions backed by an out-of-band authenticated user/approver `TrustedGrant` and roll back any candidate rule wider than that grant.
 
 **Do NOT use when:**
-- **Authorization rules are statically compiled and frozen before reading untrusted data** (`no-update`, `CapLite` [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md), or offline SMT-verified `ActGov` [`verified-policy-action-governance`](../verified-policy-action-governance/SKILL.md)): fixed monitors exhibit zero update-induced authorization drift by construction (use [`cross-interception-governance-differential-testing`](../cross-interception-governance-differential-testing/SKILL.md) to test static PDP wiring instead).
+- **Authorization rules are statically compiled and frozen before reading untrusted data** (`no-update`, `CapLite` [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md), or offline SMT-verified `ActGov` [`verified-policy-action-governance`](../verified-policy-action-governance/SKILL.md)): fixed monitors exhibit zero update-induced authorization drift by construction (use `cross-interception-governance-differential-testing` to test static PDP wiring instead).
 - **You can compile pre-observation symbolic variable preconditions and refine strictly from deterministic writer-attributed trust regions** without an LLM rewriting the monitor policy: use [`compiled-requirement-trusted-refinement`](../compiled-requirement-trusted-refinement/SKILL.md) (`TOAST`, `arXiv:2612.17952`), or pair `AuthDiff` as an independent snapshot-differencing backstop whenever a natural-language policy updater remains active.
 - **The runtime monitor itself is a non-deterministic LLM-as-a-judge**: `AuthDiff`'s decision interface still applies (`Appendix B`), **but** single-shot probe verdicts are noisy (`91%–98%` run-to-run agreement in `AJAR`)—never treat one judge call per probe as ground truth without multi-adjudication agreement tracking, and prefer deterministic rule/checklist monitors on the enforcement path.
 
@@ -108,16 +108,16 @@ Gate policy installation deterministically before the next agent step (`§4`, `A
   - [`../../specs/agent-sandbox.spec.md`](../../specs/agent-sandbox.spec.md) — Dynamic policy-update differential guards, out-of-band `TrustedGrant` schemas, and negative-probe retention
 - **Related Skills**:
   - [`compiled-requirement-trusted-refinement`](../compiled-requirement-trusted-refinement/SKILL.md) — Pre-observation symbolic requirement compilation and writer-attributed `1`-hop `slot` refinement (`TOAST`, `arXiv:2612.17952`)
-  - [`proof-carrying-capability-lease-authorization`](../proof-carrying-capability-lease-authorization/SKILL.md) — Eight-conjunct non-amplifying authority-transition DAG proofs and consumable `ExecutionLease` sink checks (`CapProof`, `arXiv:2612.28569`)
+  - `proof-carrying-capability-lease-authorization` — Eight-conjunct non-amplifying authority-transition DAG proofs and consumable `ExecutionLease` sink checks (`CapProof`, `arXiv:2612.28569`)
   - [`sink-scoped-provenance-minting-and-recovery`](../sink-scoped-provenance-minting-and-recovery/SKILL.md) — Provenance-bound sink argument minting (`ScopeBench`, `arXiv:2612.15592`)
   - [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) — Zero-LLM schema-derived write commitment when policies remain static (`CapLite`, `arXiv:2611.17115`)
   - [`verified-policy-action-governance`](../verified-policy-action-governance/SKILL.md) — Offline Z3-verified frozen policy tables (`ActGov`, `arXiv:2609.24446`)
-  - [`witnessed-request-compaction-gate`](../witnessed-request-compaction-gate/SKILL.md) — Preserving user-request authorization witnesses across context compaction (`arXiv:2611.32194`)
-  - [`cross-interception-governance-differential-testing`](../cross-interception-governance-differential-testing/SKILL.md) — Four-mode static PDP differential and mutation parity testing (`Oathpost`, `arXiv:2611.40820`)
+  - `witnessed-request-compaction-gate` — Preserving user-request authorization witnesses across context compaction (`arXiv:2611.32194`)
+  - `cross-interception-governance-differential-testing` — Four-mode static PDP differential and mutation parity testing (`Oathpost`, `arXiv:2611.40820`)
 - **Research Briefs**:
   - [`../../research-briefs/refusal-loop-generated-policy-authorization-defensive-lessons.md`](../../research-briefs/refusal-loop-generated-policy-authorization-defensive-lessons.md) — Complementary analysis of how refusal messages and untranslated `const` SMT checks undermine fallible generated policies in `Progent` and `DRIFT` (`arXiv:2612.01151`)
-  - [`../../research-briefs/ajar-open-privilege-measurement.md`](../../research-briefs/ajar-open-privilege-measurement.md) — Measuring static open privilege alongside `ASR` and benign utility (`AJAR`, `arXiv:2609.26900`)
-  - [`../../research-briefs/subgoal-transition-authorization.md`](../../research-briefs/subgoal-transition-authorization.md) — Runtime authorization of self-generated subgoal transitions
+  - `../../research-briefs/ajar-open-privilege-measurement.md` — Measuring static open privilege alongside `ASR` and benign utility (`AJAR`, `arXiv:2609.26900`)
+  - `../../research-briefs/subgoal-transition-authorization.md` — Runtime authorization of self-generated subgoal transitions
 
 ## Sources
 

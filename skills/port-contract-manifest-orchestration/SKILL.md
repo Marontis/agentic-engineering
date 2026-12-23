@@ -22,9 +22,9 @@ Use this procedure when orchestrating repeatable, multi-stage multi-agent pipeli
 
 **Do NOT use when:**
 - A single self-contained reasoning or coding query passes compute-parity checks without partitioned context, independent verification, or distinct per-stage tool/model tiers (`"DON'T: Default to a fixed multi-agent topology"` in [`../../rules/multi-agent-coordination.md`](../../rules/multi-agent-coordination.md) and [`../../research-briefs/pace-multi-agent-compute-parity-synthesis.md`](../../research-briefs/pace-multi-agent-compute-parity-synthesis.md)).
-- You are running a **fixed, high-throughput, headless backend microservice** with no interactive human steering or cross-stage natural-language surgical edits: compile fixed deterministic edges into code via [`google-adk`](../google-adk/SKILL.md) (`"DO: Keep deterministic steps in code and explicit graph edges; delegate to LLMs only for reasoning"` in [`../../rules/skill-system-design.md`](../../rules/skill-system-design.md)).
+- You are running a **fixed, high-throughput, headless backend microservice** with no interactive human steering or cross-stage natural-language surgical edits: compile fixed deterministic edges into code via `google-adk` (`"DO: Keep deterministic steps in code and explicit graph edges; delegate to LLMs only for reasoning"` in [`../../rules/skill-system-design.md`](../../rules/skill-system-design.md)).
 - A single mid-sized coding model only needs an iterative competitive-programming repair loop backed by an executable unit-test runner: use [`ledger-orchestrated-coding-loop`](../ledger-orchestrated-coding-loop/SKILL.md) (`arXiv:2608.26480`) instead.
-- Multiple agents act across **mutually untrusted external organizations** where the host operator itself may tamper with logs or skip boundary checks: enforce counterparty-verified cryptographic admission per [`../../research-briefs/interaction-point-guardrails-vs-deterrence-agent-societies.md`](../../research-briefs/interaction-point-guardrails-vs-deterrence-agent-societies.md) (`arXiv:2611.35642`) and [`proof-carrying-agent-messages`](../proof-carrying-agent-messages/SKILL.md).
+- Multiple agents act across **mutually untrusted external organizations** where the host operator itself may tamper with logs or skip boundary checks: enforce counterparty-verified cryptographic admission per `../../research-briefs/interaction-point-guardrails-vs-deterrence-agent-societies.md` (`arXiv:2611.35642`) and `proof-carrying-agent-messages`.
 
 ## Core Insight
 
@@ -99,14 +99,14 @@ Because Tier-1 Markdown auditing is heuristic, back every worker boundary at run
 - **Related Skills**:
   - [`ledger-orchestrated-coding-loop`](../ledger-orchestrated-coding-loop/SKILL.md) — Single-model filesystem-ledger loop for test-verified algorithmic coding (`GVS5H`, `arXiv:2608.26480`)
   - [`scoped-multi-agent-harness-composition`](../scoped-multi-agent-harness-composition/SKILL.md) — Scoped `(P_t, C_t, M_t)` harness adaptation over provenance-typed evidence graphs (`SciMARS`, `arXiv:2611.12552`)
-  - [`service-mesh-agent-self-healing`](../service-mesh-agent-self-healing/SKILL.md) — Consumer-conditioned sidecar pre-forward checks and role failover (`MA-Mesh`, `arXiv:2611.06389`)
-  - [`tiered-contract-readiness-gate`](../tiered-contract-readiness-gate/SKILL.md) — Zero-LLM MCP contract verification and author-blind disk checks (`ProdPilot`, `arXiv:2611.17381`)
-  - [`google-adk`](../google-adk/SKILL.md) — Compiled Python state-graph orchestration for fixed headless services
+  - `service-mesh-agent-self-healing` — Consumer-conditioned sidecar pre-forward checks and role failover (`MA-Mesh`, `arXiv:2611.06389`)
+  - `tiered-contract-readiness-gate` — Zero-LLM MCP contract verification and author-blind disk checks (`ProdPilot`, `arXiv:2611.17381`)
+  - `google-adk` — Compiled Python state-graph orchestration for fixed headless services
 - **Research Briefs**:
-  - [`../../research-briefs/parallact-decentralized-multi-agent-coding.md`](../../research-briefs/parallact-decentralized-multi-agent-coding.md) — Why unisolated shared-directory multi-agent editing suffers `41.8%` overwrite/merge conflicts (`arXiv:2611.00314`)
-  - [`../../research-briefs/compact-bench-working-context-compaction.md`](../../research-briefs/compact-bench-working-context-compaction.md) — Why chat-summary handoffs lose `43.3` pp accuracy unless state is materialized on disk (`arXiv:2611.25673`)
-  - [`../../research-briefs/adk2-orchestration-three-pillars.md`](../../research-briefs/adk2-orchestration-three-pillars.md) — Graph vs. collaborative vs. dynamic orchestration trade-offs
-  - [`../../research-briefs/sceneagent-portable-game-scene-generation.md`](../../research-briefs/sceneagent-portable-game-scene-generation.md) — Multi-session canonical-state handoffs for multi-part asset synthesis (`arXiv:2611.17821`)
+  - `../../research-briefs/parallact-decentralized-multi-agent-coding.md` — Why unisolated shared-directory multi-agent editing suffers `41.8%` overwrite/merge conflicts (`arXiv:2611.00314`)
+  - `../../research-briefs/compact-bench-working-context-compaction.md` — Why chat-summary handoffs lose `43.3` pp accuracy unless state is materialized on disk (`arXiv:2611.25673`)
+  - `../../research-briefs/adk2-orchestration-three-pillars.md` — Graph vs. collaborative vs. dynamic orchestration trade-offs
+  - `../../research-briefs/sceneagent-portable-game-scene-generation.md` — Multi-session canonical-state handoffs for multi-part asset synthesis (`arXiv:2611.17821`)
 
 ## Sources
 

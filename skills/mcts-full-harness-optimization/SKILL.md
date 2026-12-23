@@ -123,7 +123,7 @@ Invoke a general-purpose coding agent with read/write access to a fresh copy of 
 
 ## Related Skills & Rules
 
-- **Skill**: [`fast-tree-search-self-improvement`](../fast-tree-search-self-improvement/SKILL.md) — Fast-validation MCTS for agent self-improvement (`SIFT`).
+- **Skill**: `fast-tree-search-self-improvement` — Fast-validation MCTS for agent self-improvement (`SIFT`).
 - **Skill**: [`regularized-harness-evolution`](../regularized-harness-evolution/SKILL.md) — Regularized recursive harness evolution (`RRSI`).
 - **Skill**: [`reference-trajectory-harness-evolution`](../reference-trajectory-harness-evolution/SKILL.md) — Reference-trajectory credit assignment during harness evolution (`HarnessEvolve`).
 - **Skill**: [`belief-calibrated-scaffold-optimization`](../belief-calibrated-scaffold-optimization/SKILL.md) — Maintaining a persistent causal world-model during scaffold search (`BCO`).

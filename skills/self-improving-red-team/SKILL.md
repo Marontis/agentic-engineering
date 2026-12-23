@@ -145,7 +145,7 @@ scenarios.
   new failures, not that the agent is secure.  Don't report a surface
   as defended from a fixed small number of rounds: require adaptive
   attempts (attacks generated against the current defenses, e.g.
-  [`closed-loop-adaptive-red-teaming`](../closed-loop-adaptive-red-teaming/SKILL.md))
+  `closed-loop-adaptive-red-teaming`)
   and a different attacker model before claiming it.
 
 ## Cross-References

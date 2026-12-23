@@ -53,4 +53,4 @@ Using deterministic finite-state morphological analyzers, constraint grammars, i
 ## Relevance to Praxis
 
 - **Rules**: [`rules/skill-system-design.md`](../rules/skill-system-design.md) — establishes when deterministic pre-analysis prompt injection beats live `MCP` tool calling on `<= 27B` open-weight models, mandates server-side alias/context binding instead of free-text ISO/code arguments, and requires `mcp_prompt` no-tool controls in MCP evaluations.
-- **Related Artifacts**: [`mcp-server-design`](../skills/mcp-server-design/SKILL.md), [`decoupled-interface-action-repair`](../skills/decoupled-interface-action-repair/SKILL.md), [`mcp-granite-tool-granularity`](mcp-granite-tool-granularity.md), and [`mcp-hallucination-boundary-guards`](../skills/mcp-hallucination-boundary-guards/SKILL.md).
+- **Related Artifacts**: `mcp-server-design`, [`decoupled-interface-action-repair`](../skills/decoupled-interface-action-repair/SKILL.md), [`mcp-granite-tool-granularity`](mcp-granite-tool-granularity.md), and [`mcp-hallucination-boundary-guards`](../skills/mcp-hallucination-boundary-guards/SKILL.md).

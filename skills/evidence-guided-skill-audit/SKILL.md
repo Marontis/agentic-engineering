@@ -150,7 +150,7 @@ the report with the package for human review.
 ## Cross-References
 
 - [`skill-evolution-defense`](../skill-evolution-defense/SKILL.md): provenance, sandbox testing and admission for skills entering a library
-- [`description-only-injection-detection`](../description-only-injection-detection/SKILL.md): the analogous pre-screen for tool and API descriptions
+- `description-only-injection-detection`: the analogous pre-screen for tool and API descriptions
 - [`skill-scanner-evasion-defensive-lessons`](../../research-briefs/skill-scanner-evasion-defensive-lessons.md): why any scanner must sit in front of other controls
 
 > Source: SKILLLITE: Evidence-Guided Malicious Skill Auditing with Compact LLMs (arXiv:2609.36879)

@@ -12,7 +12,7 @@
 
 ## Why Not a Standalone Skill?
 
-`arXiv:2611.39113` combines a **repository-mining taxonomy** of `221` real-world Python Model Context Protocol (`MCP`) bug fixes (`RQ1–RQ2`), a **`60`-task offline repair benchmark** (`MCP-RepairBench`, `RQ3`), and a **complete-system evaluation** of an `MCP-aware repair agent` (`RQ4`). As the authors explicitly note (`§3.6`, `§5.5`, `§7.2`), the evaluated `MCP-aware` agent and `continuous-loop` baseline differ simultaneously across **four coupled design choices**—deterministic repository profiling, `4` MCP-specific inspection/probing tools, controller-managed automatic evaluations, and **up to `8` in-loop benchmark-evaluator feedback queries** (`0` in the baseline, with `10` of the `16` `pass@1` agent-only wins occurring only after failed benchmark-evaluator feedback)—and `3` of the `4` specialized MCP tools (`inspect_mcp_configuration`, `probe_mcp_stdio`, `probe_mcp_http`) were invoked in only `3/60`, `3/60`, and `0/60` tasks when left to model choice (`§4.4.5`). Rather than packaging an unablated agent bundle as a standalone skill alongside existing MCP design and readiness procedures ([`mcp-server-design`](../skills/mcp-server-design/SKILL.md), [`tiered-contract-readiness-gate`](../skills/tiered-contract-readiness-gate/SKILL.md), [`mcp-hallucination-boundary-guards`](../skills/mcp-hallucination-boundary-guards/SKILL.md)), its empirical taxonomy, cross-artifact failure modes, and benchmark-construction lessons belong as a **Research Brief** paired with targeted MCP-repair and repair-evaluation rule updates.
+`arXiv:2611.39113` combines a **repository-mining taxonomy** of `221` real-world Python Model Context Protocol (`MCP`) bug fixes (`RQ1–RQ2`), a **`60`-task offline repair benchmark** (`MCP-RepairBench`, `RQ3`), and a **complete-system evaluation** of an `MCP-aware repair agent` (`RQ4`). As the authors explicitly note (`§3.6`, `§5.5`, `§7.2`), the evaluated `MCP-aware` agent and `continuous-loop` baseline differ simultaneously across **four coupled design choices**—deterministic repository profiling, `4` MCP-specific inspection/probing tools, controller-managed automatic evaluations, and **up to `8` in-loop benchmark-evaluator feedback queries** (`0` in the baseline, with `10` of the `16` `pass@1` agent-only wins occurring only after failed benchmark-evaluator feedback)—and `3` of the `4` specialized MCP tools (`inspect_mcp_configuration`, `probe_mcp_stdio`, `probe_mcp_http`) were invoked in only `3/60`, `3/60`, and `0/60` tasks when left to model choice (`§4.4.5`). Rather than packaging an unablated agent bundle as a standalone skill alongside existing MCP design and readiness procedures (`mcp-server-design`, `tiered-contract-readiness-gate`, [`mcp-hallucination-boundary-guards`](../skills/mcp-hallucination-boundary-guards/SKILL.md)), its empirical taxonomy, cross-artifact failure modes, and benchmark-construction lessons belong as a **Research Brief** paired with targeted MCP-repair and repair-evaluation rule updates.
 
 ---
 
@@ -86,19 +86,19 @@ Across all `221` fix-bearing issues (`Table 6`), developer patches modify a **me
   - [`../specs/adk-eval-quality-gate.spec.md`](../specs/adk-eval-quality-gate.spec.md) — Offline behavioral + preservation contract checks and pre-fix issue leakage review
   - [`../specs/agent-sandbox.spec.md`](../specs/agent-sandbox.spec.md) — Structured shell-free command allowlists and `os.environ` API-key scrubbing for repair sandboxes
 - **Related Skills**:
-  - [`mcp-server-design`](../skills/mcp-server-design/SKILL.md) — MCP schema, `outputSchema`, naming, and agent-actionable error-text checklists
-  - [`tiered-contract-readiness-gate`](../skills/tiered-contract-readiness-gate/SKILL.md) — Deterministic AST/config/manifest readiness contracts (`ProdPilot`, `arXiv:2611.17381`) addressing the `16.7%` LLM config/package repair bottleneck
+  - `mcp-server-design` — MCP schema, `outputSchema`, naming, and agent-actionable error-text checklists
+  - `tiered-contract-readiness-gate` — Deterministic AST/config/manifest readiness contracts (`ProdPilot`, `arXiv:2611.17381`) addressing the `16.7%` LLM config/package repair bottleneck
   - [`mcp-hallucination-boundary-guards`](../skills/mcp-hallucination-boundary-guards/SKILL.md) — Client-side boundary guards when MCP server schemas or responses fail (`arXiv:2611.07689`)
   - [`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md) — `G1–G5` verifier soundness certification (`Veritas`, `arXiv:2611.13336`)
-  - [`post-migration-behavioral-differential-testing`](../skills/post-migration-behavioral-differential-testing/SKILL.md) — Behavioral preservation testing across version/dependency updates (`arXiv:2611.08269`)
+  - `post-migration-behavioral-differential-testing` — Behavioral preservation testing across version/dependency updates (`arXiv:2611.08269`)
 - **Research Briefs**:
   - [`mcp-fault-injection-resilience.md`](mcp-fault-injection-resilience.md) — Client-side impact of `13,824` empirical MCP server faults (`91.3%` permanent; `arXiv:2610.32555`)
   - [`mcp-eco-server-consumer-ecosystem.md`](mcp-eco-server-consumer-ecosystem.md) — Ecosystem-wide drift between static directory schemas and live MCP protocol probes (`arXiv:2611.06897`)
   - [`mcp-error-message-recovery.md`](mcp-error-message-recovery.md) — How MCP server error phrasing impacts calling-agent recovery (`arXiv:2609.35381`)
   - [`mcp-granite-tool-granularity.md`](mcp-granite-tool-granularity.md) — Tool schema granularity effects on MCP argument accuracy (`arXiv:2609.24161`)
-  - [`broken-access-control-repair-benchmark.md`](broken-access-control-repair-benchmark.md) — Dual PoC + functional preservation oracles in repository-level repair (`arXiv:2610.34290`)
-  - [`patchbench-vulnerability-patching-evaluation.md`](patchbench-vulnerability-patching-evaluation.md) — `1.83x` solve-rate inflation from symptom-only patch validation (`arXiv:2609.04075`)
-  - [`toolpulse-runtime-cueing-vs-task-outcomes.md`](toolpulse-runtime-cueing-vs-task-outcomes.md) — Why unguided mid-loop editing turns stall at response caps without new diagnostic evidence (`arXiv:2611.19275`)
+  - `broken-access-control-repair-benchmark.md` — Dual PoC + functional preservation oracles in repository-level repair (`arXiv:2610.34290`)
+  - `patchbench-vulnerability-patching-evaluation.md` — `1.83x` solve-rate inflation from symptom-only patch validation (`arXiv:2609.04075`)
+  - `toolpulse-runtime-cueing-vs-task-outcomes.md` — Why unguided mid-loop editing turns stall at response caps without new diagnostic evidence (`arXiv:2611.19275`)
 
 ## Sources
 

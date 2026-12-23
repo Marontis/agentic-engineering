@@ -53,7 +53,7 @@ Evaluated across `2,500` multi-agent committee episodes (`50` NARCBench Core sce
 
 ## Related Artifacts
 
-- [partner-outsider-positive-listening-collusion.md](partner-outsider-positive-listening-collusion.md) — Detects covert steganographic collusion via counterfactual action shifts ($\widehat{\Delta}_{\mathrm{PL}}$) when public messages appear completely benign.
-- [multi-agent-collusion-on-policy-distillation.md](multi-agent-collusion-on-policy-distillation.md) — Mitigates multi-agent strategic deception and mutual cover-ups via weak-to-strong on-policy distillation (`Pact`).
-- [untrusted-monitor-collusion-corrective-transfer.md](untrusted-monitor-collusion-corrective-transfer.md) — Audits corrective transfer across held-out policy-monitor collusion pairs in untrusted oversight models.
-- [latent-harm-monitors-vs-model-refusal.md](latent-harm-monitors-vs-model-refusal.md) — Shows single-agent latent harm probes similarly track prompt surface features or refusal plans unless evaluated against matched controls.
+- `partner-outsider-positive-listening-collusion.md` — Detects covert steganographic collusion via counterfactual action shifts ($\widehat{\Delta}_{\mathrm{PL}}$) when public messages appear completely benign.
+- `multi-agent-collusion-on-policy-distillation.md` — Mitigates multi-agent strategic deception and mutual cover-ups via weak-to-strong on-policy distillation (`Pact`).
+- `untrusted-monitor-collusion-corrective-transfer.md` — Audits corrective transfer across held-out policy-monitor collusion pairs in untrusted oversight models.
+- `latent-harm-monitors-vs-model-refusal.md` — Shows single-agent latent harm probes similarly track prompt surface features or refusal plans unless evaluated against matched controls.

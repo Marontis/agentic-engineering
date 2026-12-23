@@ -24,7 +24,7 @@ Use this skill when you need **executable, deterministic-first task verifiers** 
 - **Plain coding harnesses produce erratic or non-delivering verifiers**: with the *exact same* backbone (`GLM-5.2`), seven unmodified agent harnesses span `0.164` to `0.726` $\kappa^*$ on $\tau^2$-bench and `-0.201` to `0.474` on `TB-Science 0.1`.
 - **Existing benchmark or human-written verifiers require pre-use auditing** before serving as evaluation ground truth or training reward signals.
 
-Do **not** use this skill for formal mathematical proof synthesis over pure functions where specifications already compile in Dafny or Lean (use [`three-surface-verified-code-audit`](../three-surface-verified-code-audit/SKILL.md)), or for unit-test mock contract validation inside an existing test suite (use [`contract-verified-test-mock-generation`](../contract-verified-test-mock-generation/SKILL.md)).
+Do **not** use this skill for formal mathematical proof synthesis over pure functions where specifications already compile in Dafny or Lean (use [`three-surface-verified-code-audit`](../three-surface-verified-code-audit/SKILL.md)), or for unit-test mock contract validation inside an existing test suite (use `contract-verified-test-mock-generation`).
 
 ## Overview
 

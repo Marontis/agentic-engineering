@@ -24,7 +24,7 @@ Use this skill when designing or hardening **post-episode memory, playbook, or b
 - Naive reflection or playbook accumulation (`Reflexion`, `A-Mem`, `ACE`, `Voyager`-style text libraries) causes **overgeneralization, boundary collisions, shortcut learning, or silent regressions** on previously mastered tasks.
 - External or executable task verifiers (database-state checkers, unit tests, API schema/postcondition validators, security checkers, or exact-match evaluators) exist for development or archived episodes.
 
-Do **not** use this skill for offline coding-agent scaffold search over repository-wide prompts without episode-level memory retrieval (use [`belief-calibrated-scaffold-optimization`](../belief-calibrated-scaffold-optimization/SKILL.md) instead), or as a standalone defense against untrusted third-party skill files (pair with [`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md) and [`skill-evolution-defense`](../skill-evolution-defense/SKILL.md)).
+Do **not** use this skill for offline coding-agent scaffold search over repository-wide prompts without episode-level memory retrieval (use [`belief-calibrated-scaffold-optimization`](../belief-calibrated-scaffold-optimization/SKILL.md) instead), or as a standalone defense against untrusted third-party skill files (pair with `feedback-poisoning-skill-promotion-guard` and [`skill-evolution-defense`](../skill-evolution-defense/SKILL.md)).
 
 ## Overview
 
@@ -120,6 +120,6 @@ Finite pre-commit probes cannot anticipate every future distribution shift. Duri
 - Acceptance governance: [`recursive-improvement.md`](../../rules/recursive-improvement.md) (`"DO: Pass every self-modification through one acceptance gate"`)
 - Synthesizing executable task verifiers when $v_h$ is missing: [`certified-task-verifier-harness`](../certified-task-verifier-harness/SKILL.md)
 - Scaffold-level causal world-model hypotheses: [`belief-calibrated-scaffold-optimization`](../belief-calibrated-scaffold-optimization/SKILL.md)
-- Lifecycle governance for skill registries: [`controlled-skill-lifecycle-management`](../controlled-skill-lifecycle-management/SKILL.md)
-- Defending skill/memory promotion against poisoned feedback: [`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md)
+- Lifecycle governance for skill registries: `controlled-skill-lifecycle-management`
+- Defending skill/memory promotion against poisoned feedback: `feedback-poisoning-skill-promotion-guard`
 - Separating persistent knowledge logs from active execution context: [`knowledge-compounding-loop`](../knowledge-compounding-loop/SKILL.md)

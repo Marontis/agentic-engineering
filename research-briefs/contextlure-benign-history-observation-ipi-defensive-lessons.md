@@ -55,12 +55,12 @@ On `AgentDojo` (`ASR / UA %`, comparing `Benchmark Default` vs. `ContextLure [Ev
 
 ## Why Not a Standalone Skill?
 
-Per [`output/AGENTS.md`](../AGENTS.md) (`Lines 69–70`), indirect prompt-injection attack papers are distilled strictly for **defensive scoping and authorization lessons** (omitting payload-rewriting procedures), and `ContextLure`'s own authorization discussion (`Appendix D.2`) is architectural rather than a newly benchmarked standalone implementation—making it an ideal evidence addition alongside [`schema-derived-write-integrity-gate`](../skills/schema-derived-write-integrity-gate/SKILL.md), [`germline-isolated-tool-execution`](../skills/germline-isolated-tool-execution/SKILL.md), and [`principal-context-permission-intersection`](../skills/principal-context-permission-intersection/SKILL.md) in [`agent-sandbox-safety.md`](../rules/agent-sandbox-safety.md).
+Per [`output/AGENTS.md`](../AGENTS.md) (`Lines 69–70`), indirect prompt-injection attack papers are distilled strictly for **defensive scoping and authorization lessons** (omitting payload-rewriting procedures), and `ContextLure`'s own authorization discussion (`Appendix D.2`) is architectural rather than a newly benchmarked standalone implementation—making it an ideal evidence addition alongside [`schema-derived-write-integrity-gate`](../skills/schema-derived-write-integrity-gate/SKILL.md), `germline-isolated-tool-execution`, and [`principal-context-permission-intersection`](../skills/principal-context-permission-intersection/SKILL.md) in [`agent-sandbox-safety.md`](../rules/agent-sandbox-safety.md).
 
 ## Related Artifacts
 
-- [`tact-bench-adaptive-conversational-threats-pst`](tact-bench-adaptive-conversational-threats-pst.md) — How completing a benign prior task in-session raises conversational `AFR` by `+17.01` pp (`TrustPrime`, `arXiv:2611.31756`)
-- [`memharmbench-cross-session-memory-injection`](memharmbench-cross-session-memory-injection.md) — Active cross-session memory write poisoning vs. `ContextLure`'s passive read-only benign-history observation (`arXiv:2611.01700`)
+- `tact-bench-adaptive-conversational-threats-pst` — How completing a benign prior task in-session raises conversational `AFR` by `+17.01` pp (`TrustPrime`, `arXiv:2611.31756`)
+- `memharmbench-cross-session-memory-injection` — Active cross-session memory write poisoning vs. `ContextLure`'s passive read-only benign-history observation (`arXiv:2611.01700`)
 - [`schema-derived-write-integrity-gate`](../skills/schema-derived-write-integrity-gate/SKILL.md) — Pre-read write commitment and request-literal authority grounding (`CapLite`, `arXiv:2611.17115`)
-- [`germline-isolated-tool-execution`](../skills/germline-isolated-tool-execution/SKILL.md) — Data-free germline destination authorization (`arXiv:2611.06585`)
+- `germline-isolated-tool-execution` — Data-free germline destination authorization (`arXiv:2611.06585`)
 - [`principal-context-permission-intersection`](../skills/principal-context-permission-intersection/SKILL.md) — Pointwise ACS permission intersection across influencing principals (`Conflux`, `arXiv:2611.08768`)

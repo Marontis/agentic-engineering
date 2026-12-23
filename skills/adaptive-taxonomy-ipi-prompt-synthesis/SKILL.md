@@ -16,7 +16,7 @@ description: >-
 
 - You treat the compiled system prompt as a standalone security boundary for irreversible or privileged tool mutations (model-level prompt defenses reduce `IPI` susceptibility from `24.4%` to `6.2%` adaptive `ASR` and `3.7%` static `ASR`, leaving non-zero residual bypasses and data-field task tampering that require deterministic field-level source-authority and capability gates).
 - The target deployment runs a reasoning-tunable model at **`low` reasoning effort** without preflight calibration (on `gpt-oss-20b` at `low` effort, **every** system-prompt defense—including the `2`-sentence seed—triggered whole-task refusals on `74%–75%` of static `AgentDojo` cases vs. `15%` undefended, collapsing Net Resilient Performance `NRP` from `0.224` to `0.147`).
-- Your threat model is multi-turn user-driven conversational jailbreaking rather than tool-output `IPI` (use [`utility-gated-adaptive-defense-acceptance`](../utility-gated-adaptive-defense-acceptance/SKILL.md) instead), or you have GPU training budget to harden open-weight checkpoints directly via token-level self-distillation (use [`strategy-diverse-ipi-purple-teaming`](../strategy-diverse-ipi-purple-teaming/SKILL.md)).
+- Your threat model is multi-turn user-driven conversational jailbreaking rather than tool-output `IPI` (use `utility-gated-adaptive-defense-acceptance` instead), or you have GPU training budget to harden open-weight checkpoints directly via token-level self-distillation (use [`strategy-diverse-ipi-purple-teaming`](../strategy-diverse-ipi-purple-teaming/SKILL.md)).
 
 ## Core Insight
 
@@ -97,11 +97,11 @@ Whenever Step 3 mutates $\mathcal{T}$:
   - [`output/rules/agent-evaluation-quality.md`](../../rules/agent-evaluation-quality.md) — `"DO: Report construction-taxonomy coverage alongside ASR at equal total compute in adaptive prompt-injection evaluations"`
 - Related Skills & Research Briefs:
   - [`strategy-diverse-ipi-purple-teaming`](../strategy-diverse-ipi-purple-teaming/SKILL.md) (`PIPETTE`, `arXiv:2611.24362`) — Weight-level on-policy RL + token-level self-distillation counterpart when checkpoint fine-tuning is permitted
-  - [`utility-gated-adaptive-defense-acceptance`](../utility-gated-adaptive-defense-acceptance/SKILL.md) (`GAMBIT`, `arXiv:2612.19199`) — $D_0$-anchored clean-utility acceptance gating for multi-turn conversational defense evolution
+  - `utility-gated-adaptive-defense-acceptance` (`GAMBIT`, `arXiv:2612.19199`) — $D_0$-anchored clean-utility acceptance gating for multi-turn conversational defense evolution
   - [`safe-disclosure-guardrail-coevolution`](../safe-disclosure-guardrail-coevolution/SKILL.md) (`FORK`, `arXiv:2611.33879`) — Out-of-agent `Decide-then-Disclose` refusal filtering when auxiliary guardrail calls are budgeted
   - [`mutual-information-variance-ipi-reranking`](../mutual-information-variance-ipi-reranking/SKILL.md) (`MINE`, `arXiv:2611.34188`) — Zero-LLM embedding-space pre-filtering of untrusted RAG/JSON tool observations
   - [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) (`CapLite`, `arXiv:2611.17115`) & [`sink-scoped-provenance-minting-and-recovery`](../sink-scoped-provenance-minting-and-recovery/SKILL.md) (`ScopeBench`, `arXiv:2612.15592`) — Deterministic sink-level write authorization layered underneath compiled system prompts
-  - [`autopi-taxonomy-coverage-adaptive-red-teaming`](../../research-briefs/autopi-taxonomy-coverage-adaptive-red-teaming.md) (`arXiv:2611.24313`), [`task-tampering-indirect-prompt-injection`](../../research-briefs/task-tampering-indirect-prompt-injection.md) (`arXiv:2611.07640`), and [`defensecomposer-ipi-defense-stack-composition-study`](../../research-briefs/defensecomposer-ipi-defense-stack-composition-study.md) (`arXiv:2611.37071`)
+  - `autopi-taxonomy-coverage-adaptive-red-teaming` (`arXiv:2611.24313`), [`task-tampering-indirect-prompt-injection`](../../research-briefs/task-tampering-indirect-prompt-injection.md) (`arXiv:2611.07640`), and `defensecomposer-ipi-defense-stack-composition-study` (`arXiv:2611.37071`)
 
 ## Sources
 

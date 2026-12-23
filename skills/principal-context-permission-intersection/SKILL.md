@@ -285,9 +285,9 @@ effect tool was executed, with utility `19/132` and `0/204` respectively;
   Single-pipeline capability routing (`CrabOS`).
 - [`provenance-capability-grants`](../provenance-capability-grants/SKILL.md) —
   Provenance-scoped capability enforcement (`ToolFence`).
-- [`multi-hop-delegation-auth-propagation`](../multi-hop-delegation-auth-propagation/SKILL.md) —
+- `multi-hop-delegation-auth-propagation` —
   Attenuated authorization propagation across multi-agent delegation chains.
-- [`pre-execution-action-auditing`](../pre-execution-action-auditing/SKILL.md) —
+- `pre-execution-action-auditing` —
   Pre-execution effect-boundary checks (`ActGuard`).
 
 ## Sources

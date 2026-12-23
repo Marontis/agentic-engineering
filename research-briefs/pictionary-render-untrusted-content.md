@@ -77,12 +77,12 @@ scope.
 ## Relevance to Praxis
 
 - Complements text-side defenses such as
-  [`pre-execution-action-auditing`](../skills/pre-execution-action-auditing/SKILL.md)
+  `pre-execution-action-auditing`
   and "DO: Sanitize all tool outputs before injecting into agent context"
   (`rules/agent-sandbox-safety.md`): rendering changes the channel, those
   check content and actions.
 - Related multimodal measurements:
-  [`multimodal-prompt-injection-eval`](multimodal-prompt-injection-eval.md).
+  `multimodal-prompt-injection-eval`.
 
 > Source: Zhang et al., "Render Before Reading: Visual Rendering as a Prompt
 > Injection Defense" (arXiv:2609.36121)

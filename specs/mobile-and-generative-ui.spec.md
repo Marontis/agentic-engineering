@@ -73,4 +73,3 @@
   - Test mobile and web flows using realistic multi-step user personas (including edge-case inputs, interrupted navigation, back-button recovery, and dark/offline states) rather than shallow single-screen render checks.
 - [ ] **Long-Horizon Incremental Regression Gate (`ViBench 2.0`, `arXiv:2611.05620`; `Multi-step SWE`, `arXiv:2611.07166`)**:
   - Re-run prior feature dataflow and visual-layout assertions after every subsequent feature addition so iterative agent edits do not silently break earlier screens.
-

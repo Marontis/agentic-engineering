@@ -22,9 +22,9 @@ description: >-
 
 ## When NOT to Use
 
-- **Tasks lacking an independent outcome or environment verifier**: `Abstraction` requires an external verifier $V(q_t, y_t)$ (test suite, sandbox state diff, exact-match oracle, or tool-execution check) to settle pending intervention receipts before promoting positive patterns; for grader-free streams without answer keys, use two-layer execution-plus-checklist gating ([regret-guided-continual-harness-evolution](../regret-guided-continual-harness-evolution/SKILL.md)).
+- **Tasks lacking an independent outcome or environment verifier**: `Abstraction` requires an external verifier $V(q_t, y_t)$ (test suite, sandbox state diff, exact-match oracle, or tool-execution check) to settle pending intervention receipts before promoting positive patterns; for grader-free streams without answer keys, use two-layer execution-plus-checklist gating (`regret-guided-continual-harness-evolution`).
 - **Unverified cross-executor transfer on fragile shell/CLI tasks**: Freezing Experience Anchors extracted by one solver (`DeepSeed-V4.1-flash`) and injecting them directly into a different solver (`Step-5`) transferred positively on `HotpotQA` (`+20.33` pp), `AppWorld` (`+6.00` pp), and `DeepSWE` (`+3.33` pp), **but regressed `Terminal-Bench 2.0` by `-13.33` pp (`76.67% -> 63.33%`, 95% CI `[-26.67, -3.33]`)**. Re-validate or re-extract anchors per target executor on brittle interactive CLI suites.
-- **Same-task retry indexing without structural abstraction**: If you only need lightweight within-run attempt deduplication and sanitized cross-task patch history on small hardware suites, compare against [verifier-ranked-repair-cross-task-memory](../verifier-ranked-repair-cross-task-memory/SKILL.md).
+- **Same-task retry indexing without structural abstraction**: If you only need lightweight within-run attempt deduplication and sanitized cross-task patch history on small hardware suites, compare against `verifier-ranked-repair-cross-task-memory`.
 
 ---
 
@@ -136,6 +136,6 @@ Run `Abstraction` **only** when $q_t \in Q_+$:
 ## Related Skills & Rules
 
 - [falsification-gated-memory-evolution](../falsification-gated-memory-evolution/SKILL.md) — Higher-cost (`20–40` counterfactual probe rollouts + online EMA violation eviction) behavioral hypothesis gating when spurious correlation risk warrants active probe execution (`FGSE`, `arXiv:2611.14326`).
-- [verifier-ranked-repair-cross-task-memory](../verifier-ranked-repair-cross-task-memory/SKILL.md) — Lightweight same-task-excluded sanitized attempt-index prepending for multi-attempt hardware repair (`ChipArc`, `arXiv:2611.37679`).
-- [anti-leakage-sparse-feedback-memory-distillation](../anti-leakage-sparse-feedback-memory-distillation/SKILL.md) — Verdict-anchored contradiction/error write routing and names-only/on-demand memory loading (`ZhuLong-SE`, `arXiv:2611.26912`).
+- `verifier-ranked-repair-cross-task-memory` — Lightweight same-task-excluded sanitized attempt-index prepending for multi-attempt hardware repair (`ChipArc`, `arXiv:2611.37679`).
+- `anti-leakage-sparse-feedback-memory-distillation` — Verdict-anchored contradiction/error write routing and names-only/on-demand memory loading (`ZhuLong-SE`, `arXiv:2611.26912`).
 - [recursive-improvement.md](../../rules/recursive-improvement.md) — `"DO: Pass every self-modification through one acceptance gate"`.

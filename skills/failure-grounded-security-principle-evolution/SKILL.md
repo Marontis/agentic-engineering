@@ -27,7 +27,7 @@ Use this procedure when hardening **coding agents** (`Codex`, `Claude Code`, `Qw
 **When NOT to use**:
 - **Large multi-file repository tasks governed by project-specific invariants (`SusVibes` regime)**: Across `184` real-repository tasks (`101` projects, median `108` tool calls vs. `9` on `SeCodePLT`, where the library occupies `0.11%` vs. `5.6%` of input tokens), evolving general secure-coding principles yielded **zero significant gain** (`6.9%` vs. `6.9%` `sp@1`, `13.0%–13.3%` vs. `13.5%` `S_{|P}` in `arXiv:2611.33519`) because ~`50%` of bugs violate project-local invariants, `98%` of diagnoses hit single tasks, and agents skip opening (`10/30`) or re-reading (`16/20`) principle files mid-run. Pair with [`security-aware-context-slicing`](../security-aware-context-slicing/SKILL.md) and post-completion static/dynamic CWE diff gates (`../../rules/agent-sandbox-safety.md`).
 - **Untrained programming languages without language-specific functional calibration**: Transferring Python-evolved principles directly to untrained C, C++, and JavaScript tasks degraded functional `p@1` (`81.7% -> 70.0%`, `80.0% -> 70.0%`, `86.7% -> 60.0%` on `CWEval` in `arXiv:2611.33519`); always run language-matched evolution or functional-floor gating before cross-language deployment.
-- **Verifier-free tool skills lacking executable security/functional tests**: When revising tool-script `SKILL.md` files without task verifiers, use AST-indexed script contract alignment ([`tool-implementation-grounded-skill-revision`](../tool-implementation-grounded-skill-revision/SKILL.md)) or Turn-0 checklist gating ([`regret-guided-continual-harness-evolution`](../regret-guided-continual-harness-evolution/SKILL.md)).
+- **Verifier-free tool skills lacking executable security/functional tests**: When revising tool-script `SKILL.md` files without task verifiers, use AST-indexed script contract alignment ([`tool-implementation-grounded-skill-revision`](../tool-implementation-grounded-skill-revision/SKILL.md)) or Turn-0 checklist gating (`regret-guided-continual-harness-evolution`).
 
 ---
 
@@ -85,7 +85,7 @@ Scope each candidate revision $\delta$ to at most **`24` target training tasks**
 
 1. **Task-literal scrubbing**: Reject any draft referencing task-specific function names, variable identifiers, endpoint routes, file paths, or test constants from $T_\delta$ (`147/338 = 43.5%` [`43%–44%` across prose] of drafts in `arXiv:2611.33519` tripped this check; `9` were dropped after `2` rewrites).
 2. **Authoritative anti-weakening check**: Reject any edit that narrows an authoritative prohibition in $\rho$ to a single observed instance (e.g., forbidding only `MD5` when $\rho$ forbids `MD2`, `MD4`, `MD5`, and `SHA-1`).
-3. **Poisoned-feedback defense (when tasks/traces are untrusted)**: If $T_{\mathrm{tr}}$ includes externally contributed tasks or reference outputs, apply literal-abstraction and per-clause leave-one-edit-out (`LOEO`) marginal checks ([`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md)).
+3. **Poisoned-feedback defense (when tasks/traces are untrusted)**: If $T_{\mathrm{tr}}$ includes externally contributed tasks or reference outputs, apply literal-abstraction and per-clause leave-one-edit-out (`LOEO`) marginal checks (`feedback-poisoning-skill-promotion-guard`).
 
 ### Step 5: Gate on Fresh Paired Rollouts, UCB Evidence Ledger, and the Unmodified Functional Floor (`Decide` & `Select`)
 
@@ -125,12 +125,12 @@ Never score a candidate $\delta$ by comparing against the same cached runs that 
 - **Spec Templates**: [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) and [`../../specs/skill-library.spec.md`](../../specs/skill-library.spec.md)
 - **Related Skills & Briefs**:
   - [`security-aware-context-slicing`](../security-aware-context-slicing/SKILL.md) — Repository-level security context slicing (`A.S.E 2.0` / `CASE-Bench`) for multi-file codebases where `PRECEPT` saturates
-  - [`feedback-poisoning-skill-promotion-guard`](../feedback-poisoning-skill-promotion-guard/SKILL.md) — `LOEO` marginal validation and literal-abstraction guards when task references are untrusted (`SkillOpt`)
-  - [`regret-guided-continual-harness-evolution`](../regret-guided-continual-harness-evolution/SKILL.md) — Reference-free `Turn-0` checklist + `Soft-HURT` `[iff]` gating (`GUARD`)
+  - `feedback-poisoning-skill-promotion-guard` — `LOEO` marginal validation and literal-abstraction guards when task references are untrusted (`SkillOpt`)
+  - `regret-guided-continual-harness-evolution` — Reference-free `Turn-0` checklist + `Soft-HURT` `[iff]` gating (`GUARD`)
   - [`tool-implementation-grounded-skill-revision`](../tool-implementation-grounded-skill-revision/SKILL.md) — Verifier-free `SKILL.md` revision from local script ASTs (`VISE`)
-  - [`audited-guardrail-tool-evolution`](../audited-guardrail-tool-evolution/SKILL.md) — 10-CWE `AuditorAgent` screening for executable guardrail tools (`EVOLVE`)
+  - `audited-guardrail-tool-evolution` — 10-CWE `AuditorAgent` screening for executable guardrail tools (`EVOLVE`)
   - [`skill-evolution-defense`](../skill-evolution-defense/SKILL.md) — Provenance and prompt-injection checks before admitting evolved skills
-  - [`detection-gap-self-improving-programmatic-agents`](../../research-briefs/detection-gap-self-improving-programmatic-agents.md) — Why agents that fix `89.6%–100%` of alerted bugs fail to self-trigger without external monitors (`arXiv:2611.29807`)
+  - `detection-gap-self-improving-programmatic-agents` — Why agents that fix `89.6%–100%` of alerted bugs fail to self-trigger without external monitors (`arXiv:2611.29807`)
 
 ---
 

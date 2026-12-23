@@ -22,8 +22,8 @@ Use this procedure when evolving executable agent-harness code around a **frozen
 - Full-benchmark candidate evaluation is too expensive to run on every proposed variant, requiring paired mini-batch screening before full-split frontier admission.
 
 **Do NOT use when:**
-- You are optimizing a **single scalar objective** under sparse binary container rewards (`< 5%` base pass rate) where cost dimensions are secondary: use [`trace-diagnosed-gated-harness-building`](../trace-diagnosed-gated-harness-building/SKILL.md) (`Reinforcement Building`, `arXiv:2611.36559`) or single-lineage [`belief-calibrated-scaffold-optimization`](../belief-calibrated-scaffold-optimization/SKILL.md) (`BCO`, `arXiv:2609.01861`).
-- Your total search split is **very small ($N = 14\text{--}40$ tasks)** and lacks overfitting checks against memorizing or test-deleting Python edits: pair any candidate hook change with [`single-backbone-mdl-and-semantic-harness-verification`](../single-backbone-mdl-and-semantic-harness-verification/SKILL.md) (`"DO: Gate small-suite harness evolution via conditional-MDL and calibrated semantic-AST cascades with zero-rollout hunk pruning"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md), `arXiv:2612.19209`).
+- You are optimizing a **single scalar objective** under sparse binary container rewards (`< 5%` base pass rate) where cost dimensions are secondary: use `trace-diagnosed-gated-harness-building` (`Reinforcement Building`, `arXiv:2611.36559`) or single-lineage [`belief-calibrated-scaffold-optimization`](../belief-calibrated-scaffold-optimization/SKILL.md) (`BCO`, `arXiv:2609.01861`).
+- Your total search split is **very small ($N = 14\text{--}40$ tasks)** and lacks overfitting checks against memorizing or test-deleting Python edits: pair any candidate hook change with `single-backbone-mdl-and-semantic-harness-verification` (`"DO: Gate small-suite harness evolution via conditional-MDL and calibrated semantic-AST cascades with zero-rollout hunk pruning"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md), `arXiv:2612.19209`).
 - Expected production task volume cannot amortize multi-round search token spend ($N_{\mathrm{break\text{-}even}} = C_{\mathrm{search}} / \Delta C_{\mathrm{task}}$): audit break-even volume first per `"DON'T: Rely on global brevity directives or unamortized evolution for episode token efficiency"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md) (`arXiv:2612.22689`).
 - Candidate hooks mutate live external systems without an isolated sandbox or replayable evaluator: enforce [`../../rules/agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md) (`"DO: Snapshot before uncertain commands"`) first.
 
@@ -105,14 +105,14 @@ Before generating Round-$t$ code variants, run a **separate LLM distiller sessio
   - [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Multi-objective frontier gating, diagnostic mechanism ledgers, and acceptance-gate enforcement
   - [`../../specs/skill-library.spec.md`](../../specs/skill-library.spec.md) — Persistent direction-conditioned mechanism ledgers (`NavSkill`) separated from executable lifecycle hooks
 - **Related Skills**:
-  - [`proxy-screened-pareto-procedure-refinement`](../proxy-screened-pareto-procedure-refinement/SKILL.md) — In-loop proxy recalibration and resource-capped Pareto stepping-stone expansion (`SpikeRSI`, `arXiv:2612.05516`)
+  - `proxy-screened-pareto-procedure-refinement` — In-loop proxy recalibration and resource-capped Pareto stepping-stone expansion (`SpikeRSI`, `arXiv:2612.05516`)
   - [`belief-calibrated-scaffold-optimization`](../belief-calibrated-scaffold-optimization/SKILL.md) — Persistent causal world-model calibration for single-objective scaffold optimization (`BCO`, `arXiv:2609.01861`)
-  - [`single-backbone-mdl-and-semantic-harness-verification`](../single-backbone-mdl-and-semantic-harness-verification/SKILL.md) — Zero-rollout conditional-MDL and semantic-AST shortcut pruning for small-suite harness search (`arXiv:2612.19209`)
-  - [`trace-diagnosed-gated-harness-building`](../trace-diagnosed-gated-harness-building/SKILL.md) — Two-stage paired screen-then-confirm harness building under sparse binary container rewards (`RB`, `arXiv:2611.36559`)
-  - [`task-conditioned-model-harness-weaving`](../task-conditioned-model-harness-weaving/SKILL.md) — Task-conditioned routing and typed lifecycle-hook component composition (`HarnessWeaver`, `arXiv:2612.16328`)
+  - `single-backbone-mdl-and-semantic-harness-verification` — Zero-rollout conditional-MDL and semantic-AST shortcut pruning for small-suite harness search (`arXiv:2612.19209`)
+  - `trace-diagnosed-gated-harness-building` — Two-stage paired screen-then-confirm harness building under sparse binary container rewards (`RB`, `arXiv:2611.36559`)
+  - `task-conditioned-model-harness-weaving` — Task-conditioned routing and typed lifecycle-hook component composition (`HarnessWeaver`, `arXiv:2612.16328`)
 - **Research Briefs**:
-  - [`../../research-briefs/evaluating-rsi-for-agent-token-efficiency.md`](../../research-briefs/evaluating-rsi-for-agent-token-efficiency.md) — Whole-trajectory token accounting, global-brevity backfires (`+104.55%`), and `95x` search-amortization gaps (`arXiv:2612.22689`)
-  - [`../../research-briefs/swo-structured-workflow-optimization-self-improving-agents.md`](../../research-briefs/swo-structured-workflow-optimization-self-improving-agents.md) — Multi-surface `{Scaffold, Prompt, Tool, Code}` workflow ledgers and revision logs (`SWO`, `arXiv:2612.06334`)
+  - `../../research-briefs/evaluating-rsi-for-agent-token-efficiency.md` — Whole-trajectory token accounting, global-brevity backfires (`+104.55%`), and `95x` search-amortization gaps (`arXiv:2612.22689`)
+  - `../../research-briefs/swo-structured-workflow-optimization-self-improving-agents.md` — Multi-surface `{Scaffold, Prompt, Tool, Code}` workflow ledgers and revision logs (`SWO`, `arXiv:2612.06334`)
 
 ## Sources
 

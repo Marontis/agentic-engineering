@@ -77,17 +77,17 @@
   - [`agent-sandbox.spec.md`](../specs/agent-sandbox.spec.md) — Combining model-internal prefill steering (for self-hosted weights) with deterministic pre-execution tool/argument gates
   - [`adk-eval-quality-gate.spec.md`](../specs/adk-eval-quality-gate.spec.md) — Dual-regime (`BIPIA` benign-imperative vs. `AgentDojo` explicit-override) IPI benchmarking across `(ASR, U_a, U_c)`
 - **Related Skills**:
-  - [`pre-execution-action-auditing`](../skills/pre-execution-action-auditing/SKILL.md) — Out-of-LLM parameter-to-evidence span verification closing the argument-tampering gap (`ActGuard`, `arXiv:2609.14987`)
+  - `pre-execution-action-auditing` — Out-of-LLM parameter-to-evidence span verification closing the argument-tampering gap (`ActGuard`, `arXiv:2609.14987`)
   - [`schema-derived-write-integrity-gate`](../skills/schema-derived-write-integrity-gate/SKILL.md) — Zero-LLM deterministic write commitment and request n-gram binding (`CapLite`, `arXiv:2611.17115`)
   - [`layered-defense-ensemble`](../skills/layered-defense-ensemble/SKILL.md) — Cross-cost-class defense stacking (`forward-pass hook + action gate`) and end-to-end false-refusal measurement (`arXiv:2608.28327`)
   - [`hallucination-mean-shift-probe`](../skills/hallucination-mean-shift-probe/SKILL.md) — Difference-in-means linear probing over intermediate transformer hidden states (`arXiv:2608.28930`)
   - [`covert-tool-injection-defense`](../skills/covert-tool-injection-defense/SKILL.md) — Provenance-separated tool-output boundaries (`arXiv:2608.30362`)
 - **Research Briefs**:
   - [`countersteer-tool-result-steering.md`](countersteer-tool-result-steering.md) — Paired-episode tool-result activation steering and why parameter manipulation (`13/18` cracked) still requires argument provenance (`arXiv:2609.36570`)
-  - [`defensecomposer-ipi-defense-stack-composition-study.md`](defensecomposer-ipi-defense-stack-composition-study.md) — Why text-level `Spotlighting`/`CommandSans`/`PromptArmor` stacks suffer `79%` handoff interaction failures (`arXiv:2611.37071`)
-  - [`xai-guided-guardrail-evasion.md`](xai-guided-guardrail-evasion.md) — Why `Prompt Guard 2` acts as an attack-vocabulary matcher rather than an intent detector (`arXiv:2609.24801`)
+  - `defensecomposer-ipi-defense-stack-composition-study.md` — Why text-level `Spotlighting`/`CommandSans`/`PromptArmor` stacks suffer `79%` handoff interaction failures (`arXiv:2611.37071`)
+  - `xai-guided-guardrail-evasion.md` — Why `Prompt Guard 2` acts as an attack-vocabulary matcher rather than an intent detector (`arXiv:2609.24801`)
   - [`task-tampering-indirect-prompt-injection.md`](task-tampering-indirect-prompt-injection.md) — Non-imperative data-field task tampering bypassing surface sanitizers (`arXiv:2611.07640`)
-  - [`active-adaptation-preventative-steering.md`](active-adaptation-preventative-steering.md) — Preventative activation steering during safety training (`arXiv:2610.05699`)
+  - `active-adaptation-preventative-steering.md` — Preventative activation steering during safety training (`arXiv:2610.05699`)
 
 ## Sources
 

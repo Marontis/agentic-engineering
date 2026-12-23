@@ -106,7 +106,7 @@ Whenever benchmarking or monitoring sink-scoped defenses in CI or production tel
   - [`covert-tool-injection-defense`](../covert-tool-injection-defense/SKILL.md) — Input-side sanitization and return-anchor defenses that layer ahead of sink-time provenance minting.
   - [`unified-capability-gateway`](../unified-capability-gateway/SKILL.md) — Single dispatch pipeline where Step 2's sink minting and Step 3's trusted resolver hook into tool execution.
 - **Related Research Briefs**:
-  - [`../../research-briefs/srguard-provenance-reasoning-tool-call-auditing.md`](../../research-briefs/srguard-provenance-reasoning-tool-call-auditing.md) — Contrasts `Qwen3-8B` LoRA `7`-question provenance-chain auditing on open-ended multi-argument `AgentDojo`/`AgentDyn` tasks with zero-LLM deterministic sink minting.
+  - `../../research-briefs/srguard-provenance-reasoning-tool-call-auditing.md` — Contrasts `Qwen3-8B` LoRA `7`-question provenance-chain auditing on open-ended multi-argument `AgentDojo`/`AgentDyn` tasks with zero-LLM deterministic sink minting.
 - **Related Rules**:
   - [`../../rules/agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md) — `"DO: Separate refusal notifications from authority under generated policies by verifying replacement values and policy updates on trusted evidence"` and `"DO: Default to allowlist, not blocklist"`
   - [`../../rules/agent-evaluation-quality.md`](../../rules/agent-evaluation-quality.md) — `"DO: Enforce owner-authority boundaries, action-deflection cases, and reach-adjusted Effective ASR when evaluating indirect prompt injection defenses"`

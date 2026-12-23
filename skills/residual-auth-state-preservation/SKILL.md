@@ -105,7 +105,7 @@ Steps 1–4 stop *new* use of the revoked authority; they do not complete
 revocation. Already-queued callbacks, sub-agent work and provider-side
 reservations can still take effect after invalidation, propagation and
 process exit. When any of these exist, run the root-scoped quiescence
-protocol in [`auth-revocation-quiescence`](../auth-revocation-quiescence/SKILL.md)
+protocol in `auth-revocation-quiescence`
 and treat revocation as complete only on a **Quiescent** certificate
 (arXiv:2609.21284).
 

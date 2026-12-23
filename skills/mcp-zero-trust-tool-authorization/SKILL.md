@@ -113,7 +113,7 @@ For opaque tokens that need an IdP round-trip:
 - Record the TTL as your **maximum post-revocation window**. If
   revocation must be immediate, set TTL = 0 or add an IdP revocation
   signal. For long-running agents that outlive the token, see
-  [`auth-revocation-quiescence`](../auth-revocation-quiescence/SKILL.md).
+  `auth-revocation-quiescence`.
 
 ### 4. Filter Listings by the Same Declaration
 
@@ -191,12 +191,12 @@ low-privilege credential:
 
 ## Cross-References
 
-- [`mcp-server-design`](../mcp-server-design/SKILL.md): catalog and tool design for the same servers
-- [`mcp-tool-hijacking-defense`](../mcp-tool-hijacking-defense/SKILL.md): client-side defense against malicious tool metadata
+- `mcp-server-design`: catalog and tool design for the same servers
+- `mcp-tool-hijacking-defense`: client-side defense against malicious tool metadata
 - [`runtime-resource-authorization-bounds`](../runtime-resource-authorization-bounds/SKILL.md): authority for resources acquired at runtime
 - [`unified-capability-gateway`](../unified-capability-gateway/SKILL.md): single auditable invocation pipeline
-- [`auth-revocation-quiescence`](../auth-revocation-quiescence/SKILL.md): closing effect paths after revocation
-- [`sdc-mcp-dry-run-gateway`](../../research-briefs/sdc-mcp-dry-run-gateway.md): read-only resources plus dry-run tools for physical-effect systems
+- `auth-revocation-quiescence`: closing effect paths after revocation
+- `sdc-mcp-dry-run-gateway`: read-only resources plus dry-run tools for physical-effect systems
 - `rules/agent-sandbox-safety.md`: "Resolve tool existence before any selection or authorization gate"; "Rely on structured LLM authorization decisions as the sole safety gate"; "Treat tool hiding, specialist prompts or roster delegation as access control"
 
 ## Sources

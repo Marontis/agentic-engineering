@@ -199,7 +199,7 @@ fresh minibatches from. With a small validation set or an already
 bloated prompt, use ESPO
 ([`error-structured-prompt-optimization`](../error-structured-prompt-optimization/SKILL.md));
 with only a static trajectory corpus, CASD
-([`corpus-scale-prompt-distillation`](../corpus-scale-prompt-distillation/SKILL.md))
+(`corpus-scale-prompt-distillation`)
 gives a first draft. Decision rule: rules/recursive-improvement.md — "DO: Choose the prompt optimizer by data regime, then gate the result".
 
 ### Use more complex approaches when:

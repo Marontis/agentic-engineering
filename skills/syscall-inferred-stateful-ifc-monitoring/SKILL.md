@@ -24,7 +24,7 @@ Use this skill when securing **autonomous coding, terminal, sysadmin, or data-sc
 - Prompt-based LLM command monitors (`Auto Mode`) miss obfuscated or multi-step attacks (`86.9%–91.6%` recall) while falsely blocking legitimate developer workflows (`9.7%–35.3%` FPR), and adding explicit policy text to the LLM monitor degrades attack recall even further (`89.2%` overall, `82.4%` on `MonitoringBenchHonest`).
 - Stateless or bounded-window event monitors fail against **multi-hop file staging** (`cp .env /tmp/a -> cat /tmp/a >> /tmp/b -> curl -T /tmp/b`)—which either requires $\sum_{j=1}^k m^j$ explicit rules for $k$ hops or expires across time windows—while coarse 1-bit session taint blocks every benign network call after touching a sensitive file.
 
-Prefer [`compositional-coding-harness-reference-monitor`](../compositional-coding-harness-reference-monitor/SKILL.md) (`ActiveSecHarness`) when mediating structured Python harness tool APIs in microseconds (`12.7 μs`), and [`verified-policy-action-governance`](../verified-policy-action-governance/SKILL.md) (`ActGov`) when governing high-level business/REST tool schemas via finite enum extraction rather than POSIX shell commands.
+Prefer `compositional-coding-harness-reference-monitor` (`ActiveSecHarness`) when mediating structured Python harness tool APIs in microseconds (`12.7 μs`), and [`verified-policy-action-governance`](../verified-policy-action-governance/SKILL.md) (`ActGov`) when governing high-level business/REST tool schemas via finite enum extraction rather than POSIX shell commands.
 
 **Deference to the repository acceptance gate:** Whenever modifying `require` sub-policies, lattice label assignments, or `Isolate` syscall-to-action mappings across sessions, pass the change through `"DO: Pass every self-modification through one acceptance gate"` in [`recursive-improvement.md`](../../rules/recursive-improvement.md) alongside re-verification of mechanized trace invariants and provenance-DAG differential fuzzing.
 
@@ -119,7 +119,7 @@ Because formal proofs over the abstract engine only hold in production if `Isola
   - [`agent-evaluation-quality.md`](../../rules/agent-evaluation-quality.md) — `"DON'T: Report formal verifier acceptance (Surface A) without syntactic specification binding (Surface B) and semantic specification fidelity (Surface C) checks"`
   - [`recursive-improvement.md`](../../rules/recursive-improvement.md) — `"DO: Pass every self-modification through one acceptance gate"`
 - **Related Skills**:
-  - [`compositional-coding-harness-reference-monitor`](../compositional-coding-harness-reference-monitor/SKILL.md) — Microsecond Ring-0 Python tool-dispatch mediation, Macaroon capabilities, and split-horizon encrypted audit logs (`ActiveSecHarness`)
+  - `compositional-coding-harness-reference-monitor` — Microsecond Ring-0 Python tool-dispatch mediation, Macaroon capabilities, and split-horizon encrypted audit logs (`ActiveSecHarness`)
   - [`verified-policy-action-governance`](../verified-policy-action-governance/SKILL.md) — Offline SMT-verified single-step policy governance over enum-extracted API tool calls (`ActGov`)
   - [`transactional-coding-sandbox`](../transactional-coding-sandbox/SKILL.md) — Snapshot/rollback tiers and compensating transactions for external APIs
   - [`three-surface-verified-code-audit`](../three-surface-verified-code-audit/SKILL.md) — Auditing formal proofs against implementation-to-spec gaps

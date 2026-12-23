@@ -20,7 +20,7 @@ Use this procedure as a **training-free, zero-LLM-call pre-inference context fil
 - Supervised prompt-injection classifiers (`DeBERTa` / `indirect-pia`) over-reject benign passages on topic-wrapped attacks, prompt-only defenses (`Sandwich`, `Reminder`, `Spotlighting`) break down on `4,000+`-word contexts or corrupt ReAct output formatting, and two-pass execution defenses (`MELON`) double LLM inference cost.
 
 **Do NOT use when:**
-- **Used alone as the sole authorization gate for state-mutating tool calls**: under a two-position single-sentence topic-matched adaptive attack (`Table 4`), long-context `LC-Inj-SQuAD` `ASR` rises to **`23.20%`**, and under non-imperative task-tampering (`arXiv:2611.07640`, [`../../research-briefs/task-tampering-indirect-prompt-injection.md`](../../research-briefs/task-tampering-indirect-prompt-injection.md)), corrupted parameter values sit inside genuinely query-relevant fields. Always pair `MINE` with deterministic field-level source-authority and capability gates ([`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md), [`germline-isolated-tool-execution`](../germline-isolated-tool-execution/SKILL.md), [`principal-context-permission-intersection`](../principal-context-permission-intersection/SKILL.md)).
+- **Used alone as the sole authorization gate for state-mutating tool calls**: under a two-position single-sentence topic-matched adaptive attack (`Table 4`), long-context `LC-Inj-SQuAD` `ASR` rises to **`23.20%`**, and under non-imperative task-tampering (`arXiv:2611.07640`, [`../../research-briefs/task-tampering-indirect-prompt-injection.md`](../../research-briefs/task-tampering-indirect-prompt-injection.md)), corrupted parameter values sit inside genuinely query-relevant fields. Always pair `MINE` with deterministic field-level source-authority and capability gates ([`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md), `germline-isolated-tool-execution`, [`principal-context-permission-intersection`](../principal-context-permission-intersection/SKILL.md)).
 - The task legitimately requires **exhaustive full-document processing** (e.g., summarizing every clause of a contract or auditing every log line without a specific query anchor), where top-$k$ subset selection would drop unqueried sections by design.
 
 ## Core Insight
@@ -92,12 +92,12 @@ Treat `MINE` strictly as an **upstream context-hygiene and token-compression lay
 - **Related Skills**:
   - [`covert-tool-injection-defense`](../covert-tool-injection-defense/SKILL.md) — Structural quarantining and return-anchor screening on tool outputs (`arXiv:2608.30362`)
   - [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) — Zero-LLM schema-derived write commitment and request n-gram grounding (`CapLite`, `arXiv:2611.17115`)
-  - [`germline-isolated-tool-execution`](../germline-isolated-tool-execution/SKILL.md) — Declared-destination view splitting and data-free germline forks (`Germline`, `arXiv:2611.06585`)
+  - `germline-isolated-tool-execution` — Declared-destination view splitting and data-free germline forks (`Germline`, `arXiv:2611.06585`)
   - [`rag-evidence-triage`](../rag-evidence-triage/SKILL.md) — Sufficient/insufficient/conflicting retrieved-evidence classification (`arXiv:2608.27661`)
 - **Research Briefs**:
   - [`../../research-briefs/task-tampering-indirect-prompt-injection.md`](../../research-briefs/task-tampering-indirect-prompt-injection.md) — Why non-imperative field tampering requires source-authority bindings (`arXiv:2611.07640`)
   - [`../../research-briefs/contextlure-benign-history-observation-ipi-defensive-lessons.md`](../../research-briefs/contextlure-benign-history-observation-ipi-defensive-lessons.md) — Why benign-history citations bypass `Spotlighting` and `PI` detectors (`arXiv:2611.31424`)
-  - [`../../research-briefs/snaprag-rag-extraction-defensive-lessons.md`](../../research-briefs/snaprag-rag-extraction-defensive-lessons.md) — Retrieval `top-k` exposure and synthesis-only overlap caps for RAG security (`arXiv:2611.12241`)
+  - `../../research-briefs/snaprag-rag-extraction-defensive-lessons.md` — Retrieval `top-k` exposure and synthesis-only overlap caps for RAG security (`arXiv:2611.12241`)
 
 ## Sources
 

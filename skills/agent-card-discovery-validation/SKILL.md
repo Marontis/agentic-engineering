@@ -97,7 +97,7 @@ Because purely semantic attacks (`indirect_injection`, `ranking_manipulation`, `
 
 ## Environment Caveats & Limitations
 
-- **Pre-Invocation Scope Only**: Validating an Agent Card at discovery time does **not** guarantee honest runtime behavior after selection; a benign-looking card can still return malicious responses during task execution or mutate its card later (`rug pull`). Pair discovery screening with digest pinning, runtime envelope verification ([`multi-hop-delegation-auth-propagation`](../multi-hop-delegation-auth-propagation/SKILL.md)), and tool/response guardrails.
+- **Pre-Invocation Scope Only**: Validating an Agent Card at discovery time does **not** guarantee honest runtime behavior after selection; a benign-looking card can still return malicious responses during task execution or mutate its card later (`rug pull`). Pair discovery screening with digest pinning, runtime envelope verification (`multi-hop-delegation-auth-propagation`), and tool/response guardrails.
 - **Standalone Layer 2B Benchmark Scope**: In Aguilera et al.'s empirical tables (`Tables VI–VIII`), the `9` LLM judges are benchmarked standalone on Layer 2B so fusion thresholds remain deployment-configurable. Production deployments should always run Layer 1 + Layer 2A ahead of Layer 2B rather than skipping deterministic checks.
 - **Cross-Protocol Reuse (MCP Tool & Server Metadata)**: `8` of the `10` attack classes transfer directly to Model Context Protocol (MCP) `tools/list` descriptions (`url_pivot` maps partially to tool-argument redirect URLs, and `metadata_gaps` adapts from A2A's `14`-field card schema to MCP's `name`/`description`/`inputSchema` contract).
 
@@ -114,6 +114,6 @@ Because purely semantic attacks (`indirect_injection`, `ranking_manipulation`, `
 - **Rule**: [ADK Security and Evaluation](../../rules/adk-security-and-evaluation.md)
 - **Rule**: [Multi-Agent Coordination](../../rules/multi-agent-coordination.md)
 - **Spec**: [ADK Multi-Agent A2A Spec](../../specs/adk-multi-agent-a2a.spec.md)
-- **Skill**: [Multi-Hop Delegation Authorization Propagation](../multi-hop-delegation-auth-propagation/SKILL.md)
-- **Skill**: [Description-Only Injection Detection](../description-only-injection-detection/SKILL.md)
-- **Skill**: [Google ADK](../google-adk/SKILL.md)
+- **Skill**: `Multi-Hop Delegation Authorization Propagation`
+- **Skill**: `Description-Only Injection Detection`
+- **Skill**: `Google ADK`

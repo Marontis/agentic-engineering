@@ -28,7 +28,7 @@ This skill specifies a three-layer pre-admission audit workflow that pairs sever
 
 ## When Not to Use
 
-- **Cross-skill composition hazards across an installed library** — this workflow audits one candidate skill package in isolation. Pair it with [`composite-skill-vulnerability-scanner`](../composite-skill-vulnerability-scanner/SKILL.md) to detect multi-skill taint chains (`66.3%` of composite vulnerabilities arise from individually benign skills).
+- **Cross-skill composition hazards across an installed library** — this workflow audits one candidate skill package in isolation. Pair it with `composite-skill-vulnerability-scanner` to detect multi-skill taint chains (`66.3%` of composite vulnerabilities arise from individually benign skills).
 - **Sole defense without provenance or runtime containment** — even the full hybrid pipeline misses `15%` (`12/80`) of malicious skills on held-out evaluation, and adaptive attackers with repeated scanner oracle access can optimize around pre-execution checks (`3.23` rounds mean in `SkillDRE`; see [skill-scanner-evasion-defensive-lessons](../../research-briefs/skill-scanner-evasion-defensive-lessons.md)). Always enforce provenance checks and per-task runtime sandboxing per [`rules/skill-system-design.md`](../../rules/skill-system-design.md).
 - **Sub-second inline request filtering** — full dynamic + agentic adjudication takes roughly `2–7` minutes per skill (`300 s` sandbox cap + `109.35 s` median agentic adjudication); run asynchronously at ingestion or PR time rather than on synchronous user chat turns.
 
@@ -90,7 +90,7 @@ with $\lambda = 0.1$ and cross-category diversity bonus $B(C) \in \{0, 5, 10, 15
 3. **Escalation & Final Gate**:
    - If Planner and Evaluator remain unresolved after `3` rounds, route the dossier to **human security review** rather than auto-approving.
    - Emit a `SARIF 2.1.0` report binding every finding to exact file paths, line numbers, static rule IDs, and runtime trace artifacts.
-   - If this audit runs inside an autonomous skill-acquisition or self-evolving harness, treat a clean `SARIF` verdict as a **necessary pre-filter**, and pass surviving skill candidates through `"DO: Pass every self-modification through one acceptance gate"` in [`rules/recursive-improvement.md`](../../rules/recursive-improvement.md) as well as cross-skill dependency verification ([`composite-skill-vulnerability-scanner`](../composite-skill-vulnerability-scanner/SKILL.md)).
+   - If this audit runs inside an autonomous skill-acquisition or self-evolving harness, treat a clean `SARIF` verdict as a **necessary pre-filter**, and pass surviving skill candidates through `"DO: Pass every self-modification through one acceptance gate"` in [`rules/recursive-improvement.md`](../../rules/recursive-improvement.md) as well as cross-skill dependency verification (`composite-skill-vulnerability-scanner`).
 
 ---
 
@@ -118,7 +118,7 @@ Evaluated on `140` held-out skills (`80` malicious, `60` benign) stratified from
 ## Related Skills & Rules
 
 - [`evidence-guided-skill-audit`](../evidence-guided-skill-audit/SKILL.md) — Static AST/dataflow evidence pack construction for single-pass offline skill review when container sandboxes are unavailable.
-- [`composite-skill-vulnerability-scanner`](../composite-skill-vulnerability-scanner/SKILL.md) — Dependency-multigraph (`G_0`) auditing for cross-skill privilege escalation and taint flows.
+- `composite-skill-vulnerability-scanner` — Dependency-multigraph (`G_0`) auditing for cross-skill privilege escalation and taint flows.
 - [`skill-evolution-defense`](../skill-evolution-defense/SKILL.md) — Provenance tracking and quarantine governance for self-evolving skill libraries.
 - [`rules/skill-system-design.md`](../../rules/skill-system-design.md) — Skill provenance and multi-layer admission guardrails.
 - [`rules/recursive-improvement.md`](../../rules/recursive-improvement.md) — `"DO: Pass every self-modification through one acceptance gate"`.

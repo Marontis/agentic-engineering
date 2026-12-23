@@ -259,11 +259,11 @@ def handle_request(req, trust_anchor, ro_db, route_spec):
 
 ## Cross-References
 
-- [`authorization-closure-repair`](../authorization-closure-repair/SKILL.md) — source-level diagnosis and repair of missing authorization checks when backend code *is* modifiable
+- `authorization-closure-repair` — source-level diagnosis and repair of missing authorization checks when backend code *is* modifiable
 - [`compile-then-execute-web-agent-gateway`](../compile-then-execute-web-agent-gateway/SKILL.md) — gateway-level deterministic enforcement for outbound web-agent actions
 - [`mcp-zero-trust-tool-authorization`](../mcp-zero-trust-tool-authorization/SKILL.md) — unified credential normalization and per-tool DNF enforcement inside MCP servers
 - [`unified-capability-gateway`](../unified-capability-gateway/SKILL.md) — single-pipeline subject binding and policy enforcement for agent tool calls
-- [`untrusted-model-deterministic-policy-taint-hitl`](../../research-briefs/untrusted-model-deterministic-policy-taint-hitl.md) — why canonicalization (`P2h`) and capability grounding (`P3`) dominate LLM-judged request gates
+- `untrusted-model-deterministic-policy-taint-hitl` — why canonicalization (`P2h`) and capability grounding (`P3`) dominate LLM-judged request gates
 - [`agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md) — always-active rules against relying on LLM authorization judgments as sole request gates
 - [`recursive-improvement.md`](../../rules/recursive-improvement.md) — `"Pass every self-modification through one acceptance gate"` when promoting auto-derived route and FK ownership policies
 

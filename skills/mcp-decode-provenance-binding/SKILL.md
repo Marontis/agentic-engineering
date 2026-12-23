@@ -178,7 +178,7 @@ When a business workflow legitimately requires data extracted by a decode tool $
 - `rules/agent-sandbox-safety.md` — "DON'T: Let untrusted tool outputs reach action execution without provenance checks", "DON'T: Treat tool hiding, specialist prompts or roster delegation as access control", and "DON'T: Trust MCP tool metadata without trace-aware vetting"
 - `rules/multi-agent-coordination.md` — "DO: Use standardized message envelopes for cross-agent communication"
 - [`provenance-capability-grants`](../provenance-capability-grants/SKILL.md) — Capability grants (ToolFence) for bounding tool invocations by input provenance
-- [`tainted-message-clean-room-recovery`](../tainted-message-clean-room-recovery/SKILL.md) — Spawning clean-room recovery contexts when an agent session becomes tainted
+- `tainted-message-clean-room-recovery` — Spawning clean-room recovery contexts when an agent session becomes tainted
 - [`mcp-zero-trust-tool-authorization`](../mcp-zero-trust-tool-authorization/SKILL.md) — Server-side zero-trust tool discovery and invocation checks for MCP servers
 - [`covert-tool-injection-defense`](../covert-tool-injection-defense/SKILL.md) — Defending against covert indirect prompt injection in tool outputs
 

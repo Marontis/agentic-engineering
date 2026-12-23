@@ -163,8 +163,8 @@ them share a process.
 ## Related
 
 - [`targeted-failure-attribution`](../targeted-failure-attribution/SKILL.md): attribution among agents in a multi-agent run; this skill attributes among system components.
-- [`reward-hacking-immunization`](../reward-hacking-immunization/SKILL.md)
-- Brief: [`environment-evolution-terminal-agents`](../../research-briefs/environment-evolution-terminal-agents.md), [`cheap-verifier-rl-rewards`](../../research-briefs/cheap-verifier-rl-rewards.md)
+- `reward-hacking-immunization`
+- Brief: `environment-evolution-terminal-agents`, `cheap-verifier-rl-rewards`
 - `rules/agent-sandbox-safety.md`: "DON'T: Treat HTTP 200 / success tool return codes as workflow success without state verification"
 
 > Source: WEFT: Scaling Tool-Use Post-Training for General-Purpose Agents (arXiv:2609.36887)

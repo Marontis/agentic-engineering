@@ -12,7 +12,7 @@
 
 ## Why Not a Standalone Skill?
 
-Fu, Ma et al. (`arXiv:2612.11426`) synthesize `354` primary studies into a unified three-level analytical roadmap (`Organization -> Runtime Execution -> Feedback-Driven Evolution`) rather than introducing a single subtask-level runtime procedure. Under `skill-design-methodology` and `output/AGENTS.md`, literature surveys and roadmaps belong as **Research Briefs** that consolidate quantitative scaling boundaries, evaluation-validity controls, and cross-cutting governance invariants across existing Praxis skills—complementing its sister `DEEP-JLU` RSI roadmap ([`what-improves-who-drives-it-reliable-rsi-roadmap.md`](what-improves-who-drives-it-reliable-rsi-roadmap.md), `arXiv:2611.37168`) as well as [`nlip-agent-message-envelope`](../skills/nlip-agent-message-envelope/SKILL.md), [`dependency-scoped-plan-validation`](../skills/dependency-scoped-plan-validation/SKILL.md), [`targeted-failure-attribution`](../skills/targeted-failure-attribution/SKILL.md), [`debate-consensus-memory-calibration`](../skills/debate-consensus-memory-calibration/SKILL.md), [`obligation-tiered-handoff-verification`](../skills/obligation-tiered-handoff-verification/SKILL.md), and [`topology-warmup-decentralized-routing`](../skills/topology-warmup-decentralized-routing/SKILL.md).
+Fu, Ma et al. (`arXiv:2612.11426`) synthesize `354` primary studies into a unified three-level analytical roadmap (`Organization -> Runtime Execution -> Feedback-Driven Evolution`) rather than introducing a single subtask-level runtime procedure. Under `skill-design-methodology` and `output/AGENTS.md`, literature surveys and roadmaps belong as **Research Briefs** that consolidate quantitative scaling boundaries, evaluation-validity controls, and cross-cutting governance invariants across existing Praxis skills—complementing its sister `DEEP-JLU` RSI roadmap (`what-improves-who-drives-it-reliable-rsi-roadmap.md`, `arXiv:2611.37168`) as well as [`nlip-agent-message-envelope`](../skills/nlip-agent-message-envelope/SKILL.md), [`dependency-scoped-plan-validation`](../skills/dependency-scoped-plan-validation/SKILL.md), [`targeted-failure-attribution`](../skills/targeted-failure-attribution/SKILL.md), [`debate-consensus-memory-calibration`](../skills/debate-consensus-memory-calibration/SKILL.md), [`obligation-tiered-handoff-verification`](../skills/obligation-tiered-handoff-verification/SKILL.md), and `topology-warmup-decentralized-routing`.
 
 ---
 
@@ -91,15 +91,15 @@ $$\Delta_{\mathrm{CI}}(\mathcal{S}; \tau, B) = U(\mathcal{S}; \tau, B) - \max_{\
   - [`targeted-failure-attribution`](../skills/targeted-failure-attribution/SKILL.md) — Pinpointing the decisive error agent and step (`Who&When` `53.5%` vs. `14.2%` gap) before reflection
   - [`debate-consensus-memory-calibration`](../skills/debate-consensus-memory-calibration/SKILL.md) — Preventing homogeneous majority skew and conformity cascades in collective reasoning
   - [`obligation-tiered-handoff-verification`](../skills/obligation-tiered-handoff-verification/SKILL.md) — Deterministic precommit/postoutput handoff contracts preventing constraint drift across `1..16` hops
-  - [`topology-warmup-decentralized-routing`](../skills/topology-warmup-decentralized-routing/SKILL.md) — Bounded `2`-hop capability routing in decentralized networks
-  - [`hyperagent-self-improvement`](../skills/hyperagent-self-improvement/SKILL.md) — Higher-order meta-policy evolution under frozen external evaluation anchors
+  - `topology-warmup-decentralized-routing` — Bounded `2`-hop capability routing in decentralized networks
+  - `hyperagent-self-improvement` — Higher-order meta-policy evolution under frozen external evaluation anchors
 - **Research Briefs**:
-  - [`what-improves-who-drives-it-reliable-rsi-roadmap.md`](what-improves-who-drives-it-reliable-rsi-roadmap.md) — Sister `DEEP-JLU` survey (`arXiv:2611.37168`) covering `What Improves` $\times$ `Who Drives Improve` across `496` RSI studies
+  - `what-improves-who-drives-it-reliable-rsi-roadmap.md` — Sister `DEEP-JLU` survey (`arXiv:2611.37168`) covering `What Improves` $\times$ `Who Drives Improve` across `496` RSI studies
   - [`pace-multi-agent-compute-parity-synthesis.md`](pace-multi-agent-compute-parity-synthesis.md) — Quantitative `6D` compute-parity meta-analysis (`arXiv:2611.17610`) formalizing when `MAS` beats sample/budget-matched `SAS`
-  - [`cyphermas-multi-agent-routing-reliability-benchmark.md`](cyphermas-multi-agent-routing-reliability-benchmark.md) — Graph-diameter routing collapse and parallel tool-batching floors (`arXiv:2611.33242`)
-  - [`topology-conditioned-backdoors.md`](topology-conditioned-backdoors.md) — Differential single- vs. multi-agent auditing for latent topology-triggered backdoors
-  - [`tocomas-topological-coherence.md`](tocomas-topological-coherence.md) — Task-region role scoping and structurally constrained multi-agent self-evolution (`TOCOMAS`)
-  - [`skillmem-compact-external-skill-memory-latent-mas.md`](skillmem-compact-external-skill-memory-latent-mas.md) — External skill memory for latent multi-agent reasoning (`SkillMem`, `arXiv:2610.37935`)
+  - `cyphermas-multi-agent-routing-reliability-benchmark.md` — Graph-diameter routing collapse and parallel tool-batching floors (`arXiv:2611.33242`)
+  - `topology-conditioned-backdoors.md` — Differential single- vs. multi-agent auditing for latent topology-triggered backdoors
+  - `tocomas-topological-coherence.md` — Task-region role scoping and structurally constrained multi-agent self-evolution (`TOCOMAS`)
+  - `skillmem-compact-external-skill-memory-latent-mas.md` — External skill memory for latent multi-agent reasoning (`SkillMem`, `arXiv:2610.37935`)
 
 ## Sources
 

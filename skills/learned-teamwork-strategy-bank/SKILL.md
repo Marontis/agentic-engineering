@@ -173,10 +173,10 @@ certificate formats, better judge) before more generation.
 
 ## Cross-References
 
-- [`debate-layer-disagreement-analysis`](../debate-layer-disagreement-analysis/SKILL.md): classifying disagreement before resolving it
-- [`bayesian-backward-disagreement-anchor`](../bayesian-backward-disagreement-anchor/SKILL.md): resolving factual disputes
-- [`intervention-guided-mas-prompt-optimization`](../intervention-guided-mas-prompt-optimization/SKILL.md): prompt-level MAS optimization
-- [`semantic-aware-multi-agent-delegation`](../semantic-aware-multi-agent-delegation/SKILL.md): task routing across agents
+- `debate-layer-disagreement-analysis`: classifying disagreement before resolving it
+- `bayesian-backward-disagreement-anchor`: resolving factual disputes
+- `intervention-guided-mas-prompt-optimization`: prompt-level MAS optimization
+- `semantic-aware-multi-agent-delegation`: task routing across agents
 - `rules/multi-agent-coordination.md`: "Assume multi-agent debate eliminates shared misconceptions"; "Preserve minority viewpoints in agent voting and consensus"; "Expand candidate model pools with arbitrary heterogeneous architectures"
 
 ## Sources

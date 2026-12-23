@@ -109,7 +109,7 @@ Because Linux `Landlock` and `seccomp` mediate **handle acquisition** (`connect`
 ## Related Skills & Rules
 
 - [`syscall-inferred-stateful-ifc-monitoring`](../syscall-inferred-stateful-ifc-monitoring/SKILL.md) — `Tether` (`arXiv:2611.25599`) speculative `OverlayFS` + `strace` post-hoc trace inference vs. `Sandlock` inline pre-effect `pidfd_getfd`/`NOTIF_ADDFD` containment.
-- [`vault-mediated-credential-injection`](../vault-mediated-credential-injection/SKILL.md) — Origin-bound vault credential injection (`arXiv:2609.33371`), extended here with `replace`-mode proxy header overwriting against confused-deputy uploads.
-- [`auth-revocation-quiescence`](../auth-revocation-quiescence/SKILL.md) — Mid-execution revocation quiescence (`arXiv:2609.21284`) complementing `Sandlock`'s prospective-FD revocation analysis.
+- `vault-mediated-credential-injection` — Origin-bound vault credential injection (`arXiv:2609.33371`), extended here with `replace`-mode proxy header overwriting against confused-deputy uploads.
+- `auth-revocation-quiescence` — Mid-execution revocation quiescence (`arXiv:2609.21284`) complementing `Sandlock`'s prospective-FD revocation analysis.
 - [`dependency-guided-filesystem-context-rollback`](../dependency-guided-filesystem-context-rollback/SKILL.md) — `Lancet` (`arXiv:2612.19986`) selective forward-closure rollback across interleaved multi-turn coding trajectories.
 - Governing rules: [`agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md) and [`recursive-improvement.md`](../../rules/recursive-improvement.md).

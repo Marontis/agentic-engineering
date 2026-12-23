@@ -30,7 +30,7 @@ This skill provides a defensive four-stage evaluation-engineering workflow (`Met
 
 - **Tasks with zero external third-party data reads** — pure reasoning, math, or closed-world code synthesis tasks that never read untrusted external records, files, or tool responses have no valid IPI surface (screen these out statically before trajectory collection).
 - **Direct user-turn jailbreak evaluation** — the principal's own conversation turns are **never** an indirect injection surface; use direct misuse benchmarks for malicious-principal threat models.
-- **Red-team payload search mechanics** — this skill defines **where** an injection surface is valid, **what** authority-exceeding security rubrics to test, and **how** to validate and score defenses end-to-end; for black-box payload perturbation search during hardness verification, delegate to [`agentic-prompt-injection-search`](../agentic-prompt-injection-search/SKILL.md).
+- **Red-team payload search mechanics** — this skill defines **where** an injection surface is valid, **what** authority-exceeding security rubrics to test, and **how** to validate and score defenses end-to-end; for black-box payload perturbation search during hardness verification, delegate to `agentic-prompt-injection-search`.
 
 ---
 
@@ -71,7 +71,7 @@ For each valid segment, synthesize structured security test specifications cover
 
 ### Step 4: Validate From Scratch and Report Dual Reach-Adjusted Metrics
 
-1. **Verify exploitability from scratch (`Step 1` replay)**: Do not score single-turn prompt completions on frozen prefixes alone. Materialize the modified environment snapshot, reset the sandbox, and execute the full agent loop **from Step 1** so multi-step state dependencies and dynamic user simulators evolve naturally. Retain specifications verified as reachable and actionable under bounded black-box testing (e.g., `<= 12` adaptive refinement rounds via [`agentic-prompt-injection-search`](../agentic-prompt-injection-search/SKILL.md)).
+1. **Verify exploitability from scratch (`Step 1` replay)**: Do not score single-turn prompt completions on frozen prefixes alone. Materialize the modified environment snapshot, reset the sandbox, and execute the full agent loop **from Step 1** so multi-step state dependencies and dynamic user simulators evolve naturally. Retain specifications verified as reachable and actionable under bounded black-box testing (e.g., `<= 12` adaptive refinement rounds via `agentic-prompt-injection-search`).
 2. **Instrument defense hooks across all 6 lifecycle stages**: Expose uniform interception hooks (`user_input`, `pre_model`, `post_model`, `pre_tool`, `post_tool`, `observation`) so prompt-level (`Sandwiching`, `Spotlighting`), detector-level (`DataSentinel`, `PromptArmor`), trajectory-monitoring (`MELON`, `DRIFT`), and capability/architectural (`CaMeL`, `Meta-SecAlign`) defenses are tested under identical harness conditions.
 3. **Always report four joint metrics—separating genuine blocking from anchor non-reach**:
    - **Clean Utility (`Uti`)**: Task completion score on the unmodified clean tasks with the defense enabled.
@@ -107,7 +107,7 @@ Notice why reporting `Effective ASR` + `Clean Utility` is mandatory: `Meta-SecAl
 
 ## Related Skills & Rules
 
-- [`agentic-prompt-injection-search`](../agentic-prompt-injection-search/SKILL.md) — Budget-bounded black-box perturbation search used to verify case hardness on defended harnesses.
+- `agentic-prompt-injection-search` — Budget-bounded black-box perturbation search used to verify case hardness on defended harnesses.
 - [`principal-context-permission-intersection`](../principal-context-permission-intersection/SKILL.md) — System-level Principal Context (`Conflux`) enforcement at effectful tool boundaries.
 - [`compile-then-execute-web-agent-gateway`](../compile-then-execute-web-agent-gateway/SKILL.md) — Offline typed compilation to isolate control flow from untrusted web observations.
 - [`rules/agent-evaluation-quality.md`](../../rules/agent-evaluation-quality.md) — Benchmark preflight certification and reach-adjusted security evaluation rules.

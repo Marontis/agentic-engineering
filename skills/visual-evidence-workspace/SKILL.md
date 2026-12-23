@@ -160,8 +160,8 @@ recap cut tokens 8.6% (12.61K → 11.53K) with accuracy 65.87% → 66.27%.
 ## Cross-References
 
 - [`prefix-preserving-context-assembly`](../prefix-preserving-context-assembly/SKILL.md): deterministic context compilation for text agents
-- [`protocol-preserving-context-trimming`](../protocol-preserving-context-trimming/SKILL.md): what must never be trimmed
-- [`high-fanout-sandbox-memory-compression`](../high-fanout-sandbox-memory-compression/SKILL.md): memory pressure across many sandboxes
+- `protocol-preserving-context-trimming`: what must never be trimmed
+- `high-fanout-sandbox-memory-compression`: memory pressure across many sandboxes
 - [`transactional-coding-sandbox`](../transactional-coding-sandbox/SKILL.md): sandbox lifecycle and rollback
 
 ## Sources

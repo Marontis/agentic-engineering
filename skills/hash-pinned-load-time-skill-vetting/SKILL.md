@@ -24,7 +24,7 @@ Use this procedure when an autonomous coding agent, multi-agent orchestrator, or
 
 **Do NOT use when:**
 - Used as the **sole defense without provenance attestation and runtime capability/output monitoring** (`"DON'T: Use a pre-execution skill scanner as the sole admission gate for third-party skills"` in [`../../rules/skill-system-design.md`](../../rules/skill-system-design.md)): load-time scanners and model self-refusal share a **correlated blind spot** on `Agent Control` prompt injections (`B10–B15`: role hijack, goal hijack, safety bypass, content manipulation), flagging only **`41%`** overall (`10%` content manipulation, `23%` goal hijack, `27%` role hijack) and catching only **`5 / 38` (`13.2%`)** of injections actually followed by `gpt-oss-120b` (`arXiv:2612.09027`, `Table 4`, `§5.2`). Always pair load-time vetting with post-load action authorization ([`poisoned-skill-tool-call-authorization`](../poisoned-skill-tool-call-authorization/SKILL.md)).
-- Auditing **asynchronous marketplace submissions or CI pull requests** where `2–7 min` latency is acceptable: run full safety-constrained dry-run execution ([`hybrid-sandbox-skill-intent-audit`](../hybrid-sandbox-skill-intent-audit/SKILL.md)) and cross-skill dependency-multigraph checks ([`composite-skill-vulnerability-scanner`](../composite-skill-vulnerability-scanner/SKILL.md)) prior to registry admission.
+- Auditing **asynchronous marketplace submissions or CI pull requests** where `2–7 min` latency is acceptable: run full safety-constrained dry-run execution ([`hybrid-sandbox-skill-intent-audit`](../hybrid-sandbox-skill-intent-audit/SKILL.md)) and cross-skill dependency-multigraph checks (`composite-skill-vulnerability-scanner`) prior to registry admission.
 - Screening **remote A2A `/.well-known/agent-card.json` discovery metadata** rather than loaded local skill bundles: use [`agent-card-discovery-validation`](../agent-card-discovery-validation/SKILL.md) (`SecCARD`, `arXiv:2611.18887`).
 
 ## Core Insight
@@ -105,16 +105,16 @@ Install-time skill hashes detect drift only if enforced at the exact moment byte
 - **Related Skills**:
   - [`nlip-agent-message-envelope`](../nlip-agent-message-envelope/SKILL.md) — Canonical `ECMA-430` / `ECMA-431` NLIP semantic envelope and signature verification (`arXiv:2609.04135`)
   - [`hybrid-sandbox-skill-intent-audit`](../hybrid-sandbox-skill-intent-audit/SKILL.md) — Asynchronous `2–7 min` pre-admission Docker dry-run + provenance-weighted `SARIF` skill auditing (`arXiv:2611.10830`)
-  - [`composite-skill-vulnerability-scanner`](../composite-skill-vulnerability-scanner/SKILL.md) — Pre-install cross-skill dependency-multigraph vulnerability detection (`arXiv:2610.37901`)
+  - `composite-skill-vulnerability-scanner` — Pre-install cross-skill dependency-multigraph vulnerability detection (`arXiv:2610.37901`)
   - [`poisoned-skill-tool-call-authorization`](../poisoned-skill-tool-call-authorization/SKILL.md) — Post-load runtime `before_tool_call` authorization under poisoned skills (`ActionGuard`, `arXiv:2609.39450`)
   - [`evidence-guided-skill-audit`](../evidence-guided-skill-audit/SKILL.md) — Offline AST/dataflow evidence packs for single-pass skill auditing (`SKILLLITE`, `arXiv:2609.36879`)
-  - [`policy-key-bound-artifact-confinement`](../policy-key-bound-artifact-confinement/SKILL.md) — Origin policy-key confinement for self-evolved skills (`EvoPrivacy`, `arXiv:2612.07857`)
+  - `policy-key-bound-artifact-confinement` — Origin policy-key confinement for self-evolved skills (`EvoPrivacy`, `arXiv:2612.07857`)
 - **Research Briefs**:
   - [`../../research-briefs/skill-scanner-evasion-defensive-lessons.md`](../../research-briefs/skill-scanner-evasion-defensive-lessons.md) — Why iterative oracle queries defeat static + per-file LLM skill scanners (`SkillDRE` `arXiv:2609.32400`; `Pretext` `arXiv:2609.39607`)
-  - [`../../research-briefs/poisoned-skills-markdown-jailbreak-propagation.md`](../../research-briefs/poisoned-skills-markdown-jailbreak-propagation.md) — Markdown `SKILL.md` jailbreak propagation across open-weight models (`arXiv:2610.37738`)
-  - [`../../research-briefs/latenttriad-pre-action-skill-risk-representations.md`](../../research-briefs/latenttriad-pre-action-skill-risk-representations.md) — Pre-action hidden-state probing (`99.6%` macro-AUC) for stealth skill injections that evade text scanners (`arXiv:2611.05088`)
-  - [`../../research-briefs/etude-tool-update-gap-agent-security.md`](../../research-briefs/etude-tool-update-gap-agent-security.md) — Closing the post-admission implementation update gap via bundle digest leases (`arXiv:2611.01976`)
-  - [`../../research-briefs/nlip-a2a-hop-latency-benchmark.md`](../../research-briefs/nlip-a2a-hop-latency-benchmark.md) — Per-hop `NLIP` transport overhead measurements
+  - `../../research-briefs/poisoned-skills-markdown-jailbreak-propagation.md` — Markdown `SKILL.md` jailbreak propagation across open-weight models (`arXiv:2610.37738`)
+  - `../../research-briefs/latenttriad-pre-action-skill-risk-representations.md` — Pre-action hidden-state probing (`99.6%` macro-AUC) for stealth skill injections that evade text scanners (`arXiv:2611.05088`)
+  - `../../research-briefs/etude-tool-update-gap-agent-security.md` — Closing the post-admission implementation update gap via bundle digest leases (`arXiv:2611.01976`)
+  - `../../research-briefs/nlip-a2a-hop-latency-benchmark.md` — Per-hop `NLIP` transport overhead measurements
 
 ## Sources
 

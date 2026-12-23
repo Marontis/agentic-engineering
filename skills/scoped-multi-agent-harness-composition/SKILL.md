@@ -104,12 +104,12 @@ All methods within each benchmark and model cohort share an **identical total mo
 1. **Letting the Composer synthesize untested coordination or memory edits**: Allowing the composer to "compromise" between $C_t$ and $C_t'$ by inventing a new third handoff contract bypasses isolated probing and reintroduces monolithic workflow regressions. Enforce $C_t^S \in \{C_t, C_t'\}$ and $M_t^S \in \{M_t, M_t'\}$ in code.
 2. **Allowing the Memory-Policy Editor to mutate $G_t$ directly**: The memory editor may only adjust write duties $w_{t,r}$, bounded read filters $q_{t,r} \in [0, 12]$, and subscriptions $s_{t,r}$ — never fabricate observations, delete contradictions, or alter provenance edge types.
 3. **Editing multiple coordination interfaces at once**: Changing two or more handoff routes in a single coordination proposal creates deadlocks or orphaned roles (`verifier-router` vs `verifier-finalizer`); enforce the single-route/contract cap per round.
-4. **Leaking benchmark answers or filenames into reflected `procedures`**: Unsanitized reflections overfit to specific CSV column names or thresholds; strip literals and reset task-local harness edits between evaluation tasks unless validated through [`online-fer-statistical-acceptance`](../online-fer-statistical-acceptance/SKILL.md) and `"DO: Pass every self-modification through one acceptance gate"` in [`recursive-improvement.md`](../../rules/recursive-improvement.md).
+4. **Leaking benchmark answers or filenames into reflected `procedures`**: Unsanitized reflections overfit to specific CSV column names or thresholds; strip literals and reset task-local harness edits between evaluation tasks unless validated through `online-fer-statistical-acceptance` and `"DO: Pass every self-modification through one acceptance gate"` in [`recursive-improvement.md`](../../rules/recursive-improvement.md).
 
 ## Related Skills
 
 - [`mcts-full-harness-optimization`](../mcts-full-harness-optimization/SKILL.md) — MCTS search over multi-file single-agent harnesses and bitemporal memory gating (`arXiv:2611.06254`)
-- [`coordinator-executor-prompt-optimization`](../coordinator-executor-prompt-optimization/SKILL.md) — Prompt optimization across coordinator-executor hierarchies (`arXiv:2610.34722`)
+- `coordinator-executor-prompt-optimization` — Prompt optimization across coordinator-executor hierarchies (`arXiv:2610.34722`)
 - [`governed-knowledge-graph`](../governed-knowledge-graph/SKILL.md) — Provenance and admission governance for shared multi-agent knowledge graphs (`arXiv:2608.28642`)
 - [`targeted-failure-attribution`](../targeted-failure-attribution/SKILL.md) — Pinpointing decisive error agents before reflection (`arXiv:2608.28264`)
-- [`online-fer-statistical-acceptance`](../online-fer-statistical-acceptance/SKILL.md) — Statistical FER control when promoting harness edits across multi-task rounds (`arXiv:2611.10787`)
+- `online-fer-statistical-acceptance` — Statistical FER control when promoting harness edits across multi-task rounds (`arXiv:2611.10787`)

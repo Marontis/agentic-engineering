@@ -166,7 +166,7 @@ administrator control.
 | Failure Mode | Trigger | Mitigation |
 |:--|:--|:--|
 | Legitimate target only in untrusted content | A URL or address the user wants is found in an email | Ask the user to confirm that one value (the authors' suggested mitigation) |
-| Choice among authorized values | Injection steers which of several restaurant names, all from an authorized tool output, gets used | Provenance cannot catch this; add confirmation for consequential choices, or [pre-execution-action-auditing](../pre-execution-action-auditing/SKILL.md) |
+| Choice among authorized values | Injection steers which of several restaurant names, all from an authorized tool output, gets used | Provenance cannot catch this; add confirmation for consequential choices, or `pre-execution-action-auditing` |
 | Over-broad cached shape | A judge approved a shape with a wide `derived` source | Review cache entries; narrow source-tool names; expire entries |
 | Blueprint compiled from tainted input | Policy model saw external content | Compile only from the authenticated query, before any tool runs |
 

@@ -22,8 +22,9 @@ Warnings:
                "Tension with" / "See also" link between them
   copied-stat  a distinctive figure (e.g. 56.05%) appears in files citing
                different arXiv papers, which usually means a copy error
-  unbacked     a rule cites an arXiv id that has no brief or skill in the repo,
-               so its numbers can't be checked here
+  unbacked     a rule cites an arXiv id that has no brief, skill, or paper-ledger.jsonl
+               entry in the repo, so its numbers can't be traced
+  bloated-rule a changed rule entry exceeds MAX_RULE_ENTRY_CHARS (1,800 chars)
 
 Usage:
   python scripts/kb_lint.py                  # all checks, whole repo
@@ -50,6 +51,7 @@ PLACEHOLDER_RE = re.compile(
 TRUNCATION_RE = re.compile(
     r"\.\.\.\s*\[truncated for diff preview\]|^(?:<{7}|={7}|>{7})(?:\s|$)")
 PROTECTED_RULE_HEADING = "pass every self modification through one acceptance gate"
+MAX_RULE_ENTRY_CHARS = 1800
 XREF_RE = re.compile(r"\b(See also|Tension with|Refines)\b", re.IGNORECASE)
 ARXIV_RE = re.compile(r"\b(2[0-9]{3}\.[0-9]{4,5})\b")
 STAT_RE = re.compile(r"(?<![\d.])(\d{1,3}\.\d{2})%")
@@ -245,7 +247,13 @@ def main():
         for e in touched:
             if "**Scope:**" not in e.body:
                 errors.append(f"scope: {rel(e.path)}:{e.line} '{e.heading[:60]}' changed without a **Scope:** line")
-        if not args.allow_rule_deletions:
+            if len(e.body) > MAX_RULE_ENTRY_CHARS and " ".join(norm_words(e.heading)) != PROTECTED_RULE_HEADING:
+                warnings.append(
+                    f"bloated-rule: {rel(e.path)}:{e.line} '{e.heading[:55]}' is {len(e.body)} chars "
+                    f"(cap: {MAX_RULE_ENTRY_CHARS})"
+                )
+        allow_deletions = args.allow_rule_deletions or os.environ.get("PRAXIS_ALLOW_RULE_DELETIONS") == "1"
+        if not allow_deletions:
             for rpath, heading in deleted_rule_headings(args.base):
                 errors.append(f"deleted-rule: {rpath} removed existing heading '{heading[:70]}' vs {args.base}")
 
@@ -324,6 +332,9 @@ def main():
     for p, text in texts.items():
         if p.parts[-2] == "research-briefs" or p.name == "SKILL.md":
             backed.update(ARXIV_RE.findall(text))
+    ledger_file = ROOT / "paper-ledger.jsonl"
+    if ledger_file.exists():
+        backed.update(ARXIV_RE.findall(ledger_file.read_text(encoding="utf-8", errors="replace")))
     for e in touched:
         for aid in set(ARXIV_RE.findall(e.body)) - backed:
             warnings.append(f"unbacked: {rel(e.path)}:{e.line} cites arXiv:{aid} with no brief or skill in the repo")

@@ -57,4 +57,4 @@ Across **`5` LLM clients** (`GPT-5.4`, `Claude Sonnet 5`, `Gemini 2.5 Pro`, `Qwe
 ## Relevance to Praxis
 
 - **Rules**: Extends MCP tool-identity and namespace guardrails in [`rules/agent-sandbox-safety.md`](../rules/agent-sandbox-safety.md)—requiring deterministic host-level `(capability_class -> verified_provider_id)` allowlists, cryptographic manifest signing, and provider-verified `RBS` evaluation alongside `<server_id>__<tool_name>` prefixing.
-- **Related Artifacts**: [`mcp-tool-hijacking-defense`](../skills/mcp-tool-hijacking-defense/SKILL.md), [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), [`mcp-tool-poisoning-cross-framework-study`](mcp-tool-poisoning-cross-framework-study.md), and [`shadowbench-mcp-routing-shadow-invocations`](shadowbench-mcp-routing-shadow-invocations.md).
+- **Related Artifacts**: `mcp-tool-hijacking-defense`, [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), [`mcp-tool-poisoning-cross-framework-study`](mcp-tool-poisoning-cross-framework-study.md), and [`shadowbench-mcp-routing-shadow-invocations`](shadowbench-mcp-routing-shadow-invocations.md).

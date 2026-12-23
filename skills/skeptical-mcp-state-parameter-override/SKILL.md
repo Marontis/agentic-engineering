@@ -26,7 +26,7 @@ Use this procedure when exposing multi-step, stateful, cryptographic, or multi-b
 **Do NOT use when:**
 - Callers or external documents are **actively adversarial** (direct/indirect prompt injection or rogue-principal escalation): this pattern assumes a fallible, non-adversarial LLM and must be paired with [`mcp-zero-trust-tool-authorization`](../mcp-zero-trust-tool-authorization/SKILL.md), [`principal-context-permission-intersection`](../principal-context-permission-intersection/SKILL.md), or [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) under untrusted inputs.
 - Target open-weight checkpoints (`<= 27B`) cannot reliably invoke tools over `MCP` (`45.2%` silent rate in `arXiv:2611.19439`, `"DO: Pre-inject deterministic analyzer outputs for open-weight models and resolve domain aliases server-side rather than exposing raw ISO-code MCP arguments"` in [`../../rules/skill-system-design.md`](../../rules/skill-system-design.md)): server-side fallbacks never fire if the model asks the user in prose without calling the tool (`Mistral 24B` `10/10` download turns).
-- You need post-turn verification of **free-form assistant prose** across arbitrary local `stdio` file/git/shell tools where deterministic response templates are too rigid: use [`receipt-bound-mcp-prose-supervision`](../receipt-bound-mcp-prose-supervision/SKILL.md) (`Epistemic Guard`, `arXiv:2611.27095`).
+- You need post-turn verification of **free-form assistant prose** across arbitrary local `stdio` file/git/shell tools where deterministic response templates are too rigid: use `receipt-bound-mcp-prose-supervision` (`Epistemic Guard`, `arXiv:2611.27095`).
 
 ## Core Insight
 
@@ -93,11 +93,11 @@ Close the return-path privacy, summarization, and provenance gaps:
   - [`../../specs/adk-eval-quality-gate.spec.md`](../../specs/adk-eval-quality-gate.spec.md) — Multi-call negation-aware faithfulness and invocation-verified lifecycle grading
   - [`../../specs/nextjs-public-agent-app.spec.md`](../../specs/nextjs-public-agent-app.spec.md) — BFF/MCP session-identity injection and zero-trust backend state binding
 - **Related Skills**:
-  - [`receipt-bound-mcp-prose-supervision`](../receipt-bound-mcp-prose-supervision/SKILL.md) — Out-of-process Ed25519 `MCP` wire receipts and post-turn prose action-claim verification (`Epistemic Guard`, `arXiv:2611.27095`)
+  - `receipt-bound-mcp-prose-supervision` — Out-of-process Ed25519 `MCP` wire receipts and post-turn prose action-claim verification (`Epistemic Guard`, `arXiv:2611.27095`)
   - [`mcp-zero-trust-tool-authorization`](../mcp-zero-trust-tool-authorization/SKILL.md) — Enterprise zero-trust principal and scope enforcement on `MCP` calls (`arXiv:2609.22573`)
   - [`mcp-hallucination-boundary-guards`](../mcp-hallucination-boundary-guards/SKILL.md) — Guarding against `Unreachable Goal` (`Source 4` nearest-tool substitution) and `Tool Misuse` (`MCPHallu`, `arXiv:2611.07689`)
-  - [`mcp-server-design`](../mcp-server-design/SKILL.md) — `MCP` schema and actionable error-payload design
-  - [`tiered-contract-readiness-gate`](../tiered-contract-readiness-gate/SKILL.md) — Zero-LLM static and ambiguity-refusing parametric `MCP` gates (`ProdPilot`, `arXiv:2611.17381`)
+  - `mcp-server-design` — `MCP` schema and actionable error-payload design
+  - `tiered-contract-readiness-gate` — Zero-LLM static and ambiguity-refusing parametric `MCP` gates (`ProdPilot`, `arXiv:2611.17381`)
 - **Research Briefs**:
   - [`../../research-briefs/mcp-error-message-recovery.md`](../../research-briefs/mcp-error-message-recovery.md) — Why unactionable or caller-mismatched `MCP` errors stall recovery (`arXiv:2609.35381`)
   - [`../../research-briefs/mcp-fault-injection-resilience.md`](../../research-briefs/mcp-fault-injection-resilience.md) — Permanent vs. transient `MCP` faults and grounded-fulfillment scoring (`arXiv:2610.32555`)

@@ -88,7 +88,7 @@ The agent emits typed JSON payloads matching the A2UI component schema rather th
 - [ ] Action payload formats as a schema-validated `FunctionResponse` carrying the open `interrupt_id` and matching the interrupt's `response_schema`; a new user turn or free chat text never resumes a gate (see `rules/adk-workflow-architecture.md` — "DO: Enforce human approvals and safety gates in the runtime, NOT in prompt instructions")
 - [ ] Backend rejects resumes whose `interrupt_id` is not open, already answered, or bound to a different session/user
 - [ ] Session journal records the action event for auditability
-- [ ] **Whole-Spec Shared Schema + Batched Validation Errors (`MCP-Web`, `arXiv:2612.19621` — [`declarative-frontend-state-mcp-exposure`](../skills/declarative-frontend-state-mcp-exposure/SKILL.md))**: Synchronize GUI and agent mutations through one shared declarative view-state setter (`schemaIndex` compression for `>40k`-token recursive grammars; all validation errors returned in a single batch; app-specific `error hints` A/B-tested per grammar)
+- [ ] **Whole-Spec Shared Schema + Batched Validation Errors (`MCP-Web`, `arXiv:2612.19621` — `declarative-frontend-state-mcp-exposure`)**: Synchronize GUI and agent mutations through one shared declarative view-state setter (see [`declarative-frontend-state-mcp-exposure`](../skills/declarative-frontend-state-mcp-exposure/SKILL.md)).
 
 ---
 

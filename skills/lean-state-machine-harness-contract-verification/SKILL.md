@@ -22,7 +22,7 @@ Use this `8`-stage verification-guided workflow (`KiroLean`, `arXiv:2612.33911`)
 - Automated harness optimizers (`Meta-Harness`, `MILO`, `MESH-Harness`, [`behavioral-rubric-guided-harness-evolution`](../behavioral-rubric-guided-harness-evolution/SKILL.md)) or human PRs propose structural edits to runtime primitives that must preserve **inductive ownership, cancellation finality, character/byte budget accounting, and read-only approval soundness** over *all* modeled event sequences.
 
 **Do NOT use when:**
-- You assume a compiled Lean proof of a **model** automatically certifies the **production host-language patch** or defends against **prompt injection / memory poisoning**: `KiroLean` proofs hold over the modeled transition system under explicit atomicity/parsing assumptions (`Agreement on sampled inputs does not establish refinement; repaired-model proofs do not verify production patches`, `§II-C`, `§V-C`), and memory consistency proofs (`M1–M5`) do **not** establish retrieval quality or untrusted-memory poisoning resistance (pair with [`proof-carrying-capability-lease-authorization`](../proof-carrying-capability-lease-authorization/SKILL.md), `arXiv:2612.28569`, or `PerMIT` provenance mediation for untrusted content).
+- You assume a compiled Lean proof of a **model** automatically certifies the **production host-language patch** or defends against **prompt injection / memory poisoning**: `KiroLean` proofs hold over the modeled transition system under explicit atomicity/parsing assumptions (`Agreement on sampled inputs does not establish refinement; repaired-model proofs do not verify production patches`, `§II-C`, `§V-C`), and memory consistency proofs (`M1–M5`) do **not** establish retrieval quality or untrusted-memory poisoning resistance (pair with `proof-carrying-capability-lease-authorization`, `arXiv:2612.28569`, or `PerMIT` provenance mediation for untrusted content).
 - You treat **failed proof attempts or unvalidated model counterexamples** as confirmed production bugs without **directed replay on the unmodified implementation**: an input validator in `KiroCrew` stripped the `NUL` separator required by `M2`'s raw-key model counterexample (`0` reproduction), and `3 / 6` `CronAt.lean` counterexamples did not reproduce in `5–10` trials (`§III-D`, `§V-A`).
 
 ## Core Insight
@@ -76,9 +76,9 @@ Connect model refutations $\neg P_M(w)$ to real runtime behavior (`§II-C`, `§I
 
 ## Environment Caveats
 
-- **Platform & version specificity of CLI read-only classifiers (`§III-E`, `§V-B`, `§V-C`)**: Read-only command-approval soundness depends on the **exact target OS/binary parser**—BSD `uniq` parses option-shaped tokens after an input operand as an output filename (unlike GNU-only assumptions), bare `-` shifts positional operand indices (`uniq - output.txt`), `GitFlags.lean` coverage is bounded to `Git 2.50.1` tested spellings, and glob-interpreting approval matchers mishandle literal file paths containing `[` or `*`. Re-run differential executable probes on every target deployment OS (macOS/BSD vs. Linux/GNU) and tool upgrade.
+- **Platform & version specificity of CLI read-only classifiers (`§III-E`, `§V-B`, `§V-C`)**: Read-only command-approval soundness depends on the **exact target OS/binary parser**—BSD `uniq` parses option-shaped tokens after an input operand as an output filename (unlike GNU-only assumptions), bare `-` shifts positional operand indices (`uniq - output.txt`), `GitFlags.lean` coverage is bounded to `Git 2.50.1` tested spellings, and glob-interpreting approval matchers mishandle literal file paths containing `` or `*`. Re-run differential executable probes on every target deployment OS (macOS/BSD vs. Linux/GNU) and tool upgrade.
 - **Character, UTF-16 code-unit, UTF-8 byte, and omission-notice accounting (`§V-A`, `§V-B`)**: Measuring budgets in Python characters or UTF-16 code units does **not** bound UTF-8 wire bytes (`CJK` text reaches **`1.5x` the UTF-8 byte cap**) or provider BPE tokens, and inserting a `231`-char truncation/omission notice without subtracting its own displaced span under-reports omitted content (`5,176` removed vs. `4,945` reported in `CTX-C2-F1`, and can overflow tiny remaining allowances).
-- **Scoped subcontract boundaries (`§III-B`, `§V-A`, `§V-C`)**: `TaskQ` generation-fencing proofs assume atomic SQLite store transitions and do **not** guarantee service-level exactly-once external side effects (pair with [`proof-carrying-capability-lease-authorization`](../proof-carrying-capability-lease-authorization/SKILL.md) `AMBIGUOUS` retry suppression); liveness proofs (`waiter progress`) assume scheduler fairness; and cross-writer cache freshness, pre-marker crash windows, and duplicate-occurrence history archival remain open unless explicitly modeled.
+- **Scoped subcontract boundaries (`§III-B`, `§V-A`, `§V-C`)**: `TaskQ` generation-fencing proofs assume atomic SQLite store transitions and do **not** guarantee service-level exactly-once external side effects (pair with [`proof-carrying-capability-lease-authorization` `AMBIGUOUS` retry suppression); liveness proofs (`waiter progress`) assume scheduler fairness; and cross-writer cache freshness, pre-marker crash windows, and duplicate-occurrence history archival remain open unless explicitly modeled.
 
 ## Failure Modes
 
@@ -101,15 +101,15 @@ Connect model refutations $\neg P_M(w)$ to real runtime behavior (`§II-C`, `§I
   - [`../../specs/agent-sandbox.spec.md`](../../specs/agent-sandbox.spec.md) — Read-only command-classifier option/operand verification, generation-fenced worker writes, and session-permit teardown isolation
   - [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Formal state-machine contract checks on structural harness edits
 - **Related Skills**:
-  - [`compositional-coding-harness-reference-monitor`](../compositional-coding-harness-reference-monitor/SKILL.md) — Runtime reference monitoring for coding-agent harnesses (`ActiveSecHarness`, `arXiv:2611.13960`)
+  - `compositional-coding-harness-reference-monitor` — Runtime reference monitoring for coding-agent harnesses (`ActiveSecHarness`, `arXiv:2611.13960`)
   - [`harness-tampering-audit`](../harness-tampering-audit/SKILL.md) — Two-axis audit of self-modifying harness functional roles and integrity obligations (`arXiv:2609.00069`)
   - [`two-sided-counterexample-translation-verification`](../two-sided-counterexample-translation-verification/SKILL.md) — Dual-kernel counterexample replay against unfaithful formal translations (`Transformal`, `arXiv:2612.14408`)
   - [`counterexample-guided-repair`](../counterexample-guided-repair/SKILL.md) — Iterative repair from executable counterexample witnesses (`A-CEGIS`, `arXiv:2609.02892`)
-  - [`pooled-prover-verification-service`](../pooled-prover-verification-service/SKILL.md) — Warm pooled theorem-prover verification infrastructure (`arXiv:2611.24788`)
-  - [`protocol-preserving-context-trimming`](../protocol-preserving-context-trimming/SKILL.md) — Preserving structural invariants during context-window trimming (`arXiv:2609.16461`)
+  - `pooled-prover-verification-service` — Warm pooled theorem-prover verification infrastructure (`arXiv:2611.24788`)
+  - `protocol-preserving-context-trimming` — Preserving structural invariants during context-window trimming (`arXiv:2609.16461`)
   - [`behavioral-rubric-guided-harness-evolution`](../behavioral-rubric-guided-harness-evolution/SKILL.md) — Behavioral rubric-guided structural and guidance harness evolution (`RHE`, `arXiv:2612.33053`)
 - **Research Briefs**:
-  - [`../../research-briefs/tap-formal-verification-sop-harness-governance.md`](../../research-briefs/tap-formal-verification-sop-harness-governance.md) — Bidirectional Lean 4 `SOPOK` guard equivalence and Lean-to-TypeScript differential validation (`TAP`, `arXiv:2612.19882`)
+  - `../../research-briefs/tap-formal-verification-sop-harness-governance.md` — Bidirectional Lean 4 `SOPOK` guard equivalence and Lean-to-TypeScript differential validation (`TAP`, `arXiv:2612.19882`)
 
 ## Sources
 

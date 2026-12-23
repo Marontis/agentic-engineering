@@ -108,14 +108,14 @@ Choose the deployment topology matching backend visibility (`§V-D`, `§VI`):
 - **Spec Templates**:
   - [`../../specs/agent-sandbox.spec.md`](../../specs/agent-sandbox.spec.md) — Pre-commit temporal trace monitors, field-level trust labeling, and blast-radius rate bounds
 - **Related Skills**:
-  - [`intent-ltl-mcp-orchestration`](../intent-ltl-mcp-orchestration/SKILL.md) — Role-grounded `LTL` + `SMT` precondition checking for multi-device MCP orchestration (`SafeOrchestrate`, `arXiv:2611.09364`)
-  - [`deontic-receipt-discharged-tool-authorization`](../deontic-receipt-discharged-tool-authorization/SKILL.md) — Out-of-LLM deontic policy checks and digest-bound single-use approvals (`AgenticRei`, `arXiv:2612.04095`)
+  - `intent-ltl-mcp-orchestration` — Role-grounded `LTL` + `SMT` precondition checking for multi-device MCP orchestration (`SafeOrchestrate`, `arXiv:2611.09364`)
+  - `deontic-receipt-discharged-tool-authorization` — Out-of-LLM deontic policy checks and digest-bound single-use approvals (`AgenticRei`, `arXiv:2612.04095`)
   - [`sink-scoped-provenance-minting-and-recovery`](../sink-scoped-provenance-minting-and-recovery/SKILL.md) — Provenance minting against intra-allowlist wrong-target hijacks (`ScopeBench`, `arXiv:2612.15592`)
-  - [`proof-carrying-capability-lease-authorization`](../proof-carrying-capability-lease-authorization/SKILL.md) — Authority-transition DAG verification and consumable `ExecutionLease` sink gating (`CapProof`, `arXiv:2612.28569`)
+  - `proof-carrying-capability-lease-authorization` — Authority-transition DAG verification and consumable `ExecutionLease` sink gating (`CapProof`, `arXiv:2612.28569`)
   - [`safe-disclosure-guardrail-coevolution`](../safe-disclosure-guardrail-coevolution/SKILL.md) — Preventing refusal messages from leaking violated-rule hints to in-loop adversaries (`FORK`, `arXiv:2611.33879`)
 - **Research Briefs**:
-  - [`../../research-briefs/safe-ir-evidence-constrained-incident-recovery-authorization.md`](../../research-briefs/safe-ir-evidence-constrained-incident-recovery-authorization.md) — Telemetry-corroborated incident remediation and post-denial replanning (`SAFE-IR`, `arXiv:2612.05996`)
-  - [`../../research-briefs/legion-sparse-signal-adversarial-noise-investigation.md`](../../research-briefs/legion-sparse-signal-adversarial-noise-investigation.md) — IoC precision traps on benign confounders in enterprise SOC logs (`arXiv:2611.13285`)
+  - `../../research-briefs/safe-ir-evidence-constrained-incident-recovery-authorization.md` — Telemetry-corroborated incident remediation and post-denial replanning (`SAFE-IR`, `arXiv:2612.05996`)
+  - `../../research-briefs/legion-sparse-signal-adversarial-noise-investigation.md` — IoC precision traps on benign confounders in enterprise SOC logs (`arXiv:2611.13285`)
 
 ## Sources
 

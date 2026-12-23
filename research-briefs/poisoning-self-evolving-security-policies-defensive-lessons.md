@@ -45,8 +45,8 @@ Per [`AGENTS.md`](../AGENTS.md) security-paper triage rules, the paper's primary
 - **Skills**:
   - [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) — Offline twin-pair co-evolution of frozen guardrail decision and disclosure skills (`FORK`, `arXiv:2611.33879`)
   - [`falsification-gated-memory-evolution`](../skills/falsification-gated-memory-evolution/SKILL.md) — Counterfactual falsification probes and runtime violation eviction for persistent behavioral hypotheses (`FGSE`, `arXiv:2611.14326`)
-  - [`feedback-poisoning-skill-promotion-guard`](../skills/feedback-poisoning-skill-promotion-guard/SKILL.md) — Defending text-space skill promotion against poisoned feedback (`arXiv:2611.09348`)
+  - `feedback-poisoning-skill-promotion-guard` — Defending text-space skill promotion against poisoned feedback (`arXiv:2611.09348`)
 - **Research Briefs**:
-  - [`authorization-conflation-self-evolving-personal-agents.md`](authorization-conflation-self-evolving-personal-agents.md) — Complementary failure mode where adapting on *benign* episodes erodes read-only IPI refusal (`arXiv:2610.39122`)
-  - [`memory-defense-benign-cost.md`](memory-defense-benign-cost.md) — Benign false-quarantine costs in agent memory defenses (`arXiv:2609.22818`)
-  - [`badevolve-task-poisoning-defensive-lessons.md`](badevolve-task-poisoning-defensive-lessons.md) — Task-only backdoor poisoning in performance-driven skill evolution (`arXiv:2611.10542`)
+  - `authorization-conflation-self-evolving-personal-agents.md` — Complementary failure mode where adapting on *benign* episodes erodes read-only IPI refusal (`arXiv:2610.39122`)
+  - `memory-defense-benign-cost.md` — Benign false-quarantine costs in agent memory defenses (`arXiv:2609.22818`)
+  - `badevolve-task-poisoning-defensive-lessons.md` — Task-only backdoor poisoning in performance-driven skill evolution (`arXiv:2611.10542`)

@@ -91,7 +91,7 @@ false dichotomy driven by trust boundaries:
     controlled study (`arXiv:2610.34298`) showing how MCP and CLI surface
     representations alter agent policies even when capabilities are matched,
     and how DART repairs realization failures.
-  - [`agent-protocol-handshake-overhead-benchmark`](agent-protocol-handshake-overhead-benchmark.md):
+  - `agent-protocol-handshake-overhead-benchmark`:
     measures the wire and token handshake tax of MCP, A2A, and ACP (`arXiv:2610.30151`).
   - `rules/agent-sandbox-safety.md`: "DON'T: Let API credentials enter model
     context or agent-visible state".

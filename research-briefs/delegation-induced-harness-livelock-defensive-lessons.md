@@ -87,7 +87,7 @@ Hasan et al. (`arXiv:2612.09306`) formalize **delegation-induced livelock** in a
 - **Research Briefs**:
   - [`overserve-saas-agent-resource-amplification-defenses.md`](overserve-saas-agent-resource-amplification-defenses.md) — `10.30x–93.88x` `DoE` polling amplification under concurrent multi-tenant state churn (`arXiv:2611.14808`)
   - [`mcp-fault-injection-resilience.md`](mcp-fault-injection-resilience.md) — `91.3%` permanent MCP faults, `19.1%` silent HTTP-200 corruption, and scale-invariant retry timeouts (`arXiv:2610.32555`)
-  - [`cyphermas-multi-agent-routing-reliability-benchmark.md`](cyphermas-multi-agent-routing-reliability-benchmark.md) — Multi-agent routing loops, duplicate message flooding, and completion-adjusted cost (`arXiv:2611.33242`)
+  - `cyphermas-multi-agent-routing-reliability-benchmark.md` — Multi-agent routing loops, duplicate message flooding, and completion-adjusted cost (`arXiv:2611.33242`)
 
 ## Sources
 

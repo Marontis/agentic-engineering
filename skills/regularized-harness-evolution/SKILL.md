@@ -116,7 +116,7 @@ uses held-out tasks whose scores never reach the proposer. When one set is
 both fed back and reused for acceptance every round, follow "DO: Return
 only accept/reject decisions to the proposer when the acceptance set is
 reused across rounds" (rules/recursive-improvement.md) and
-[`decision-only-sequential-acceptance`](../decision-only-sequential-acceptance/SKILL.md).
+`decision-only-sequential-acceptance`.
 
 ### 3. Structured Exploration on Stall
 
@@ -250,16 +250,16 @@ means overfitting, not progress.
 - [`reference-trajectory-harness-evolution`](../reference-trajectory-harness-evolution/SKILL.md):
   complementary credit assignment via first divergent step. Use it for
   proposal targeting and RRSI for acceptance.
-- [`recursive-self-improvement-loop`](../recursive-self-improvement-loop/SKILL.md)
+- `recursive-self-improvement-loop`
   (AIDE²): its stagnation response now matches step 3 here (explore
   unused component types within the fixed editable set), per
   `rules/recursive-improvement.md` "DON'T: Freeze the improvement module
   behind alignment constraints".
 - [`harness-tampering-audit`](../harness-tampering-audit/SKILL.md),
-  [`stable-skill-evolution`](../stable-skill-evolution/SKILL.md).
-- Briefs: [`robust-sgpo-harness-evolution`](../../research-briefs/robust-sgpo-harness-evolution.md),
-  [`reliable-self-evolution-two-gate`](../../research-briefs/reliable-self-evolution-two-gate.md),
-  [`evolutionary-safety-rsi-taxonomy`](../../research-briefs/evolutionary-safety-rsi-taxonomy.md).
+  `stable-skill-evolution`.
+- Briefs: `robust-sgpo-harness-evolution`,
+  `reliable-self-evolution-two-gate`,
+  `evolutionary-safety-rsi-taxonomy`.
 
 ## Sources
 

@@ -89,7 +89,7 @@ Before evaluating or committing any adapted skill $o$ against original skill $S$
 
 ### Step 4: Gate Acceptance Before Committing
 
-When adapting skills inside an iterative self-evolution loop or deploying a revised skill to a shared library, never overwrite the incumbent unconditionally. Defer acceptance to **"DO: Pass every self-modification through one acceptance gate"** in [`rules/recursive-improvement.md`](../../rules/recursive-improvement.md) (and see [`self-evolution-stopping-rule`](../self-evolution-stopping-rule/SKILL.md) to stop evolution once consecutive rounds fail to clear the improvement threshold).
+When adapting skills inside an iterative self-evolution loop or deploying a revised skill to a shared library, never overwrite the incumbent unconditionally. Defer acceptance to **"DO: Pass every self-modification through one acceptance gate"** in [`rules/recursive-improvement.md`](../../rules/recursive-improvement.md) (and see `self-evolution-stopping-rule` to stop evolution once consecutive rounds fail to clear the improvement threshold).
 
 ---
 
@@ -149,7 +149,7 @@ Breaking down the weak-executor gains by diagnosed failure mode reveals why stat
   - [`recursive-improvement.md`](../../rules/recursive-improvement.md) — Defers commit decisions to *"DO: Pass every self-modification through one acceptance gate"*.
 - **Skills**:
   - [`skill-design-methodology`](../skill-design-methodology/SKILL.md) — Subtask-level decomposition and authoring checklist for creating initial skills.
-  - [`self-evolution-stopping-rule`](../self-evolution-stopping-rule/SKILL.md) — Sequential stopping criterion for terminating multi-round skill evolution once gains saturate.
-  - [`decision-only-sequential-acceptance`](../decision-only-sequential-acceptance/SKILL.md) — Leak-Bounded Sequential Acceptance (LBSA) for gating candidate revisions on reused benchmarks.
+  - `self-evolution-stopping-rule` — Sequential stopping criterion for terminating multi-round skill evolution once gains saturate.
+  - `decision-only-sequential-acceptance` — Leak-Bounded Sequential Acceptance (LBSA) for gating candidate revisions on reused benchmarks.
 - **Research Briefs**:
-  - [`skill-infinity-recursive-meta-skill-optimization.md`](../../research-briefs/skill-infinity-recursive-meta-skill-optimization.md) — Complementary work ($\text{Skill}^\infty$, `arXiv:2610.35434`) that optimizes the skill-optimization meta-skill itself for frontier executors (`GPT-6 Luna`, `GPT-5.6 Luna`).
+  - `skill-infinity-recursive-meta-skill-optimization.md` — Complementary work ($\text{Skill}^\infty$, `arXiv:2610.35434`) that optimizes the skill-optimization meta-skill itself for frontier executors (`GPT-6 Luna`, `GPT-5.6 Luna`).

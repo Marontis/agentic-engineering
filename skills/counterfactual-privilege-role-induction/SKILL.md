@@ -237,7 +237,7 @@ untrusted read tool into high-risk sinks (`27.3%` blast radius without pruning):
   legitimately requires `email.send` or `tracker.create_issue`, pair pre-session
   role masks with deterministic parameter canonicalization and taint-gated
   review (see [`provenance-capability-grants`](../provenance-capability-grants/SKILL.md)
-  and [`untrusted-model-deterministic-policy-taint-hitl`](../../research-briefs/untrusted-model-deterministic-policy-taint-hitl.md)).
+  and `untrusted-model-deterministic-policy-taint-hitl`).
 - **Requires a resettable staging/sandbox oracle**: Active `do(m)` interventions
   (`~512` rollouts, `~3.6 h` serial or `7.6 min` at `32`-way parallelism) assume
   side-effect-isolated mocks or snapshots and reliable task-completion grading.
@@ -267,8 +267,8 @@ untrusted read tool into high-risk sinks (`27.3%` blast radius without pruning):
 - [`mcp-zero-trust-tool-authorization`](../mcp-zero-trust-tool-authorization/SKILL.md) — server-side `list_tools` and `call_tool` enforcement for the induced role permissions
 - [`principal-context-permission-intersection`](../principal-context-permission-intersection/SKILL.md) — runtime intersection of caller permissions with untrusted context provenance
 - [`provenance-capability-grants`](../provenance-capability-grants/SKILL.md) — fine-grained capability and taint enforcement for arguments inside authorized high-risk tools
-- [`mcp-tool-hijacking-defense`](../mcp-tool-hijacking-defense/SKILL.md) — defending tool discovery and routing against poisoned MCP metadata
-- [`untrusted-model-deterministic-policy-taint-hitl`](../../research-briefs/untrusted-model-deterministic-policy-taint-hitl.md) — why deterministic capability monitors and approval budgets remain needed for in-role high-risk tools
+- `mcp-tool-hijacking-defense` — defending tool discovery and routing against poisoned MCP metadata
+- `untrusted-model-deterministic-policy-taint-hitl` — why deterministic capability monitors and approval budgets remain needed for in-role high-risk tools
 - [`agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md) — always-active sandbox and tool-privilege rules
 - [`recursive-improvement.md`](../../rules/recursive-improvement.md) — `"Pass every self-modification through one acceptance gate"` when promoting newly induced or updated role codebooks
 

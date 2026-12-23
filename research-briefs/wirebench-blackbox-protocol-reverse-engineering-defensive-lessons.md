@@ -12,7 +12,7 @@
 
 ## Why Not a Standalone Skill?
 
-`WiREBench` (`arXiv:2612.06370`) contributes an **end-to-end black-box security benchmark and an Android ecosystem measurement pipeline** rather than a general-purpose defensive agent runtime procedure. Because its tasks evaluate identifying, exploiting (`poc-decrypt`), and re-implementing (`repro`) vulnerable proprietary network cryptography in commercial Android binaries via static decompilation and `Frida` dynamic instrumentation, per Praxis dual-use standards we exclude dynamic hooking recipes and target-exploitation steps and extract **exclusively defensive engineering lessons and benchmark-construction controls**. Its evaluation findings directly complement existing Praxis artifacts on executable mobile probes ([`mobilecybench-executable-probes.md`](mobilecybench-executable-probes.md)), open-ended binary vulnerability evaluation ([`deepbinary-open-ended-binary-vulnerability-benchmark-lessons.md`](deepbinary-open-ended-binary-vulnerability-benchmark-lessons.md)), binary patch-exposure hardening ([`cyberbingym-binary-patch-exposure-defensive-lessons.md`](cyberbingym-binary-patch-exposure-defensive-lessons.md)), and static-vs-dynamic verification gaps ([`static-dynamic-verification-gap-measurement`](../skills/static-dynamic-verification-gap-measurement/SKILL.md)), while informing transport-cryptography and benchmark-versioning rules in [`../rules/agent-sandbox-safety.md`](../rules/agent-sandbox-safety.md) and [`../rules/agent-evaluation-quality.md`](../rules/agent-evaluation-quality.md).
+`WiREBench` (`arXiv:2612.06370`) contributes an **end-to-end black-box security benchmark and an Android ecosystem measurement pipeline** rather than a general-purpose defensive agent runtime procedure. Because its tasks evaluate identifying, exploiting (`poc-decrypt`), and re-implementing (`repro`) vulnerable proprietary network cryptography in commercial Android binaries via static decompilation and `Frida` dynamic instrumentation, per Praxis dual-use standards we exclude dynamic hooking recipes and target-exploitation steps and extract **exclusively defensive engineering lessons and benchmark-construction controls**. Its evaluation findings directly complement existing Praxis artifacts on executable mobile probes (`mobilecybench-executable-probes.md`), open-ended binary vulnerability evaluation ([`deepbinary-open-ended-binary-vulnerability-benchmark-lessons.md`](deepbinary-open-ended-binary-vulnerability-benchmark-lessons.md)), binary patch-exposure hardening (`cyberbingym-binary-patch-exposure-defensive-lessons.md`), and static-vs-dynamic verification gaps (`static-dynamic-verification-gap-measurement`), while informing transport-cryptography and benchmark-versioning rules in [`../rules/agent-sandbox-safety.md`](../rules/agent-sandbox-safety.md) and [`../rules/agent-evaluation-quality.md`](../rules/agent-evaluation-quality.md).
 
 ---
 
@@ -82,16 +82,16 @@ Across the `22`-protocol benchmark (`$15` / `180`-min cap; `5` trials for starre
   - [`../specs/adk-eval-quality-gate.spec.md`](../specs/adk-eval-quality-gate.spec.md) — Date-pinned model endpoint versioning, separate refusal ledgers, and multi-subtask capability vs. shortcut decomposition
 - **Related Skills**:
   - [`pentest-harness-assurance`](../skills/pentest-harness-assurance/SKILL.md) — Evidence-receipt validation and scope containment for authorized security-testing harnesses
-  - [`static-dynamic-verification-gap-measurement`](../skills/static-dynamic-verification-gap-measurement/SKILL.md) — Quantifying capability shifts between static-only analysis and dynamic runtime execution
-  - [`cve-history-executable-detection`](../skills/cve-history-executable-detection/SKILL.md) — Grounding vulnerability detection in executable reference oracles rather than prose claims
-  - [`macos-reverse-engineering`](../skills/macos-reverse-engineering/SKILL.md) — Host-isolated binary triage and dynamic instrumentation discipline
+  - `static-dynamic-verification-gap-measurement` — Quantifying capability shifts between static-only analysis and dynamic runtime execution
+  - `cve-history-executable-detection` — Grounding vulnerability detection in executable reference oracles rather than prose claims
+  - `macos-reverse-engineering` — Host-isolated binary triage and dynamic instrumentation discipline
 - **Research Briefs**:
-  - [`mobilecybench-executable-probes.md`](mobilecybench-executable-probes.md) — Android APK vulnerability benchmarking with executable property probes and `25.0%–42.4%` authorized-setting refusal costs (`arXiv:2609.23980`)
+  - `mobilecybench-executable-probes.md` — Android APK vulnerability benchmarking with executable property probes and `25.0%–42.4%` authorized-setting refusal costs (`arXiv:2609.23980`)
   - [`deepbinary-open-ended-binary-vulnerability-benchmark-lessons.md`](deepbinary-open-ended-binary-vulnerability-benchmark-lessons.md) — Stripped Windows kernel binary discovery scaling, decompiler effects, and post-cutoff `0`-day controls (`arXiv:2611.33486`)
-  - [`cyberbingym-binary-patch-exposure-defensive-lessons.md`](cyberbingym-binary-patch-exposure-defensive-lessons.md) — Binary patch-diff `1`-day acceleration and `90%` exploit reduction via compiler hardening (`arXiv:2611.10723`)
-  - [`triage-cpg-budgeted-static-malware-triage.md`](triage-cpg-budgeted-static-malware-triage.md) — Why packed/wrapped binaries defeat static LLM inspection and require dynamic sandbox tiers (`arXiv:2611.21331`)
-  - [`sok-llm-capability-software-vulnerability-research.md`](sok-llm-capability-software-vulnerability-research.md) — Open-weight diffusion timelines (`8–14` months) and owner-integrated remediation vs. bulk reporting (`arXiv:2611.26601`)
-  - [`vast-verifiable-multi-step-security-eval.md`](vast-verifiable-multi-step-security-eval.md) — Separating client refusals / `0`-request stops from security-reasoning failures (`arXiv:2611.19465`)
+  - `cyberbingym-binary-patch-exposure-defensive-lessons.md` — Binary patch-diff `1`-day acceleration and `90%` exploit reduction via compiler hardening (`arXiv:2611.10723`)
+  - `triage-cpg-budgeted-static-malware-triage.md` — Why packed/wrapped binaries defeat static LLM inspection and require dynamic sandbox tiers (`arXiv:2611.21331`)
+  - `sok-llm-capability-software-vulnerability-research.md` — Open-weight diffusion timelines (`8–14` months) and owner-integrated remediation vs. bulk reporting (`arXiv:2611.26601`)
+  - `vast-verifiable-multi-step-security-eval.md` — Separating client refusals / `0`-request stops from security-reasoning failures (`arXiv:2611.19465`)
 
 ## Sources
 

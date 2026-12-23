@@ -83,14 +83,14 @@ When enabling `codeMode` in the browser, execute agent-supplied JavaScript stric
 
 ## When NOT to Use
 
-- **Thin CRUD views over authoritative backend resources or headless background automation**: If the web app is merely a form over REST/GraphQL database tables or agents must run while no user browser tab is open (`§2.1`, `§5`), expose backend MCP servers directly (see [`mcp-server-design`](../mcp-server-design/SKILL.md)) rather than routing through a live browser bridge.
+- **Thin CRUD views over authoritative backend resources or headless background automation**: If the web app is merely a form over REST/GraphQL database tables or agents must run while no user browser tab is open (`§2.1`, `§5`), expose backend MCP servers directly (see `mcp-server-design`) rather than routing through a live browser bridge.
 - **Privileged administrative or secret-bearing operations hidden from the end user**: Frontend-exposed tools execute with the open browser tab's ambient user session; never expose cross-tenant admin tools or unredacted credentials in client state (`"DON'T: Let API credentials enter model context or agent-visible state"` in [`agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md)).
 - **Multi-service enterprise catalogs of `50–2,000` distinct imperative operations**: Where tools represent dozens of independent external APIs rather than one cohesive declarative state tree, use typed `Code Mode` stubs with explicit return-value shapes ([`mcp-code-mode-return-shape-stubs-vs-routers`](../../research-briefs/mcp-code-mode-return-shape-stubs-vs-routers.md), `arXiv:2611.19123`).
 
 ## Related Skills & Rules
 
-- [`state-aware-prototype-to-webapp`](../state-aware-prototype-to-webapp/SKILL.md) — Canonical frontend state schema and factored skill architecture (`VisStateCoder`, `arXiv:2610.17861`).
-- [`mcp-server-design`](../mcp-server-design/SKILL.md) — Backend MCP tool granularity, parameter constraints, and agent-executable error recovery patterns.
+- `state-aware-prototype-to-webapp` — Canonical frontend state schema and factored skill architecture (`VisStateCoder`, `arXiv:2610.17861`).
+- `mcp-server-design` — Backend MCP tool granularity, parameter constraints, and agent-executable error recovery patterns.
 - [`mcp-code-mode-return-shape-stubs-vs-routers`](../../research-briefs/mcp-code-mode-return-shape-stubs-vs-routers.md) — When `Code Mode` saves `70%–90%` tokens across multi-tool catalogs (`arXiv:2611.19123`) vs. whole-state declarative schemas here.
-- [`controlanything-on-demand-generative-ui`](../../research-briefs/controlanything-on-demand-generative-ui.md) — On-demand generative UI overlays (`arXiv:2611.08321`) vs. `MCP-Web` declarative state bindings on existing production web apps.
+- `controlanything-on-demand-generative-ui` — On-demand generative UI overlays (`arXiv:2611.08321`) vs. `MCP-Web` declarative state bindings on existing production web apps.
 - Governing rules: [`skill-system-design.md`](../../rules/skill-system-design.md) and [`agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md).

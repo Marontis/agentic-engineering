@@ -59,11 +59,11 @@ The authors evaluate `555` realistic user queries across `5` production MCP serv
 
 ## Why Not a Skill?
 
-Per Praxis content standards, offensive prompt-injection payload templates are not extracted into skills, and the defensive mitigations (host-level cross-server capability grants, taint tracking across MCP server boundaries, and pre-execution tool authorization) are already covered procedurally by [`mcp-tool-hijacking-defense`](../skills/mcp-tool-hijacking-defense/SKILL.md), [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), and [`provenance-capability-grants`](../skills/provenance-capability-grants/SKILL.md). This brief records the empirical failure rates of instruction detectors (`85.53%` FPR) and graph planners (`60.47%` residual ASR) against additive post-hoc MCP logging.
+Per Praxis content standards, offensive prompt-injection payload templates are not extracted into skills, and the defensive mitigations (host-level cross-server capability grants, taint tracking across MCP server boundaries, and pre-execution tool authorization) are already covered procedurally by `mcp-tool-hijacking-defense`, [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), and [`provenance-capability-grants`](../skills/provenance-capability-grants/SKILL.md). This brief records the empirical failure rates of instruction detectors (`85.53%` FPR) and graph planners (`60.47%` residual ASR) against additive post-hoc MCP logging.
 
 ---
 
 ## Cross-References
 
 - **Related Rules**: [`agent-sandbox-safety`](../rules/agent-sandbox-safety.md), [`adk-security-and-evaluation`](../rules/adk-security-and-evaluation.md)
-- **Related Skills**: [`mcp-tool-hijacking-defense`](../skills/mcp-tool-hijacking-defense/SKILL.md), [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), [`provenance-capability-grants`](../skills/provenance-capability-grants/SKILL.md), [`covert-tool-injection-defense`](../skills/covert-tool-injection-defense/SKILL.md)
+- **Related Skills**: `mcp-tool-hijacking-defense`, [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), [`provenance-capability-grants`](../skills/provenance-capability-grants/SKILL.md), [`covert-tool-injection-defense`](../skills/covert-tool-injection-defense/SKILL.md)

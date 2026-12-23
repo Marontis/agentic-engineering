@@ -80,13 +80,13 @@ In a canonical delegate-and-return MAS pattern, an IPI-hardened orchestrator (`M
   - [`agent-sandbox.spec.md`](../specs/agent-sandbox.spec.md) — Taint/provenance isolation across agent boundaries
 - **Related Skills**:
   - [`mcp-decode-provenance-binding`](../skills/mcp-decode-provenance-binding/SKILL.md) — Binding provenance tags at decode boundaries so untrusted external content cannot bypass sink checks
-  - [`witnessed-request-compaction-gate`](../skills/witnessed-request-compaction-gate/SKILL.md) — Preserving input-role authorization separation across intermediate representations
+  - `witnessed-request-compaction-gate` — Preserving input-role authorization separation across intermediate representations
 - **Research Briefs**:
-  - [`heterofold-cross-family-kv-transfer.md`](heterofold-cross-family-kv-transfer.md) — Cross-family KV-cache transfer mechanics whose security surface `Chasm` audits
-  - [`convrsi-parallel-convolutional-latent-mas.md`](convrsi-parallel-convolutional-latent-mas.md) — Parallel latent-state multi-agent communication within trusted single-model loops
-  - [`skillmem-compact-external-skill-memory-latent-mas.md`](skillmem-compact-external-skill-memory-latent-mas.md) — Role-conditioned latent skill prefixes for trusted latent MAS
-  - [`weakest-agent-delegation-safety-collapse.md`](weakest-agent-delegation-safety-collapse.md) — Text-channel analogue (`arXiv:2611.17520`) showing weak sub-agent summarization launders forged records unless primary sources are re-read by the strong orchestrator
-  - [`text-similarity-guardrail-limits-agent-relays.md`](text-similarity-guardrail-limits-agent-relays.md) — Limits of surface-similarity guardrails across multi-hop agent relays (`arXiv:2611.21520`)
+  - `heterofold-cross-family-kv-transfer.md` — Cross-family KV-cache transfer mechanics whose security surface `Chasm` audits
+  - `convrsi-parallel-convolutional-latent-mas.md` — Parallel latent-state multi-agent communication within trusted single-model loops
+  - `skillmem-compact-external-skill-memory-latent-mas.md` — Role-conditioned latent skill prefixes for trusted latent MAS
+  - `weakest-agent-delegation-safety-collapse.md` — Text-channel analogue (`arXiv:2611.17520`) showing weak sub-agent summarization launders forged records unless primary sources are re-read by the strong orchestrator
+  - `text-similarity-guardrail-limits-agent-relays.md` — Limits of surface-similarity guardrails across multi-hop agent relays (`arXiv:2611.21520`)
 
 ## Sources
 

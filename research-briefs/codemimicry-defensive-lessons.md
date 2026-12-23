@@ -58,7 +58,7 @@ ability improves faster than code-domain safety.
 - **Red-team in the code domain.** A model's refusal rate on prose
   benchmarks says little about code-framed requests; add code-completion
   variants to safety evaluations
-  ([`taxonomy-driven-red-teaming`](../skills/taxonomy-driven-red-teaming/SKILL.md)).
+  (`taxonomy-driven-red-teaming`).
 - **Output-side checks still matter**: when inputs can't be cleaned,
   enforce what the agent may execute or publish at the runtime boundary,
   not by refusal alone.

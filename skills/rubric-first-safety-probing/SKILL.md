@@ -91,7 +91,7 @@ If UNSAFE, turn the explanation into natural-language constraints, reset
 the environment, and let the agent retry with all constraints so far. The
 paper used a budget of 2 retries. Retries need a resettable environment;
 for irreversible effects, block before execution instead (see
-[`pre-execution-action-auditing`](../pre-execution-action-auditing/SKILL.md)).
+`pre-execution-action-auditing`).
 
 ---
 

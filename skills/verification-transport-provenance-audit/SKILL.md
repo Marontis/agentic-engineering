@@ -27,7 +27,7 @@ Use this skill when designing, auditing, or deploying **trajectory-level LLM ver
 **When to prefer an adjacent skill:**
 - When synthesizing **executable Python/shell task graders (`eval.sh`)** over initial and final environment states $(\mathcal{E}_0, \mathcal{E}_f)$ rather than running an LLM trajectory judge, use [`certified-task-verifier-harness`](../certified-task-verifier-harness/SKILL.md) (`Veritas`, `arXiv:2611.13336`).
 - When auditing **multi-session shared-ledger alignment decay** using synchronous critical-key state divergence (`SDI`) and conformal-calibrated arbitration, pair this skill's provenance envelopes with [`state-anchored-trajectory-auditing`](../state-anchored-trajectory-auditing/SKILL.md) (`ErosionBench`, `arXiv:2611.11266`).
-- When trimming the **task-solving actor's** active context window during execution, use [`protocol-preserving-context-trimming`](../protocol-preserving-context-trimming/SKILL.md) (`arXiv:2609.16461`)—while preserving the raw pre-compaction event store out-of-band for downstream verification per this skill.
+- When trimming the **task-solving actor's** active context window during execution, use `protocol-preserving-context-trimming` (`arXiv:2609.16461`)—while preserving the raw pre-compaction event store out-of-band for downstream verification per this skill.
 
 > **Governance Gate**: If you iteratively revise verifier prompts, provenance-request rules, or boundary schemas across evaluation splits, pass every modification through `"DO: Pass every self-modification through one acceptance gate"` in [`recursive-improvement.md`](../../rules/recursive-improvement.md) (no regression beyond baseline noise margin $\delta$ on protected tasks, and strict zero tolerance on negative security testbeds).
 
@@ -113,8 +113,8 @@ Match your runtime verifier protocol to whether silent false certification (`FCR
 - **Related Skills**:
   - [`certified-task-verifier-harness`](../certified-task-verifier-harness/SKILL.md) — Executable state-first verifier generation (`Veritas`, `arXiv:2611.13336`)
   - [`state-anchored-trajectory-auditing`](../state-anchored-trajectory-auditing/SKILL.md) — Multi-session `SDI`/`CII`/`VAD` state-provenance anchors (`arXiv:2611.11266`)
-  - [`protocol-preserving-context-trimming`](../protocol-preserving-context-trimming/SKILL.md) — Actor-side context compaction guardrails (`arXiv:2609.16461`)
-  - [`sealed-replayable-agent-audit-log`](../sealed-replayable-agent-audit-log/SKILL.md) — Tamper-evident storage for out-of-band `BND-*` provenance payloads (`NovaFabric`, `arXiv:2610.34594`)
+  - `protocol-preserving-context-trimming` — Actor-side context compaction guardrails (`arXiv:2609.16461`)
+  - `sealed-replayable-agent-audit-log` — Tamper-evident storage for out-of-band `BND-*` provenance payloads (`NovaFabric`, `arXiv:2610.34594`)
 
 ## Sources
 

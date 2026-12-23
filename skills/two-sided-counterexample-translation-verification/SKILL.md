@@ -21,7 +21,7 @@ license: CC-BY-4.0
 - You want **monotonically improving multi-round translation repair** (`80.25% -> 84.18% -> 87.30% -> 92.48%` over `3` rounds across `1,185` public declarations in `4` repositories), avoiding the **Round-1 accuracy regressions caused by compiler-only feedback (`-0.48` to `-4.44` pp across `4/4` models) and raw LLM-judge feedback (`-0.07` to `-5.68` pp across `4/4` models)**.
 
 **Do NOT use when:**
-- **Source and target live inside the *same* proof assistant and kernel** (e.g., within-Lean proof speedup refactoring): pin elaborated $\alpha$-equivalent kernel expressions and transitive local-definition + axiom closures directly via `OPAL` (`arXiv:2611.40707`, [`opal-repository-proof-optimization-and-semantic-contracts.md`](../../research-briefs/opal-repository-proof-optimization-and-semantic-contracts.md)).
+- **Source and target live inside the *same* proof assistant and kernel** (e.g., within-Lean proof speedup refactoring): pin elaborated $\alpha$-equivalent kernel expressions and transitive local-definition + axiom closures directly via `OPAL` (`arXiv:2611.40707`, `opal-repository-proof-optimization-and-semantic-contracts.md`).
 - **The suspect submission may exploit a soundness or infrastructure bug in the proof kernel or grading script itself**: `CEF` trusts each proof assistant's native compiler/kernel (`coqc`, `isabelle`, `lean`) to evaluate concrete witnesses honestly; screen untrusted breakthrough proofs for verifier hacks via [`cross-task-demonstration-hack-transfer-audit`](../cross-task-demonstration-hack-transfer-audit/SKILL.md) (`arXiv:2612.15466`).
 
 ---
@@ -102,8 +102,8 @@ When running iterative repository translation (`TF-translation`):
 ## Cross-References
 
 - **Rules**: [`agent-evaluation-quality.md`](../../rules/agent-evaluation-quality.md) (`"DON'T: Report formal verifier acceptance (Surface A) without syntactic specification binding (Surface B) and semantic specification fidelity (Surface C) checks"`, `"DO: Anchor open-ended repository metric optimization on blueprint-pinned semantic contracts, transitive definition-and-axiom closures, and host-rebuilt deterministic gates"`, and proposed two-sided counterexample cross-system translation verification rule); [`agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md) (`"DO: Pool warm headless theorem-prover sessions with empty editor perspectives, cgroup memory admission, millisecond document checkpoints, and scratch-build final arbitration"`).
-- **Skills**: [`cross-task-demonstration-hack-transfer-audit`](../cross-task-demonstration-hack-transfer-audit/SKILL.md), [`pooled-prover-verification-service`](../pooled-prover-verification-service/SKILL.md), [`certified-task-verifier-harness`](../certified-task-verifier-harness/SKILL.md).
-- **Research Briefs**: [`opal-repository-proof-optimization-and-semantic-contracts.md`](../../research-briefs/opal-repository-proof-optimization-and-semantic-contracts.md).
+- **Skills**: [`cross-task-demonstration-hack-transfer-audit`](../cross-task-demonstration-hack-transfer-audit/SKILL.md), `pooled-prover-verification-service`, [`certified-task-verifier-harness`](../certified-task-verifier-harness/SKILL.md).
+- **Research Briefs**: `opal-repository-proof-optimization-and-semantic-contracts.md`.
 
 ---
 

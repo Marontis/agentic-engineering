@@ -120,5 +120,5 @@ Evaluated across **4 Claude Code-generated web applications** (Amazon, Twitter, 
 ## Related Artifacts
 
 - **Spec**: [Next.js Public Agent App Spec](../../specs/nextjs-public-agent-app.spec.md)
-- **Skill**: [State-Aware Prototype to WebApp](../state-aware-prototype-to-webapp/SKILL.md)
+- **Skill**: `State-Aware Prototype to WebApp`
 - **Rules**: [Agent Evaluation Quality](../../rules/agent-evaluation-quality.md), [Agent Human Interaction](../../rules/agent-human-interaction.md)

@@ -42,7 +42,7 @@ Conventional boundaries each miss one of three required properties under shared 
    - **`WRITE` (Level 1)**: Adds `INSERT`, `UPDATE`, `DELETE` (CRUD workflow tools, ticket/state ingestion, memory writers—`22 / 33` operational `superuser`-requesting MCP servers in `MAP` needed at most `WRITE`).
    - **`ADMIN` (Level 2)**: Adds `CREATE`, `DROP`, `ALTER`, `TRUNCATE` (dedicated migration or provisioning tools only).
 2. **Define deployment process selectors outside the server's write scope**: Pair each service definition with a deterministic selector tuple `(executable_path, argv_pattern, uid, parent_process_relation)` -> `ceiling`, managed exclusively by a privileged host policy daemon (`"DON'T: Let the agent modify its own interception rules"` in [`../../rules/agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md)). If automated tooling proposes selector or ceiling updates, gate every policy change through `"DO: Pass every self-modification through one acceptance gate"` in [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md).
-3. **Eliminate embedded secrets in parallel**: Scan server configs and source repositories for hardcoded connection strings (`18.1%` prevalence) and route credentials through host secret injection ([`vault-mediated-credential-injection`](../vault-mediated-credential-injection/SKILL.md)), while treating the process ceiling as an independent second lock if a credential is shared or leaked.
+3. **Eliminate embedded secrets in parallel**: Scan server configs and source repositories for hardcoded connection strings (`18.1%` prevalence) and route credentials through host secret injection (`vault-mediated-credential-injection`), while treating the process ceiling as an independent second lock if a credential is shared or leaked.
 
 ### Step 2: Anchor Lifecycle-Safe Process Attribution by `TGID` with Exit Tombstoning
 
@@ -94,17 +94,17 @@ Attach enforcement to the synchronous kernel socket-send hook (e.g., Linux `LSM`
   - [`../../specs/nextjs-public-agent-app.spec.md`](../../specs/nextjs-public-agent-app.spec.md) — Multi-hop MCP credential scoping and backend database containment
 - **Related Skills**:
   - [`mcp-zero-trust-tool-authorization`](../mcp-zero-trust-tool-authorization/SKILL.md) — Upstream HTTP MCP `list_tools` + `call_tool` caller RBAC (`arXiv:2609.22573`)
-  - [`vault-mediated-credential-injection`](../vault-mediated-credential-injection/SKILL.md) — Keeping API/DB secrets out of agent context via boundary injection (`arXiv:2609.33371`)
+  - `vault-mediated-credential-injection` — Keeping API/DB secrets out of agent context via boundary injection (`arXiv:2609.33371`)
   - [`fact-grounded-access-control-proxy`](../fact-grounded-access-control-proxy/SKILL.md) — Fine-grained `BOLA`/`IDOR` tuple ownership verification via read-only DB joins (`BACGuard`, `arXiv:2611.10157`)
   - [`syscall-inferred-stateful-ifc-monitoring`](../syscall-inferred-stateful-ifc-monitoring/SKILL.md) — Speculative `OverlayFS` + `strace` stateful IFC for general shell commands (`Tether`, `arXiv:2611.25599`)
-  - [`germline-isolated-tool-execution`](../germline-isolated-tool-execution/SKILL.md) — Pre-fork germline isolation and destination splitting across MCP calls (`arXiv:2611.06585`)
-  - [`receipt-bound-mcp-prose-supervision`](../receipt-bound-mcp-prose-supervision/SKILL.md) — Out-of-process MCP wire receipt proxying and SQLite write provenance gating (`arXiv:2611.27095`)
+  - `germline-isolated-tool-execution` — Pre-fork germline isolation and destination splitting across MCP calls (`arXiv:2611.06585`)
+  - `receipt-bound-mcp-prose-supervision` — Out-of-process MCP wire receipt proxying and SQLite write provenance gating (`arXiv:2611.27095`)
   - [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) — Deterministic tool-schema polarity and write-argument commitment (`CapLite`, `arXiv:2611.17115`)
 - **Research Briefs**:
   - [`../../research-briefs/tracing-mcp-security-vulnerabilities-dataset.md`](../../research-briefs/tracing-mcp-security-vulnerabilities-dataset.md) — MCP server, client, and SDK CVE root-cause breakdown (`arXiv:2611.11104`)
-  - [`../../research-briefs/agent-mediated-web-vulnerability-surface.md`](../../research-briefs/agent-mediated-web-vulnerability-surface.md) — Why `91%` of backend flaws remain exploitable behind workflow MCP tools (`Vela`, `arXiv:2610.35541`)
-  - [`../../research-briefs/role-scoped-progressive-skill-discovery.md`](../../research-briefs/role-scoped-progressive-skill-discovery.md) — Why upstream tool hiding and role prompts cannot substitute for downstream enforcement
-  - [`../../research-briefs/sdc-mcp-dry-run-gateway.md`](../../research-briefs/sdc-mcp-dry-run-gateway.md) — Read-only MCP resource projection and dry-run mutation gating (`arXiv:2609.31358`)
+  - `../../research-briefs/agent-mediated-web-vulnerability-surface.md` — Why `91%` of backend flaws remain exploitable behind workflow MCP tools (`Vela`, `arXiv:2610.35541`)
+  - `../../research-briefs/role-scoped-progressive-skill-discovery.md` — Why upstream tool hiding and role prompts cannot substitute for downstream enforcement
+  - `../../research-briefs/sdc-mcp-dry-run-gateway.md` — Read-only MCP resource projection and dry-run mutation gating (`arXiv:2609.31358`)
 
 ## Sources
 

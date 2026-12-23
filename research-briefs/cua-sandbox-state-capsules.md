@@ -62,7 +62,7 @@ Resources that cannot be shared safely fall back to private backends.
   (`rules/agent-sandbox-safety.md`), and
   [`transactional-coding-sandbox`](../skills/transactional-coding-sandbox/SKILL.md),
   [`speculative-sandbox-scheduler`](../skills/speculative-sandbox-scheduler/SKILL.md),
-  [`high-fanout-sandbox-memory-compression`](../skills/high-fanout-sandbox-memory-compression/SKILL.md).
+  `high-fanout-sandbox-memory-compression`.
 - Shared processes weaken isolation between environments. That is acceptable
   for training on benign benchmark apps; it is not a containment boundary
   for untrusted or adversarial agents (see "DON'T: Use application-layer

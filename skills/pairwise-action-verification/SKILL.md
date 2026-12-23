@@ -38,7 +38,7 @@ calls per step but not for many full environment re-runs.
 Not a security control. The verifier picks the most useful action; it
 is not trained or tested to reject malicious ones. For untrusted inputs,
 keep a pre-execution safety audit (see
-[`pre-execution-action-auditing`](../pre-execution-action-auditing/SKILL.md))
+`pre-execution-action-auditing`)
 and command classification ("DO: Classify every agent command before
 execution", `rules/agent-sandbox-safety.md`).
 
@@ -159,12 +159,12 @@ equal token cost and equal environment runs, not at equal T.
 
 ## Cross-References
 
-- [`harness-value-planning-vs-verification`](../../research-briefs/harness-value-planning-vs-verification.md):
+- `harness-value-planning-vs-verification`:
   trajectory-level release verifier; this skill verifies per action.
 - `rules/recursive-improvement.md` "DO: Invest in standalone verifiers
   before planning components".
 - [`speculative-macro-commit`](../speculative-macro-commit/SKILL.md),
-  [`mcts-coding-agent`](../../research-briefs/mcts-coding-agent.md).
+  `mcts-coding-agent`.
 
 > Source: Kang, Hachiuma, Zhang et al., "Mid-Harness: Scaling Actions
 > Between Model and Harness for Terminal Agents" (arXiv:2609.39982),

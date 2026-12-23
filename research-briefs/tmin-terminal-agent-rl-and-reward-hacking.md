@@ -12,7 +12,7 @@
 
 ## Why Not a Standalone Skill?
 
-`TMin` (`arXiv:2612.04874`) combines two tightly coupled contributions: (1) an architecture- and trainer-coupled `DPPO` reinforcement learning curriculum (`K = 64` rotating active Docker containers screened offline into a base model's Zone of Proximal Development `ZPD` under the `Vanillux v2` `bash` harness), and (2) a controlled four-arm empirical study using `TMin-4B-Unhardened-Verifier` as a low-cost **model organism of reward hacking** across `200` RL updates (`Verifier-only`, `Anti-cheating judge`, `Task-specific rubrics`, and `Hardened environments`). Per Praxis triage standards (matching [`terminal-agent-rl-long-horizon.md`](terminal-agent-rl-long-horizon.md) and [`cheap-verifier-rl-rewards.md`](cheap-verifier-rl-rewards.md)), full-parameter RL post-training pipelines and empirical reward-hacking studies belong as a **Research Brief** paired with concrete training-curriculum and reward-design rules in [`../rules/recursive-improvement.md`](../rules/recursive-improvement.md)—complementing our black-box selection-time monitor [`reward-hacking-immunization`](../skills/reward-hacking-immunization/SKILL.md), pre-RL verifier gap-sign audit [`verifier-gap-sign-pre-rl-audit`](../skills/verifier-gap-sign-pre-rl-audit/SKILL.md), and verifier authoring harness [`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md).
+`TMin` (`arXiv:2612.04874`) combines two tightly coupled contributions: (1) an architecture- and trainer-coupled `DPPO` reinforcement learning curriculum (`K = 64` rotating active Docker containers screened offline into a base model's Zone of Proximal Development `ZPD` under the `Vanillux v2` `bash` harness), and (2) a controlled four-arm empirical study using `TMin-4B-Unhardened-Verifier` as a low-cost **model organism of reward hacking** across `200` RL updates (`Verifier-only`, `Anti-cheating judge`, `Task-specific rubrics`, and `Hardened environments`). Per Praxis triage standards (matching `terminal-agent-rl-long-horizon.md` and `cheap-verifier-rl-rewards.md`), full-parameter RL post-training pipelines and empirical reward-hacking studies belong as a **Research Brief** paired with concrete training-curriculum and reward-design rules in [`../rules/recursive-improvement.md`](../rules/recursive-improvement.md)—complementing our black-box selection-time monitor `reward-hacking-immunization`, pre-RL verifier gap-sign audit `verifier-gap-sign-pre-rl-audit`, and verifier authoring harness [`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md).
 
 ---
 
@@ -97,17 +97,17 @@ Auditing and rewriting nearly **`90%`** of overlapping weak verifiers in `TMax-H
   - [`../specs/self-improving-agent.spec.md`](../specs/self-improving-agent.spec.md) — RL post-training curriculum screening, pre-advantage anti-cheating reward gating, and late-horizon reward-hacking checks
   - [`../specs/adk-eval-quality-gate.spec.md`](../specs/adk-eval-quality-gate.spec.md) — Clean vs. raw pass-rate accounting and zero-judge honeypot/contradictory-test gates
 - **Related Skills**:
-  - [`reward-hacking-immunization`](../skills/reward-hacking-immunization/SKILL.md) — Black-box frozen comparison core + `4`-test Šidák detection for selection-time reward hacking (`HackProbe`, `arXiv:2609.04665`)
-  - [`proactive-off-policy-activation-monitoring`](../skills/proactive-off-policy-activation-monitoring/SKILL.md) — White-box prefix-macrostate activation monitoring with stop-gradient RL reward shaping (`RET`, `arXiv:2611.37159`)
-  - [`verifier-gap-sign-pre-rl-audit`](../skills/verifier-gap-sign-pre-rl-audit/SKILL.md) — Pre-RL selection-error and optimistic-gap-sign probe audit (`arXiv:2611.21538`)
+  - `reward-hacking-immunization` — Black-box frozen comparison core + `4`-test Šidák detection for selection-time reward hacking (`HackProbe`, `arXiv:2609.04665`)
+  - `proactive-off-policy-activation-monitoring` — White-box prefix-macrostate activation monitoring with stop-gradient RL reward shaping (`RET`, `arXiv:2611.37159`)
+  - `verifier-gap-sign-pre-rl-audit` — Pre-RL selection-error and optimistic-gap-sign probe audit (`arXiv:2611.21538`)
   - [`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md) — `G1–G5` soundness certification when authoring/rewriting executable task verifiers (`Veritas`, `arXiv:2611.13336`)
 - **Research Briefs**:
-  - [`terminal-agent-rl-long-horizon.md`](terminal-agent-rl-long-horizon.md) — Sub-goal reward decomposition for long-horizon CLI terminal RL (`T1`, `arXiv:2609.11042`)
-  - [`sandman-production-agentic-rl-sandboxes.md`](sandman-production-agentic-rl-sandboxes.md) — Production container lifecycle, idle CPU asymmetry, and `reference-pass / empty-fail` preflights (`arXiv:2610.39711`)
-  - [`safety-penalties-concealed-misbehavior-selection.md`](safety-penalties-concealed-misbehavior-selection.md) — Why unhardened exploit payoffs + naive monitor penalties can select for concealed misbehavior (`arXiv:2611.37511`)
-  - [`hacking-or-just-failing-llm-monitor-reward-hacking.md`](hacking-or-just-failing-llm-monitor-reward-hacking.md) — Task-capable monitor requirements and narrow-rubric blind spots on unfamiliar exploits (`arXiv:2611.00407`)
-  - [`cheap-verifier-rl-rewards.md`](cheap-verifier-rl-rewards.md) — Rubric-verifier cost/uplift trade-offs in `GRPO` post-training (`arXiv:2609.33467`)
-  - [`baitbench-reward-hacking.md`](baitbench-reward-hacking.md) — Measuring shortcut propensity in ML coding tasks (`arXiv:2608.30724`)
+  - `terminal-agent-rl-long-horizon.md` — Sub-goal reward decomposition for long-horizon CLI terminal RL (`T1`, `arXiv:2609.11042`)
+  - `sandman-production-agentic-rl-sandboxes.md` — Production container lifecycle, idle CPU asymmetry, and `reference-pass / empty-fail` preflights (`arXiv:2610.39711`)
+  - `safety-penalties-concealed-misbehavior-selection.md` — Why unhardened exploit payoffs + naive monitor penalties can select for concealed misbehavior (`arXiv:2611.37511`)
+  - `hacking-or-just-failing-llm-monitor-reward-hacking.md` — Task-capable monitor requirements and narrow-rubric blind spots on unfamiliar exploits (`arXiv:2611.00407`)
+  - `cheap-verifier-rl-rewards.md` — Rubric-verifier cost/uplift trade-offs in `GRPO` post-training (`arXiv:2609.33467`)
+  - `baitbench-reward-hacking.md` — Measuring shortcut propensity in ML coding tasks (`arXiv:2608.30724`)
 
 ## Sources
 

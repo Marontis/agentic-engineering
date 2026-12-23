@@ -209,6 +209,27 @@ Mix families.
         code_ok, out_ok = run(self.tmp, "--base", "HEAD", "--allow-rule-deletions")
         self.assertEqual(code_ok, 0, out_ok)
 
+    def test_paper_ledger_backs_archived_citations_and_bloated_rule_warns(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.tmp, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=self.tmp, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=self.tmp, check=True)
+        subprocess.run(["git", "add", "."], cwd=self.tmp, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=self.tmp, check=True)
+
+        bloated_body = "Detailed clause. " * 120
+        rule_citing_archived = CLEAN_RULE + (
+            f"\n### DO: Bound sandbox syscalls deterministically\n\n{bloated_body}\n\n"
+            "**Scope:** Linux container sandboxes.\n\n> Source: Archived Study (arXiv:2612.99999)\n"
+        )
+        build(self.tmp, {
+            "rules/pools.md": rule_citing_archived,
+            "paper-ledger.jsonl": '{"id": "2612.99999", "status": "archived"}\n',
+        })
+        code, out = run(self.tmp, "--base", "HEAD")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("unbacked:", out)
+        self.assertIn("bloated-rule:", out)
+
 
 if __name__ == "__main__":
     unittest.main()

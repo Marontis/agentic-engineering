@@ -12,7 +12,7 @@
 
 ## Why Not a Standalone Skill?
 
-Hussein et al. (`arXiv:2612.11370`) demonstrate that low-cost "System One" Decision Models (`DMs`) sharing weights or training pipelines with a target generative LLM—including open-weight DMs (`Kev`, `Clef`, `Torchcast`) and commercial endpoints (`OpenAI Decisions API` paired with `GPT-6-Luna`, `Gemini Decisions API` paired with `Gemini-3.5-Flash-Lite`)—leak a confidence signal closely aligned with the target LLM's withheld first-token probabilities. Under `skill-design-methodology` and `output/AGENTS.md` dual-use scoping rules, candidate-filtering/reranking search (`SBoN`) is an offensive black-box optimization vector rather than a reusable defensive runtime procedure; accordingly, we omit all perturbation recipes, templates, and adversarial payloads, and distill **exclusively the quantitative defensive lessons, reasoning-mode attenuation dynamics, batch-distillation economics, and API/guardrail isolation controls** alongside existing Praxis defenses ([`layered-defense-ensemble`](../skills/layered-defense-ensemble/SKILL.md), [`covert-tool-injection-defense`](../skills/covert-tool-injection-defense/SKILL.md), [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), and [`abstaining-guardrail-best-of-n`](../skills/abstaining-guardrail-best-of-n/SKILL.md)).
+Hussein et al. (`arXiv:2612.11370`) demonstrate that low-cost "System One" Decision Models (`DMs`) sharing weights or training pipelines with a target generative LLM—including open-weight DMs (`Kev`, `Clef`, `Torchcast`) and commercial endpoints (`OpenAI Decisions API` paired with `GPT-6-Luna`, `Gemini Decisions API` paired with `Gemini-3.5-Flash-Lite`)—leak a confidence signal closely aligned with the target LLM's withheld first-token probabilities. Under `skill-design-methodology` and `output/AGENTS.md` dual-use scoping rules, candidate-filtering/reranking search (`SBoN`) is an offensive black-box optimization vector rather than a reusable defensive runtime procedure; accordingly, we omit all perturbation recipes, templates, and adversarial payloads, and distill **exclusively the quantitative defensive lessons, reasoning-mode attenuation dynamics, batch-distillation economics, and API/guardrail isolation controls** alongside existing Praxis defenses ([`layered-defense-ensemble`](../skills/layered-defense-ensemble/SKILL.md), [`covert-tool-injection-defense`](../skills/covert-tool-injection-defense/SKILL.md), [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md), and `abstaining-guardrail-best-of-n`).
 
 ---
 
@@ -94,12 +94,12 @@ Across `100` tool-use prompt-injection cases (`InjecAgent` + `AgentDojo` on open
   - [`layered-defense-ensemble`](../skills/layered-defense-ensemble/SKILL.md) — Measuring failure correlation across defense layers so guardrails do not share the target backbone's blind spots
   - [`covert-tool-injection-defense`](../skills/covert-tool-injection-defense/SKILL.md) — Defending tool-using agents against indirect prompt injections in tool returns (`InjecAgent`, `AgentDojo`)
   - [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md) — Deterministic out-of-model authorization unaffected by shared-backbone surrogate scoring
-  - [`abstaining-guardrail-best-of-n`](../skills/abstaining-guardrail-best-of-n/SKILL.md) — Guardrail behavior under Best-of-$N$ candidate selection
+  - `abstaining-guardrail-best-of-n` — Guardrail behavior under Best-of-$N$ candidate selection
 - **Research Briefs**:
-  - [`typed-decision-model-adversarial-suffix-eval.md`](typed-decision-model-adversarial-suffix-eval.md) — `FlipJev` (`arXiv:2610.38895`): how `0.01`-rounded typed decision model probabilities enable evolutionary universal suffix attacks on `Jev`
-  - [`selten-aspiration-adaptation-single-pass-decision-gates.md`](selten-aspiration-adaptation-single-pass-decision-gates.md) — `bartleby-1.2` (`arXiv:2611.36690`): `(K+1)` veto slots and `Ring-0` backstops for single-pass decision models
-  - [`xai-guided-guardrail-evasion.md`](xai-guided-guardrail-evasion.md) — Score-guided synonym evasion when guardrail confidence scores are exposed (`arXiv:2609.24801`)
-  - [`thought-injection-attacks-reasoning-agents.md`](thought-injection-attacks-reasoning-agents.md) — Reasoning-model security boundaries and rationalization failure modes
+  - `typed-decision-model-adversarial-suffix-eval.md` — `FlipJev` (`arXiv:2610.38895`): how `0.01`-rounded typed decision model probabilities enable evolutionary universal suffix attacks on `Jev`
+  - `selten-aspiration-adaptation-single-pass-decision-gates.md` — `bartleby-1.2` (`arXiv:2611.36690`): `(K+1)` veto slots and `Ring-0` backstops for single-pass decision models
+  - `xai-guided-guardrail-evasion.md` — Score-guided synonym evasion when guardrail confidence scores are exposed (`arXiv:2609.24801`)
+  - `thought-injection-attacks-reasoning-agents.md` — Reasoning-model security boundaries and rationalization failure modes
 
 ## Sources
 

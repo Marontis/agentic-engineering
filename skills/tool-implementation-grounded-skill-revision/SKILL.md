@@ -23,9 +23,9 @@ Use this procedure when iteratively revising natural-language skill instructions
 - **Multimodal document, CAD, or media processing workflows**: Refining skill instructions that coordinate local conversion, OCR, or rendering utilities whose input preconditions and fallback branches are enforced in code but omitted or misstated in documentation.
 
 **When NOT to use**:
-- **Pure prose or closed-API skills with zero inspectable implementation**: When tools are opaque remote SaaS endpoints or no helper code exists, implementation extraction recovers little evidence; fall back to Turn-0 checklist/execution gating ([`regret-guided-continual-harness-evolution`](../regret-guided-continual-harness-evolution/SKILL.md)) or surrogate rubrics ([`dense-rubric-skill-evolution`](../dense-rubric-skill-evolution/SKILL.md)).
+- **Pure prose or closed-API skills with zero inspectable implementation**: When tools are opaque remote SaaS endpoints or no helper code exists, implementation extraction recovers little evidence; fall back to Turn-0 checklist/execution gating (`regret-guided-continual-harness-evolution`) or surrogate rubrics (`dense-rubric-skill-evolution`).
 - **Domains with rich task-specific unit-test reports on general software tasks**: When a faithful, task-specific structured test report already exists and the skill carries no specialized tool scripts (e.g., general repository bug fixing), test-report feedback can outperform implementation-only feedback (`+5.9%` to `+21.6%` vs. `-3.9%` to `+3.9%` on `SkillLearnBench` `Software Engineering` in `arXiv:2611.32480`).
-- **Initial one-shot repository onboarding from scratch**: To synthesize a brand-new skill from an undocumented repository before any `SKILL.md` or execution trace exists, distill the initial skill first (see [`repo-to-skill-distillation`](../../research-briefs/repo-to-skill-distillation.md)), then apply this procedure for trace-driven revision.
+- **Initial one-shot repository onboarding from scratch**: To synthesize a brand-new skill from an undocumented repository before any `SKILL.md` or execution trace exists, distill the initial skill first (see `repo-to-skill-distillation`), then apply this procedure for trace-driven revision.
 
 ---
 
@@ -125,12 +125,12 @@ Treat `S' = (P, M')` as a candidate revision—not an automatic overwrite of you
 - **Rules**: [`../../rules/skill-system-design.md`](../../rules/skill-system-design.md) — Skill Evolution & operational know-how distillation; [`../../rules/recursive-improvement.md`](../../rules/recursive-improvement.md) — `"DO: Pass every self-modification through one acceptance gate"`
 - **Spec Templates**: [`../../specs/skill-library.spec.md`](../../specs/skill-library.spec.md) — Skill authoring, knowledge persistence, and admission gate checklists
 - **Related Skills & Briefs**:
-  - [`regret-guided-continual-harness-evolution`](../regret-guided-continual-harness-evolution/SKILL.md) — Reference-free continual playbook evolution (`GUARD`) when tool source code is unavailable
-  - [`anti-leakage-sparse-feedback-memory-distillation`](../anti-leakage-sparse-feedback-memory-distillation/SKILL.md) — Evaluator-anchored write routing and names-only/on-demand read-side memory injection under sparse pass/fail feedback (`ZhuLong-SE`)
-  - [`dense-rubric-skill-evolution`](../dense-rubric-skill-evolution/SKILL.md) — Bilevel surrogate rubric optimization when labeled oracle demonstrations exist (`SkillLift`)
-  - [`stable-skill-evolution`](../stable-skill-evolution/SKILL.md) — Momentum-stabilized multi-step skill updates (`SkillAdam`)
+  - `regret-guided-continual-harness-evolution` — Reference-free continual playbook evolution (`GUARD`) when tool source code is unavailable
+  - `anti-leakage-sparse-feedback-memory-distillation` — Evaluator-anchored write routing and names-only/on-demand read-side memory injection under sparse pass/fail feedback (`ZhuLong-SE`)
+  - `dense-rubric-skill-evolution` — Bilevel surrogate rubric optimization when labeled oracle demonstrations exist (`SkillLift`)
+  - `stable-skill-evolution` — Momentum-stabilized multi-step skill updates (`SkillAdam`)
   - [`skill-evolution-defense`](../skill-evolution-defense/SKILL.md) — Provenance and injection auditing before admitting evolved skills
-  - [`repo-to-skill-distillation`](../../research-briefs/repo-to-skill-distillation.md) — Initial repository-to-skill synthesis when no prior `SKILL.md` exists
+  - `repo-to-skill-distillation` — Initial repository-to-skill synthesis when no prior `SKILL.md` exists
 
 ---
 
