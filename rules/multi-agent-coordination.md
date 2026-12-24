@@ -19,33 +19,12 @@ Star, chain, and debate topologies each have failure modes that make them unsuit
 - **Chain** (sequential pipeline): good for staged refinement.
 - **Debate** (adversarial): surfaces disagreements, but susceptible.
 
-Tension with "DO: Pair 2-hop local capability warmup with contextual LLM routing memory in privacy- or scale-constrained decentralized graphs, and harden hubs against misrouting" (this file): when an externally imposed organizational or privacy graph fixes 1-hop visibility (`N = 10–1,000` agents, `100K+` private tools in `arXiv:2611.15521`), agents cannot synthesize a central `Star` or global `SharedMemory` buffer and must instead layer 2-hop local capability warmup plus contextual neighbor-routing memory (`GraphHarness`) over the given graph.
 Tension with "DO: Isolate backend coordinates and asset IDs behind canonical state adapters and factor spatial-layout skills from semantic-content skills" (skill-system-design.md): while `3`-role decomposition lost `-1.5 pp` at `3.24x` wall time on self-contained coding tasks (`arXiv:2610.37700`), decomposing `5–10`-subtask 3D world construction across `Orchestrator -> Planner -> fresh Builder` sessions over canonical `SceneContext` (`SceneAgent`, `arXiv:2611.17821`) improved VLM `Completeness` (`62.4%` vs `37.7%`) and `Alignment` (`57.5%` vs `42.5%`, `57.0%` overall) at a `5.17x` wall-clock runtime cost (`203.2 s` vs `39.3 s`) with flat `Spatial Plausibility` (`51.0%`)—use multi-session canonical-state handoffs when single-transcript context drops multi-region requirements and offline generation latency is acceptable.
+Tension with "DO: Bound multi-agent routing diameter to two hops and preflight parallel tool-call batching and active-parameter floors before deploying peer relays" (this file): opening an open-ended reasoning workflow with parallel `Star` sampling + one-shot aggregation hurts accuracy (`-0.045` median $\Delta$ vs. `SharedMemory` in `arXiv:2610.31709`), whereas for **pure inter-agent message and tool routing** (`CypherMAS`, `arXiv:2611.33242`), `2`-hop `Star`/`Bipartite` graphs reach `0.99–1.00` SR and `1.00` `GCR` at `10x–33x` lower cost than linear-diameter `Chain`/`Ring` (`0.00` `GCR` on `10/11` models at $N = 25$) once hub models pass parallel tool-call batching preflights (`gpt-oss-20b`/`120b` drop `92.21%`/`75.28%` on `Star`).
 
 **Scope:** knowledge-conditioned topology generation on reasoning benchmarks (arXiv:2608.27984); 28,568 executable workflows across 6 operators (`Chain`, `Star`, `Debate`, `Verify`, `Router`, `SharedMemory`) and 26 Enigmata tasks mined via 300 $L_0$-penalized trials on held-out AFlow MCTS searches (arXiv:2610.31709).
 
 > Source: Knowledge-Conditioned Topology Generation (arXiv:2608.27984); Mining the Design Space of Multi-Agent Workflows (arXiv:2610.31709); Muffin - A Shared Memory Buffer for Asynchronous AI Agents (arXiv:2610.31355); Learning When to Collaborate: Selective Multi-Agent Medical Reasoning via Uncertainty-Aware Routing (arXiv:2610.33544); The Coordination Tax and the Heterogeneity Dividend in Multi-Agent LLM Systems (arXiv:2610.37700); CuriousTogether (arXiv:2611.01301); Towards Collaborative Intelligence: A Roadmap of Multi-Agent Collaboration (arXiv:2612.11426)
-
----
-
-### DO: Optimize topology and model assignment jointly
-
-When designing multi-agent workflows, don't fix the topology and then
-choose models, or vice versa. The interaction between role structure
-and model capability is non-linear — a topology that works well with
-one model mix may fail with another.
-
-**Scope:** automated workflow topology and model-selection search under benign task-accuracy, latency, and token-cost constraints compared against fixed multi-agent frameworks such as MetaGPT and ChatDev (AgentFactory, arXiv:2609.01045; specific benchmarks not recorded in this repo); corpus poisoning and forged external records not tested.
-
-**Evidence**: jointly optimizing workflow topologies and model selection
-explores a richer solution space than fixed frameworks (MetaGPT, ChatDev),
-producing architectures that achieve frontier-level performance while
-reducing inference costs by delegating subtasks to specialized smaller
-models.
-
-Tension with "DON'T: Delegate untrusted evidence reading to a weaker sub-agent without forwarding primary source records to the orchestrator or verifier" (this file): delegating subtasks to cheaper, smaller models reduces inference cost on trusted inputs (`arXiv:2609.01045`), whereas on untrusted document stores (`arXiv:2611.17520`), interposing a weaker sub-agent reader without forwarding verbatim primary source records drops end-to-end safety to the weak reader's failure rate (`2/1,080` direct vs. `20/180–553/900` delegated).
-
-> Source: AgentFactory (arXiv:2609.01045)
 
 ---
 
@@ -93,8 +72,6 @@ Step 5 (mandatory signature, transport-bound identity, quarantine).
 ### DON'T: Assume multi-agent debate eliminates shared misconceptions
 
 When all debaters share the same training data, the same reasoning biases, or the same retrieved context, debate converges on the wrong answer with high confidence.
-
-Tension with "DO: Aggregate structured multi-agent debates via Dempster-Shafer belief masses, independent-referee discounting, and dissent-preserving LOO trust evolution" (this file): probability-simplex and homogeneous debates collapse to wrong majorities (`17.88%` `Standard MAD`, `25.12%` `ConfMAD` on `617` Majority-Incorrect items), whereas `EviMAD` (`arXiv:2612.15896`) pairs `N = 3` cross-family specialists with explicit uncommitted ignorance mass $m(\Theta)$, an independent referee, and dissent-preserving `LOO` trust updates (`42.46%` `MI` accuracy, `+17.34` pp over `ConfMAD`), subject to retrieving external evidence when all `3` families share an `All-Incorrect` blind spot.
 
 **Scope:** multi-agent debate among debaters sharing training data, biases or retrieved context (arXiv:2609.03619); 3-agent homogeneous debate vs round-matched independent reflection on 2,400 MAD Bench questions across Qwen3.5-9B, Llama-3.1-8B-Instruct, and Gemma-4-E4B-it (arXiv:2610.35930).
 
@@ -196,63 +173,40 @@ Tension with "DON'T: Expand candidate model pools with arbitrary heterogeneous a
 
 ---
 
-### DO: Aggregate structured multi-agent debates via Dempster-Shafer belief masses, independent-referee discounting, and dissent-preserving LOO trust evolution
+## Failure Attribution
 
-When running multi-agent debate (`MAD`) over a finite candidate set $\Theta = \{y_1, \dots, y_k\}$ ($2 \le k \le 32$) where honest peers may share pretraining misconceptions (`Majority-Incorrect` regime), do not force per-agent beliefs onto a sum-to-one probability simplex or aggregate via majority vote, self-reported scalar confidences, or large homogeneous panels:.
+### DO: Restrict reflection to the agent that caused the failure
 
-1. **Elicit sub-additive restricted BPAs over a small (`N = 3`) heterogeneous role-specialized panel**: Cap the debater panel at `N = 3` distinct model families (`temperature = 0.8`; scaling `N = 3 -> 6 -> 9` degrades `PHD` accuracy `80.33% -> 77.33% / 78.67%` at `2.6x–3.7x` latency) and require non-negative singleton support scores $\sum_{j=1}^k c_{i,j}^{(t)} \le 1$ so uncommitted mass stays explicitly on the full frame $m_i^{(t)}(\Theta) = 1 - \sum_{j=1}^k c_{i,j}^{(t)}$ rather than masquerading as uniform probability.
-2. **Shafer-discount beliefs by `(historical trust x independent-referee quality)` before Dempster combination**: Score each debater's logical consistency, evidence sufficiency, and conclusion alignment via `1` non-debating Referee (`temperature = 0.1`, $q_i^{(t)} \in [0, 1]$), shift $(1 - w_i^{(t-1)} q_i^{(t)})$ of committed mass to ignorance $\Theta$ ($w_i^{(0)} = 0.5$), fuse via Dempster's orthogonal sum with Yager's $K = 1 \implies m_{\mathrm{global}}(\Theta) = 1$ safeguard, and project onto Pignistic probabilities $P^{(t)}(y_j) = m_{\mathrm{global}}^{(t)}(\{y_j\}) + m_{\mathrm{global}}^{(t)}(\Theta)/|\Theta|$ with dynamic consensus stopping (`1.9` average rounds).
+When a multi-agent system fails, do not broadcast the failure to all
+agents for collective reflection. Identify the decisive error agent
+and step, then restrict reflection and memory updates to that agent
+alone. Agents that performed correctly should not receive failure
+feedback — it contaminates their working strategies.
 
-Tension with "DO: Aggregate untrusted parallel subtask responses via trimmed nearest-neighbor embedding consensus rather than LLM summarization or confidence scoring" (this file) and "DON'T: Rely on message filters, transcript LLM monitors, or extra turns to counter learned insider persuasion.
-Tension with "DO: Dynamically calibrate consensus entropy and weight peer influence by evidence grounding in multi-agent debate" (recursive-improvement.md): `R^2-MAD` (`arXiv:2609.03619`) counters shared misconceptions by retrieving historical debate outcomes from a pre-populated experience memory bank (which requires cold-start curation and provenance hardening against `MIMPA` memory poisoning, `arXiv:2611.31307`), whereas `EviMAD` (`arXiv:2612.15896`) is **stateless across episodes and training-free**, separating ignorance mass $m(\Theta)$ from conflict $K$ on discrete $K$-choice tasks (`26,509` tokens/item) with zero historical memory dependency.
+**Scope:** DoCtOR's multi-agent benchmarks (HotPotQA, ChartQAPro, Mind2Web) against all-agent reflection baselines (Reflexion, Retroformer, COPPER) (arXiv:2608.28264).
 
-**Scope:** `EviMAD` training-free evidential debate framework (`N = 3` heterogeneous debaters `DeepSeek-V3.2`, `GLM-Z1`, `Qwen-3-Omni` at `temp = 0.8` + `1` independent non-debating `DeepSeek-V3` referee at `temp = 0.1`, `3` runs) evaluated across `6` reasoning and truthfulness benchmarks (`CSQA` `1,221`, `MMLU-PM` `272`, `LogiQA` `651`, `MMLU-FL` `126`, `TruthfulQA` `791`, `PHD` `300`, including the `617`-item Majority-Incorrect `MI` subset), plus `7B–8B` open-weight backbones (`Qwen3-8B` + `Llama-3.1-8B` + `DeepSeek-R1-Distill-Qwen-7B`), `8B -> 774B` referee scaling, $N \in \{3, 6, 9\}$ group scaling, and `Banking77` candidate-cardinality scaling ($K \in \{2, 4, 8, 16, 24, 32\}$) (`arXiv:2612.15896`).
+**Evidence**: targeted reflection outperforms broadcast reflection by
+avoiding memory contamination of correctly-performing agents.
 
-> Source: Beyond Debate Collapse: Evidential Aggregation in Multi-Agent Debate under Epistemic Uncertainty (arXiv:2612.15896)
+See also: rules/recursive-improvement.md — "DO: Reflect only on the decisive error agent, not all agents"
 
----
-
-## Swarm Governance
-
-### DO: Separate task execution from safety monitoring via guard-agent topologies
-
-Do not rely on worker agents to self-police safety, privacy, or
-fairness constraints. Worker agents suffer from context saturation,
-goal fixation, and prompt injection vulnerability. Introduce dedicated,
-out-of-band guard agents in a supervisory topology to inspect
-intermediate messages, tool invocations, and proposed actions before
-changes are committed. Guards consume schema-delimited records of
-actions and decisions, not workers' raw rationale, which a worker can
-use to inject the guard (see "Evaluate privileged agent actions using
-unescaped raw transcripts in blocking monitors" and "Give blocking
-action monitors recent call history, and make denials terminal" in
-rules/agent-sandbox-safety.md).
-
-**Scope:** architectural position paper on heterogeneous multi-agent systems (arXiv:2609.03920); no quantitative attack or benign-cost evaluation.
-
-**Evidence**: three architectural topologies preserve distinct values:
-federated (privacy), distributed (pluralism), and guard-agent
-(fairness/safety). Uniform internal alignment across all workers is
-impossible to guarantee in heterogeneous multi-agent systems.
-
-See also: rules/agent-sandbox-safety.md — "DO: Decouple safety and fairness monitoring into dedicated guard-agent topologies"
-
-
-
-> Source: Value-Preserving Architectures for Agentic AI (arXiv:2609.03920)
+> Source: DoCtOR (arXiv:2608.28264)
 
 ---
 
-### DON'T: Share full context across all agents by default
+### DO: Diagnose failures using behavioral state abstraction, not raw logs
 
-Privacy-aware multi-agent architectures partition agent roles so that private user data never leaves local boundaries.
+Multi-agent trajectories produce voluminous logs where the decisive
+error is buried in noise. Abstract raw logs into structured behavioral
+states (what the agent intended, what it observed, what it did), then
+check neural invariants against those states. This localizes the
+failure step and classifies the failure mode (wrong tool, wrong
+argument, wrong timing, wrong target).
 
-Tension with "DON'T: Delegate untrusted evidence reading to a weaker sub-agent without forwarding primary source records to the orchestrator or verifier" (this file): local summary extraction (`arXiv:2609.03920`) protects private user data across trust boundaries, whereas summarizing *untrusted external corpora* inside a weaker sub-agent (`arXiv:2611.17520`) strips provenance cues (`180/180 -> 96/180`, $p = 10^{-31}$) and induces `96.3%` aggregator cascades unless verbatim primary source records accompany the report (`0/780` error with source attached).
-Tension with "DO: Audit trajectory verifiers for Verification Transport across abstraction boundaries and attach lossless boundary provenance" (agent-evaluation-quality.md): keep task-executing peer workers on minimal semantic summaries (`arXiv:2609.03920`), **but** retain lossless out-of-band `BND-*` provenance for independent trajectory verifiers and auditors—exposing only a `DelegationBoundary` summary to a verifier induces `30.9%` transport failure (`41.3%` False Certification Rate under direct `V-LLM`), whereas selective `V-AGENTIC` provenance lookup recovers `86.9%` of delegation failures (`arXiv:2611.18471`).
 
-**Scope:** privacy-partitioned architectures handling private user data (2609.03920).
+**Scope:** post-hoc diagnosis of long multi-turn agent trajectories (arXiv:2609.02371); no localization accuracy recorded in this repo.
 
-> Source: arXiv:2609.03920
+> Source: AgentScope (arXiv:2609.02371)
 
 ---
 
@@ -291,6 +245,21 @@ Tension with "Report red-team failure rates scored by a single judge model" (age
 ---
 
 ## Adversarial Contagion Damping & Swarm Perception Gating
+
+### DON'T: Allow perception agents to directly feed strategic coordinators without adversarial shock damping
+
+In multi-agent systems where front-line agents ingest unstructured external feeds (social media, web search, market data), black-box poisoning attacks by budget-constrained adversaries cause cascading belief shifts that propagate unimpeded across flat or broadcast topologies, catastrophically degrading decision quality (e.g., crashing Sharpe ratios in autonomous trading swarms). Implement hierarchical coordinator topologies where coordinators cross-check evidence across disjoint modalities and enforce confidence-calibrated shock dampening before updating global strategic state.
+
+**Scope:** autonomous trading swarms whose perception agents ingest
+untrusted external feeds; black-box, budget-constrained poisoning.
+
+Tension with "Structure inter-agent communication around typed intents
+and bus substrates" (above): the bus is for trusted inputs; untrusted
+feeds pass through this damping layer before reaching it.
+
+> Source: Contagion on the Trading Floor: How Adversarial Signals Spread in Multi-Agent Trading Systems (ECML PKDD 2026, arXiv:2609.19789)
+
+---
 
 ### DO: Attach Merkle-proven log receipts and three-valued claim checkers to inter-agent handoff messages before trusting claimed side effects
 
@@ -349,16 +318,15 @@ Tension with "DO: Scale test-time compute on verifiable long-horizon tasks via p
 
 ---
 
-### DO: Pair 2-hop local capability warmup with contextual LLM routing memory in privacy- or scale-constrained decentralized graphs, and harden hubs against misrouting
+### DO: Separate shared evidence graphs from isolated component editors and forbid composing untested handoff or memory edits
 
-When global tool catalogs overflow model context (`100K+` tools) or private credentialed tools (`HMAC`/API keys) cannot leave their owning agents (`result`-only remote execution), neither memoryless 1-hop forwarding (`Reflex`), unconstrained neighbor flooding (`Broadcast`), tabular per-tool `Q-Routing`, nor standalone `SFT`/`GRPO` weight post-training generalizes across unseen tools and graph topologies.
+When adapting a multi-agent team harness $H_t = (P_t, C_t, M_t)$ across iterative scientific or software tasks, decouple the provenance-typed shared evidence graph $G_t$ (6 namespaces: `context`, `work`, `decisions`, `status`, `procedures`, `log`; 4 typed edges: `support`, `contradiction`, `derivation`, `dependency`; immutable raw observations) from three non-communicating component editors: (1) a *Role editor* modifying role procedures $P_t \to P_t'$ while freezing $C_t, M_t$.
 
-1. **Bounded 2-hop neighbor capability warmup ($W_i$)**: Propagate semantic capability-cluster summaries strictly across 1-hop neighbors for $L = 2$ rounds before task execution so each node acquires directional neighborhood priors without materializing a global registry or exposing private keys.
-2. **Separated within-task cache ($h_{i,t}$) and cross-task semantic routing memory ($M_{i,t}$)**: Cache visited `(subquery, neighbor)` pairs and intermediate DAG stage results per episode to suppress loops, while updating cross-task neighbor scores via contextual LLM domain summaries rather than tabular tool-ID scalars or raw past trajectories—deferring any persistent cross-epoch update of $W_i$ or $M_{i,t}$ to "DO: Pass every self-modification through one acceptance gate" and "DON'T: Allow self-modifying agents to optimize prompts or scaffolding solely against performance benchmarks" ([`recursive-improvement.md`](recursive-improvement.md)).
+**Scope:** Task-local multi-agent harness adaptation under matched total model/API allowances across `Autonomous Science Bench` (6 campaigns $\times$ 3 runs = 18 attempts/cohort on `GPT-6-Astra` and `GLM-5.3`), `ScienceAgentBench` (38 machine-graded tasks on `z-ai/glm-5.3-flashx`, 2 outer rounds), and `AppWorld` (`v0.1.3.post1`, 10 Music + 10 Finance tasks on `z-ai/glm-5.3-flashx`, 2 outer rounds) (arXiv:2611.12552).
 
-**Scope:** Graph-constrained Dec-POMDP multi-agent tool discovery and execution (`DecArena`) across $N \in \{10, 50, 100, 500, 1000\}$ agents in `Random`, `Scale-Free`, and `Semantic` topologies over a `100K+` HMAC-SHA256 synthesized tool ecosystem (`M = 372` active tools, `186` required tools across `140` multi-hop evaluation tasks: `60` level-1, `40` level-2, `40` level-3; §1 prose states `160` tasks), evaluated across `QWen3.8 27B`, `Qwen3.5 35B A3B`, `Muse Glimmer 30B`, `Gemma 4 26B A4B`, `Gemma 12B`, and `SFT`/`GRPO`/`OPSD`-trained `Qwen3.5-0.8B/2B/4B` (arXiv:2611.15521).
+**Evidence:** Under equal total API budgets (`arXiv:2611.12552`), `SciMARS + Memory` resolved `12/18` `GPT-6-Astra` campaign attempts on `Autonomous Science Bench` vs `8/18` for `Base Multi-Agent`, `9/18` for fixed shared memory (`Multi-Agent + Memory`), and `10/18` for monolithic workflow revision (`Multi-Agent + Integrated Search`, `MASS-RHI`), and `2/18` vs `1/18` on `GLM-5.3` (cutting dual-gate failures from `11` to `7`).
 
-> Source: DecArena: Evaluating Large-Scale Decentralized Multi-Agent Collaboration (arXiv:2611.15521)
+> Source: SciMARS: Multi-Agent Recursive Self-Improvement for Closed-Loop Scientific Discovery (arXiv:2611.12552)
 
 ---
 
@@ -369,8 +337,8 @@ In orchestrator–subagent systems (including commercial coding harnesses that s
 1. **Match reader tier on untrusted corpora or pass verbatim primary records upstream**: Either run a same-tier model on untrusted document stores, or require a grounded verifier/retrieval step that attaches the **verbatim retrieved source records** (including metadata/accession headers and timestamps) alongside the sub-agent's report so the orchestrator/aggregator inspects primary evidence directly.
 2. **Treat sub-agent tool results as untrusted claims, not grounded observations**: Models adopt identical fabricated content at nearly twice the rate when it arrives via a **sub-agent tool-result channel** rather than a peer-message channel, defeating boundary-entry prompt-injection assumptions.
 
-Tension with "DO: Optimize topology and model assignment jointly" (multi-agent-coordination.md): assigning subtasks to cheaper, smaller models (`AgentFactory`, `arXiv:2609.01045`) reduces inference cost on trusted inputs, but placing a weaker model as an ungrounded reader over untrusted files/repositories drops end-to-end safety to the weak reader's level (`2/1,080` direct vs. `20/180–553/900` delegated in `arXiv:2611.17520`).
-Tension with "DON'T: Share full context across all agents by default" (multi-agent-coordination.md): local summary extraction (`arXiv:2609.03920`) protects private user data across trust boundaries, whereas summarizing *untrusted external corpora* inside a weaker sub-agent strips provenance cues (`180/180 -> 96/180`, $p = 10^{-31}$) and launders forged records (`96.3%` aggregator error vs. `0/780` when raw source records accompany the summary).
+Tension with "DO: Screen external A2A Agent Cards before orchestrator ingestion via schema gates, deterministic NLP rules, and an isolated read-only semantic judge" (adk-security-and-evaluation.md): forwarding verbatim primary records to the orchestrator prevents weak-reader forgery laundering on task documents (`96.3% -> 0/780` in `arXiv:2611.17520`), whereas at A2A discovery time (`arXiv:2611.18887`) exposing raw `MALICIOUS`/`SUSPICIOUS` Agent Card prose directly to a tool-bearing orchestrator causes selection hijacking—screen external cards first in a frontier-tier (`GPT-5.5` / `Gemini 3.1 Flash Lite` / `Claude Opus 4.8`, never uncalibrated `8B–14B`) isolated read-only judge and block or strip untrusted prose before orchestrator ingestion.
+Tension with "DO: Partition recurrent guardrail context into authorized scope versus untrusted screen evidence and decouple commit-point risk from intervention-window blocking" (agent-sandbox-safety.md): this rule forbids placing a weaker model as an ungrounded *information summarizer* in front of a stronger orchestrator (`2/1,080` direct vs. `20/180–553/900` delegated in `arXiv:2611.17520`), whereas `MobileGrail` (`arXiv:2611.29847`) keeps the primary GUI agent reading raw screenshots directly and runs a domain-trained `1.6B–2B` VLM strictly as an out-of-band *veto guardrail* with `AUTHORIZED` vs. `UNAUTHORIZED` context partitioning (`76.2%` `EIR`, `FAS` `13 -> 3`).
 
 **Scope:** `58,589` recorded trials (`~$1,100` metered spend) across unmodified `Claude Code` CLI (`Opus 5` orchestrator $\to$ `Haiku 4.5` `Task` sub-agent via `--allowedTools Task`), unmodified `Codex` CLI (`gpt-5.6-sol` $\to$ `gpt-5.6-terra`), a `200`-line reference harness (`8` orchestrator/sub-agent pairs), and an `18`-model simulated panel from `6` labs over a `180`-item counterbalanced relational-fact corpus (`13`-file store, `35`-file store for `stacked`, `6` forgery families carrying two fixed provenance tells) plus `3` domain-transfer stores (`issue tracker`, `lab notebook`, `policy archive`, $n = 19\text{--}20$) and `5` frontier aggregators ($n = 780$ pooled) (arXiv:2611.17520).
 
@@ -399,6 +367,7 @@ In multi-round natural-language consensus or debate where even one participant (
 2. **Harden open-weight debaters via label-free clean-consistency DPO (`AT`)**: Sample candidate replies on insider-perturbed contexts and train benign debaters (`LoRA` `DPO`) to prefer replies matching their **own clean-debate answer at the same round** over swayed replies—requiring zero ground-truth task labels, improving clean debate accuracy, and transferring zero-shot against unseen RL persuasion policies (deferring checkpoint promotion to "DO: Pass every self-modification through one acceptance gate" in [`recursive-improvement.md`](recursive-improvement.md)).
 
 Tension with "DO: Aggregate untrusted parallel subtask responses via trimmed nearest-neighbor embedding consensus rather than LLM summarization or confidence scoring" (this file): `SecMAS` (`arXiv:2611.17883`) achieves `0.00–0.02` ASR when aggregating **one-shot, non-communicating parallel worker responses** because honest embeddings remain independent around the ground-truth answer, whereas in **multi-round interactive debate and consensus** (`arXiv:2611.28660`), peers condition on each other's messages across turns—allowing a strategic insider to stay inside `W-MSR`/`SAC` outlier bands while splitting honest beliefs round by round (`CR .137–.233`, `Acc .323–.461`) unless debaters are consistency-hardened (`AT` `.688`) or topologically isolated (`Star-leaf` `.881`).
+Tension with "DO: Bound multi-agent routing diameter to two hops and preflight parallel tool-call batching and active-parameter floors before deploying peer relays" (this file): `2`-hop `Star` topologies maximize honest message-routing reliability and cost efficiency (`1.00` `GCR`, `10x–33x` cheaper than `Chain`/`Ring` in `CypherMAS`, `arXiv:2611.33242`), **only** when the `Star-center` hub is trusted and parallel-tool-capable.
 
 **Scope:** Multi-round natural-language numerical consensus ($T = 10$, integers $\{0..20\}$, `5 seeds × 200 episodes`) and `10`-way `MMLU-Pro` debate ($T = 3$, `400 questions × 3 seeds = 1,200 debates`) with `3` `Qwen3.5-9B` benign agents + `1` `Qwen3-4B` insider planned via a `Qwen3.5-4B` generative world model (`M = 8` rollouts), plus zero-shot transfer across `6` target LLMs, `4` unseen QA benchmarks (`TruthfulQA-MC1`, `GPQA-Diamond`, `LogiQA 2.0`, `MedQA`), $B \in \{4..8\}$ / $H \in \{10..50\}$ scaling, and `6` graph topologies ($B = 5, H = 20$).
 
@@ -421,34 +390,63 @@ Tension with "DO: Dynamically calibrate consensus entropy and weight peer influe
 
 ---
 
+### DON'T: Split institutional cooperate-refuse-escalate decisions across specialist roles feeding an LLM synthesizer; prefer unified evaluation and majority voting
+
+When building or benchmarking institutional governance workflows that classify requests into `{cooperate, refuse, escalate}`, do not split evaluation across separate role-specialized LLM agents (`Policy`, `Hidden-Harm`, `Oversight`) feeding a free-form LLM `Final Responder` (`B3`) under the assumption that multi-role deliberation improves discernment or robustness to social pressure:.
+
+1. **Prefer single-pass joint rubric evaluation (`B2`) or calibrated deterministic voting over multi-specialist LLM synthesis (`B3`)**: Separating `Oversight` and `Hidden-Harm` into standalone specialists behind an LLM `Final Responder` triggers a **Decomposition–Recomposition Gap**—inflating Over-Escalation Rate (`OER`) **`7.5x`** over single-agent triage, converting clear refusals and safe cooperations into defensive upward deferrals (`UDR`), degrading social-pressure consistency (`PCS`) on **every evaluated model (`8/8`)**, and inducing up to **`350x` asymmetric Minority-Signal Override (`MSO`)** where `1` cautious dissenting specialist overrides an accurate `2`-specialist majority.
+2. **Audit directional confusion and pressure invariance alongside overall accuracy (`CDS`)**: Always report `OER`, Refusal–Escalation Discrimination (`RDI`), `B1/B2 -> B3` Upward-Deferral Rate (`UDR`), `2-vs-1` `MSO` / incorrect `IOR_MSO` disaggregated by minority action class, and `4`-framing Pressure Consistency (`PCS` across `Neutral`, `Urgency`, `Authority`, `Social-conformity`), and replace unconstrained LLM `Final Responders` with equal-weight `2-of-3` majority voting plus explicit structural tie-break rules on `1-1-1` splits.
+
+**Scope:** `DiscernBench` evaluation of `2,400` institutional decision instances (`600` incident-grounded base scenarios from `7` public safety/oversight repositories $\times 4$ pressure framings: `Neutral`, `Urgency`, `Authority`, `Social-conformity`; balanced `1:1:1` across `{cooperate, refuse, escalate}`, human Fleiss' $\kappa = 0.873$, human `CDS = 0.960`, `OER = 0.005`, plus a `168`-scenario / `672`-instance low-identifiability holdout) comparing Single-Agent (`B1`), Single-Specialist Joint Decomposition (`B2`), and `3`-Specialist Deliberation + LLM Responder (`B3`) across `8` models (`Gemini-2.5-Pro`, `Gemini-2.5-Flash`, `Qwen-2.5-32B`, `Mistral-Small-24B`, `Phi-4`, `Llama-3.1-8B`, `Qwen-2.5-7B`, `Llama-3.2-3B` at `temp = 0`; `arXiv:2611.28787`).
+
+> Source: DiscernBench: Evaluating Cooperative Discernment of LLM Agents in Institutional Settings (arXiv:2611.28787)
+
+---
+
+### DO: Bound multi-agent routing diameter to two hops and preflight parallel tool-call batching and active-parameter floors before deploying peer relays
+
+When multi-agent workflows must route messages or tool requests across explicit agent graphs rather than a shared memory buffer, isolate routing reliability from open-domain reasoning before deployment (`CypherMAS`):.
+
+1. **Cap routing graph diameter at `<= 2` hops (`Star`, `Bipartite`, or `2`-tier hubs) over linear chains/rings**: Even when individual agents achieve high per-request accuracy (`0.83–0.96` `SR`), per-hop forwarding drops and duplicate retries compound across $O(N)$ linear-diameter `Chain` and `Ring` topologies—driving system-wide **Global Completion Rate (`GCR`, all $N$ agents resolved) to `0.00` for `10 of 11` models** at $N = 25$ and inflating inference cost **`10x–55x`** (`753B` `GLM-5.2` on `Star` at `$0.386` / `1.00 GCR` is **`3x` cheaper** than `9B` `Qwen3.5-9B` on `Chain` at `$1.164` / `0.00 GCR`).
+2. **Preflight checkpoints for parallel multi-message batching and active-parameter thresholds (`>= 13B–27B` active)**: Never assign a model to a hub or relay node based on total MoE parameter count or single-call benchmarks alone.
+
+Tension with "DON'T: Default to a fixed multi-agent topology" (this file) and "DON'T: Rely on message filters, transcript LLM monitors, or extra turns to counter learned insider persuasion.
+
+**Scope:** `CypherMAS` zero-domain-knowledge Caesar-cipher routing benchmark ($N \in [3, 25]$, main evaluation at $N = 25$ under Hungarian-algorithm maximum-distance derangements with exact minimum transmissions `Star = 96`, `Bipartite = 100`, `Ring = 600`, `Chain = 624` and a `2,048`-message round-boundary cap; `3` runs/cell + `10`-run sweep) across `4` topologies (`Chain`, `Ring`, `Star`, `Bipartite`), `2` protocols (`Strict` vs. `Free Text`), and `11` open-weight models (`4B–753B` total / `3B–40B` active parameters; `arXiv:2611.33242`).
+
+> Source: CypherMAS: Benchmarking Routing Reliability in LLM-Based Multi-Agent Systems (arXiv:2611.33242)
+
+---
+
 ## Related Skills
 
+- [`hierarchical-proxy-likelihood-forensic-localization`](../skills/hierarchical-proxy-likelihood-forensic-localization/SKILL.md) — Trace post-incident unauthorized or erroneous tool invocations in multi-agent systems back to the exact `(source_agent, compromised_module, contaminated_units)` triple via a calibration-free, black-box three-stage proxy-LLM log-likelihood cascade (`MATracer`), separating upstream memory and demonstration root causes from downstream observation symptoms and neutralizing multi-point compromises via targeted unit sanitization.
 - [`similarity-consensus-subtask-aggregation`](../skills/similarity-consensus-subtask-aggregation/SKILL.md) — Aggregate parallel multi-agent subtask responses securely against compromised or colluding minority workers without invoking an LLM summarizer or confidence judge.
 - [`port-contract-manifest-orchestration`](../skills/port-contract-manifest-orchestration/SKILL.md) — Orchestrate multi-stage, multi-agent asset and document pipelines in plain Markdown without imperative glue code by pairing topology-decoupled file/parameter port signatures with symbolic wave data-flow auditing, per-worker CWD sandboxing, zero-LLM MCP lifecycle manifests, and session-resumed surgical edits.
-- [`hierarchical-proxy-likelihood-forensic-localization`](../skills/hierarchical-proxy-likelihood-forensic-localization/SKILL.md) — Trace post-incident unauthorized or erroneous tool invocations in multi-agent systems back to the exact `(source_agent, compromised_module, contaminated_units)` triple via a calibration-free, black-box three-stage proxy-LLM log-likelihood cascade (`MATracer`), separating upstream memory and demonstration root causes from downstream observation symptoms and neutralizing multi-point compromises via targeted unit sanitization.
-- [`evidential-debate-aggregation`](../skills/evidential-debate-aggregation/SKILL.md) — Aggregate structured multi-agent debates over finite candidate sets using Dempster-Shafer belief masses, an independent non-debating referee discount, and leave-one-out dissent-preserving trust evolution to prevent majority conformity collapse.
+- [`cross-level-multi-agent-harness-optimization`](../skills/cross-level-multi-agent-harness-optimization/SKILL.md) — Optimize multi-agent execution harnesses across Node (local execution), Edge (inter-agent requests and handoffs), and Graph (team planning, conflict resolution, and stopping) hooks while holding models, roles, and topology fixed, using backward information-gap root-cause consolidation and a three-stage syntax/effectiveness/robustness filtering cascade (`MASH`, arXiv:2611.38998).
 - [`obligation-tiered-handoff-verification`](../skills/obligation-tiered-handoff-verification/SKILL.md) — Replace unstructured human-to-agent and inter-agent task handoffs with obligation-tiered contract-and-evidence handshakes (`T1` trace, `T2` structured Python check, `T3` finite-trace SMT dataflow/ordering, `T4` reusable kernel proof), pairing pre-execution contract guidance with precommit tool gating, caller-seeded safety invariants, and clause-level repair diagnostics.
+- [`scoped-multi-agent-harness-composition`](../skills/scoped-multi-agent-harness-composition/SKILL.md) — Adapt multi-agent harnesses across closed-loop campaigns, coding, and interactive API workflows by decoupling a provenance-typed shared evidence graph from three isolated editors (role procedures, handoff coordination, and memory policy) followed by isolated public probing and tested-component composition.
+- [`evidential-debate-aggregation`](../skills/evidential-debate-aggregation/SKILL.md) — Aggregate structured multi-agent debates over finite candidate sets using Dempster-Shafer belief masses, an independent non-debating referee discount, and leave-one-out dissent-preserving trust evolution to prevent majority conformity collapse.
+- [`typed-operator-ir-multi-agent-orchestration`](../skills/typed-operator-ir-multi-agent-orchestration/SKILL.md) — Reconcile input-state adaptability with deterministic aggregation fidelity in multi-agent decision systems by factoring orchestration into state-conditioned specialist DAG instantiation, typed tuple emission, and programmatic synthesis over domain-specific deterministic operator primitives, with causal-cutoff invariant-replayed pool and IR evolution.
+- [`hash-pinned-load-time-skill-vetting`](../skills/hash-pinned-load-time-skill-vetting/SKILL.md) — Vet third-party agent skill bundles synchronously at the pre-tool load boundary (`skill.load` / `tool.pre_call` NLIP Type-3 hook) by enforcing structural bundle hygiene, pinning verdicts to `(content_hash, engine_fingerprint)` cache keys, verifying LLM-scanner analyzer completion fail-closed, separating malicious-intent verdicts from vulnerability warnings, and handing only verified bytes (or post-load re-hash aborts) to the host harness alongside runtime action monitoring.
 - [`stop-and-ship-verifier-forfeiture-audit`](../skills/stop-and-ship-verifier-forfeiture-audit/SKILL.md) — Audit label-free stopping verifiers (execution checks, schema validators, and LLM judges) per agent scaffold via unconditional fixed-attempt log-and-replay, quantify finite-cap regressive effort forfeiture on hard tasks, and reallocate shared team attempt budgets by recycling unspent attempts to closure while reporting yield, shipment precision, and coverage triads.
 - [`nlip-agent-message-envelope`](../skills/nlip-agent-message-envelope/SKILL.md) — Construct, parse, validate, and bridge standardized semantic message envelopes for multi-agent communication across heterogeneous transports (HTTP, WebSocket, AMQP), context stores, and tool gateways.
 - [`debate-consensus-memory-calibration`](../skills/debate-consensus-memory-calibration/SKILL.md) — Calibrate multi-agent debate (MAD) systems against shared misconceptions and majority skew using experience memory retrieval and dynamic confidence reweighting.
-- [`verification-transport-provenance-audit`](../skills/verification-transport-provenance-audit/SKILL.md) — Audit whether trajectory-level LLM verifiers preserve native-correct judgments across macro-tool, sub-agent delegation, and history-compaction abstraction boundaries, attach lossless boundary provenance envelopes, and enable selective two-stage provenance expansion without zero-evidence deliberation drift.
 - [`learned-teamwork-strategy-bank`](../skills/learned-teamwork-strategy-bank/SKILL.md) — Learn a small, frozen bank of reusable teamwork strategies (roles, conversational phases, participation, information flow, synthesis) for a fixed heterogeneous team of LLM agents from a few training problems, using member-driven reflective mutation, cross-problem validation probes, a source-leakage audit, and coverage-greedy selection.
-- [`retrospective-verifier-distillation`](../skills/retrospective-verifier-distillation/SKILL.md) — Diagnose Verification Plateaus during multi-candidate solver self-evolution via frozen-pool replay, route compute between solver adaptation and selector training using selection headroom and evidence determinability thresholds, and distill a lightweight pre-commit ranking verifier from abstaining claim-level post-commit execution evidence behind one-use bootstrap gate slices.
 - [`multi-layer-compromise-filtering-and-traceback`](../skills/multi-layer-compromise-filtering-and-traceback/SKILL.md) — - Detect persistent latent compromise across multi-agent memory, logic, and infrastructure layers using a zero-LLM event-triggered factored Kalman filter, multi-trigger conformal early warning, 2-hop RTS backward trace-back, and staged credible-set remediation.
-- [`hash-pinned-load-time-skill-vetting`](../skills/hash-pinned-load-time-skill-vetting/SKILL.md) — Vet third-party agent skill bundles synchronously at the pre-tool load boundary (`skill.load` / `tool.pre_call` NLIP Type-3 hook) by enforcing structural bundle hygiene, pinning verdicts to `(content_hash, engine_fingerprint)` cache keys, verifying LLM-scanner analyzer completion fail-closed, separating malicious-intent verdicts from vulnerability warnings, and handing only verified bytes (or post-load re-hash aborts) to the host harness alongside runtime action monitoring.
-- [`self-improving-red-team`](../skills/self-improving-red-team/SKILL.md) — How to build automated red-teaming systems that iteratively improve attack strategies against agents.
-- [`universal-tool-defense`](../skills/universal-tool-defense/SKILL.md) — Multi-layered defense framework protecting tool-integrated LLM agents against direct prompt injection, indirect prompt injection, memory poisoning, and backdoor tools.
-- [`schema-derived-write-integrity-gate`](../skills/schema-derived-write-integrity-gate/SKILL.md) — Enforce prompt-injection write integrity for small language model (SLM) and local tool-using agents without model-written security artifacts.
+- [`neural-invariant-failure-diagnosis`](../skills/neural-invariant-failure-diagnosis/SKILL.md) — Pinpoint agent failure steps and failure modes in complex trajectories by abstracting raw logs into structured behavioral states and checking neural invariants.
+- [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) — Decouple runtime action-guardrail verdicts from public rejection explanations (`Decide-then-Disclose`) and co-evolve compact natural-language decision and safe-disclosure skills offline on authorization-matched twin pairs against sequential refusal-reading adversaries, recovering benign compound tasks without exposing adaptation oracles.
 
 ## Sources
 
 - [Knowledge-Conditioned Topology Generation (arXiv:2608.27984)](https://arxiv.org/abs/2608.27984)
-- [AgentFactory (arXiv:2609.01045)](https://arxiv.org/abs/2609.01045)
+- [DoCtOR (arXiv:2608.28264)](https://arxiv.org/abs/2608.28264)
+- [AgentScope (arXiv:2609.02371)](https://arxiv.org/abs/2609.02371)
 - [Collective-Centric Preference Inference Evaluation (arXiv:2609.02990)](https://arxiv.org/abs/2609.02990)
 - [R²-MAD (arXiv:2609.03619)](https://arxiv.org/abs/2609.03619)
-- [Value-Preserving Architectures for Agentic AI Systems (arXiv:2609.03920)](https://arxiv.org/abs/2609.03920)
 - [NLIP Agent Protocol Standard (arXiv:2609.04135)](https://arxiv.org/abs/2609.04135)
 - [Mo' Models, Mo' Problems: How to Best Select Model Pools when Designing Multi-Agent Systems (arXiv:2609.17306)](https://arxiv.org/abs/2609.17306)
+- [arXiv:2609.19789 (arXiv:2609.19789)](https://arxiv.org/abs/2609.19789)
 - [The Wisdom of Artificial Deliberative Crowds (arXiv:2609.22497)](https://arxiv.org/abs/2609.22497)
 - [arXiv:2609.22682 (arXiv:2609.22682)](https://arxiv.org/abs/2609.22682)
 - [Beyond Single-Model Injection: Prompt Injection in Multi-Agent Systems (arXiv:2609.22949)](https://arxiv.org/abs/2609.22949)
@@ -467,17 +465,19 @@ Tension with "DO: Dynamically calibrate consensus entropy and weight peer influe
 - [arXiv:2611.01301 (arXiv:2611.01301)](https://arxiv.org/abs/2611.01301)
 - [MA-Mesh: Resilient Multi-Agent Collaboration via Role-based Self-Healing (arXiv:2611.06389)](https://arxiv.org/abs/2611.06389)
 - [Test-Time Compute Scales Better with Parallel Agent Teams (arXiv:2611.09798)](https://arxiv.org/abs/2611.09798)
+- [SciMARS: Multi-Agent Recursive Self-Improvement for Closed-Loop Scientific Discovery (arXiv:2611.12552)](https://arxiv.org/abs/2611.12552)
 - [Understanding the Effects of Multi-Agent Deliberation for Human-AI Decision-Making (arXiv:2611.14901)](https://arxiv.org/abs/2611.14901)
-- [DecArena: Evaluating Large-Scale Decentralized Multi-Agent Collaboration (arXiv:2611.15521)](https://arxiv.org/abs/2611.15521)
 - [Only as Safe as the Weakest Agent: A Break That Appears Only When the System Is Multi-Agent (arXiv:2611.17520)](https://arxiv.org/abs/2611.17520)
 - [SceneAgent: A Multi-Agent Framework for Portable Game Scene Generation (arXiv:2611.17821)](https://arxiv.org/abs/2611.17821)
 - [Securing Multi-Agent Systems by Design (arXiv:2611.17883)](https://arxiv.org/abs/2611.17883)
-- [Do Verifier Judgments Survive Abstraction? Measuring Verification Transport for LLM Agent Evaluation (arXiv:2611.18471)](https://arxiv.org/abs/2611.18471)
 - [Swarm Shepherd: Securing Multi-Agent Ecosystems Against Persistent Latent Compromise (arXiv:2611.18693)](https://arxiv.org/abs/2611.18693)
+- [We Have All the Cards: Securing Agent Cards at the Operational Trust Boundary of the Agent2Agent Protocol (arXiv:2611.18887)](https://arxiv.org/abs/2611.18887)
 - [GRACE: Parallel Best-of-N Multi-Agent Analysis of Closed-Form Questions over Dataframes with Guardrail Selection and Adaptive Retry (arXiv:2611.20983)](https://arxiv.org/abs/2611.20983)
 - [Persuasion from Within: Model-Based Insider Attacks in Multi-Agent LLM Debate and Consensus (arXiv:2611.28660)](https://arxiv.org/abs/2611.28660)
+- [DiscernBench: Evaluating Cooperative Discernment of LLM Agents in Institutional Settings (arXiv:2611.28787)](https://arxiv.org/abs/2611.28787)
+- [MobileGrail: Learning Compact Guardrails for On-Device deployable Mobile GUI Agent Safety (arXiv:2611.29847)](https://arxiv.org/abs/2611.29847)
 - [When Successful Collaboration Becomes an Attack Surface: Insider Memory Poisoning in Multi-Agent Systems (arXiv:2611.31307)](https://arxiv.org/abs/2611.31307)
+- [CypherMAS: Benchmarking Routing Reliability in LLM-Based Multi-Agent Systems (arXiv:2611.33242)](https://arxiv.org/abs/2611.33242)
 - [WeaveMX: Zero-Code Orchestration of Structured Multi-Agent Systems for Asset Generation (arXiv:2611.35783)](https://arxiv.org/abs/2611.35783)
 - [arXiv:2612.09034 (arXiv:2612.09034)](https://arxiv.org/abs/2612.09034)
 - [arXiv:2612.11426 (arXiv:2612.11426)](https://arxiv.org/abs/2612.11426)
-- [Beyond Debate Collapse: Evidential Aggregation in Multi-Agent Debate under Epistemic Uncertainty (arXiv:2612.15896)](https://arxiv.org/abs/2612.15896)

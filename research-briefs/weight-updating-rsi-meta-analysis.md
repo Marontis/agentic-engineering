@@ -79,7 +79,7 @@ Across all `11` sensitivity specifications retaining all loop types (`Table 6`: 
 ## Limitations
 
 - **Freeze-1 abstract-benchmark sampling frame**: Requiring a verifiable benchmark name in the abstract narrowed `1,889` rule-filtered candidates (`510–910` estimated total eligible) down to `134` screened records (`55` included), favoring math/code benchmark papers over general instruction or alignment loops.
-- **Weight-updating scope only**: Pure inference-time harness/scaffold/skill evolution (such as `causally-ordered-layered-harness-evolution`, [`online-world-model-harness-lookahead`](../skills/online-world-model-harness-lookahead/SKILL.md), and `task-conditioned-model-harness-weaving`) was excluded, and compute-matched control arm values from the `9–10` studies reporting them were not meta-analytically contrasted in Freeze 1.
+- **Weight-updating scope only**: Pure inference-time harness/scaffold/skill evolution (such as `causally-ordered-layered-harness-evolution`, `online-world-model-harness-lookahead`, and `task-conditioned-model-harness-weaving`) was excluded, and compute-matched control arm values from the `9–10` studies reporting them were not meta-analytically contrasted in Freeze 1.
 
 ---
 

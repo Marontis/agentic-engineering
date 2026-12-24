@@ -237,6 +237,7 @@ When orchestrating iterative diagnostic or root-cause analysis (`RCA`) workflows
 
 ## Related Skills
 
+- [`deontic-receipt-discharged-tool-authorization`](../skills/deontic-receipt-discharged-tool-authorization/SKILL.md) — Mediate every proposed agent tool call outside the LLM through a load-time-compiled deontic policy engine (`Permissions`, `Prohibitions`, `Obligations`, `Dispensations`) that separates cryptographic credential verification from policy-named issuer authority, consumes operation-digest approvals atomically before dispatch, and discharges follow-on obligations strictly via third-party signed receipts.
 - [`cross-interception-governance-differential-testing`](../skills/cross-interception-governance-differential-testing/SKILL.md) — Differentially test multi-point AI agent governance layers (SDK wrappers, MCP gateways, HTTP egress proxies, and coding-agent pre-tool hooks) against a single Policy Decision Point using wire-tapped request witnesses, reason-coded expressibility auditing, boundary value grids, and dual-engine + shared-helper mutation testing.
 - [`google-adk`](../skills/google-adk/SKILL.md) — Design, orchestrate, secure, federate, and evaluate production multi-agent systems with Google Agent Development Kit (ADK 2).
 - [`verified-policy-action-governance`](../skills/verified-policy-action-governance/SKILL.md) — Authorize every LLM-proposed tool call deterministically against a policy bundle that was generated offline and checked with an SMT solver.
@@ -252,7 +253,6 @@ When orchestrating iterative diagnostic or root-cause analysis (`RCA`) workflows
 - [`universal-tool-defense`](../skills/universal-tool-defense/SKILL.md) — Multi-layered defense framework protecting tool-integrated LLM agents against direct prompt injection, indirect prompt injection, memory poisoning, and backdoor tools.
 - [`poisoned-skill-tool-call-authorization`](../skills/poisoned-skill-tool-call-authorization/SKILL.md) — Authorize each tool call at the before-tool-call boundary when the agent follows third-party skills that may be poisoned.
 - [`prefix-preserving-context-assembly`](../skills/prefix-preserving-context-assembly/SKILL.md) — Database-inspired prompt context assembly and compaction for long-horizon agents.
-- [`shared-console-async-simulation-mcp`](../skills/shared-console-async-simulation-mcp/SKILL.md) — Connect LLM agents to live, stateful, long-running simulation, CAD/CAE, or scientific computing engines via a 7-tool Model Context Protocol (`MCP`) server pairing zero-embedding BM25/hierarchical manual discovery with step-atomic live inspection, safe cycle-boundary interruption, and bidirectional human console-history coexistence.
 
 ## Sources
 

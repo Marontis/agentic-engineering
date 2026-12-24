@@ -96,7 +96,7 @@ Run a bounded alternating co-evolution loop (`4` attacker rounds $A_1, A_3, A_5,
   - [`../../specs/self-improving-agent.spec.md`](../../specs/self-improving-agent.spec.md) — Offline skill promotion behind the frozen acceptance gate
 - **Related Skills**:
   - `bounded-context-intervention-window-guardrail` — Compact `1.6B–2B` on-device GUI guardrail training over `k = 3` screenshot windows (`MobileGrail`, `arXiv:2611.29847`)
-  - [`strategy-diverse-ipi-purple-teaming`](../strategy-diverse-ipi-purple-teaming/SKILL.md) — Offline weight-level purple-teaming with `BPDN` strategy coverage (`PIPETTE`, `arXiv:2611.24362`)
+  - `strategy-diverse-ipi-purple-teaming` — Offline weight-level purple-teaming with `BPDN` strategy coverage (`PIPETTE`, `arXiv:2611.24362`)
   - `audited-guardrail-tool-evolution` — Offline 10-CWE `AuditorAgent` verification for synthesized Python guardrail tools (`EVOLVE`, `arXiv:2611.02516`)
   - [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) — Zero-LLM schema-derived write commitment and request n-gram binding (`CapLite`, `arXiv:2611.17115`)
 - **Research Briefs**:

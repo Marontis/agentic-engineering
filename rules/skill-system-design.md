@@ -94,10 +94,11 @@ update should not discard the analysis that motivated it.
 
 Skills evolved by a stronger model can outperform skills a weaker model evolved for itself.
 
-Tension with "DON'T: Equate in-domain SLM trace distillation or exact-reward RL gains with transferable search judgment without cross-schema minimality checks" (recursive-improvement.md): deploying explicit natural-language `SKILL.md` rules evolved/adapted by stronger models transfers decision criteria to weaker executors (`arXiv:2608.27454`, `arXiv:2610.33024`), whereas fine-tuning a `4B` student directly on exact-filtered frontier action traces (`Frontier-148`, `53.1%`) underperformed clean algorithmic traces (`Alg-148`, `84.4%` mean) in-domain and still failed to transfer cross-schema stopping judgment (`Alg-2000` `47.9%` OOD vs. `100%` [`47/47`] on `Claude Haiku 4.5` with a `1`-sentence instruction; `arXiv:2611.21529`).
 Tension with "DO: Co-evolve shared-weight Improver and Solver roles via case-balanced counterfactual harness advantage rather than freezing either role" (recursive-improvement.md): when parameter-efficient RL is available (`MedicalRSI`, `arXiv:2611.26806`), co-training a single `9B` shared-weight adapter across both `Improver` and `Solver` roles beat a frozen `GPT-6.1-Sol` skill proposer by `+33.5 pp` (`85.1%` vs. `51.6%` on `MedAgentBench`) and transferred `9B`-authored workflow harnesses *upward* to lift `7` frozen `26B–284B`/frontier solvers by `+16.8` to `+32.3` points (`Claude Sonnet 5` `61% -> 85%`).
 
 **Scope:** WikiSkill benchmarks (e.g. SpreadSheet), Qwen 27B to 9B (arXiv:2608.27454); 103 skill-sensitive task-skill pairs across 7 models (`Gemma-4-E4B` to `GPT-5.6-luna`) and 3 benchmarks (SkillsBench, DocOps, Tessl) (arXiv:2610.33024).
+
+**Evidence:** Qwen-27B-evolved skills improve Qwen-9B by +26.2pp on SpreadSheet, vs. +9.3pp from self-evolved skills.
 
 > Source: arXiv:2608.27454; Evolving to Match Capabilities: Improving Harness Self-Evolution via Skill Adaptation (arXiv:2610.33024)
 
@@ -177,6 +178,19 @@ Tension with "Poll global backend quiescence to close a session or screen status
 ---
 
 ## Procedural Skill Organization & Life Cycle
+
+### DO: Consolidate skills into procedural families with frozen global priors and locally regenerated instance details
+
+On heterogeneous long-horizon tasks, single-document prompts collapse into generic platitudes, while flat per-task skill pools inflate and suffer from instance coupling. Organize skills into **procedural families**: clusters of tasks sharing an underlying solving procedure.
+
+**Scope:** `SkillGLoW` procedural-family skill consolidation splitting frozen de-instantiated global priors from ephemeral locally regenerated instance details across heterogeneous long-horizon agent benchmarks (`arXiv:2609.02217`).
+
+**Evidence**: Splitting skills into a frozen de-instantiated global prior and an ephemeral locally regenerated instance layer maintains a library **$3.6\times$ more compact** than flat pools, yields **+17.2 points** across diverse benchmarks, and improves unseen task resolution by +10.0%. Enforce execution-gated commit boundaries before admitting candidate prior updates.
+
+
+> Source: SkillGLoW: Procedural-Family Skill Consolidation (arXiv:2609.02217)
+
+---
 
 ### DO: Speculate multi-step action skeletons in isolated sandboxes to reduce sequential turn latency
 
@@ -334,7 +348,6 @@ Tension with "DO: Decouple semantic action commitment from interface-specific to
 Do not assume that scaling model parameters improves resilience to MCP tool faults, or configure unconstrained retry/replanning loops when the vast majority of real-world MCP faults are permanent or silent content corruptions.
 
 Tension with "DON'T: Trigger online detour cues on single errors or two-step repeats, replace concise reminders with auxiliary-LLM spotters, or equate detour cessation with bug-fix resolution" (this file): permanent external `MCP` server faults (`91.3%` permanent in `arXiv:2610.32555`) and infeasible `Unreachable Goals` (`0.0%` pass at `>= 4` calls in `arXiv:2611.07689`) require hard `<= 2`-retry fast-fail circuit breakers, whereas inside mutable repository debugging (`SWE-agent`, `arXiv:2611.19275`), single command failures and `2`-step repeats reflect normal test reproduction or autonomous self-recovery (`100%` [`3/3`] baseline `2`-step escape), so online error cues must wait for repeated identical error signatures without intervening state edits (`Failure Inertia`).
-Tension with "DO: Require session-stateful deterministic commit oracles and typed fault objects on formalizable tool chains, and avoid LLM-judge commit retries" (this file): cap retries at `<= 2` with immediate circuit breaking for permanent transport/server outages (`91.3%` permanent `OP4–OP6` faults in `arXiv:2610.32555`) and `Unreachable Goals` (`arXiv:2611.07689`), whereas when a live tool or coding step emits schema-valid (`200 OK`) outputs with **recoverable semantic faults** on a task equipped with a deterministic execution oracle (`arXiv:2612.16953`), allow `<= 3` `SessionID`-bound typed `ERROR_OBJECT` retries behind a pre-commit execution oracle (`0.000` `FCR` vs. `0.615` schema-only `FCR` at $\varepsilon = 0.2$).
 
 **Scope:** 13,824 injectable MCP faults mined from 57,240 threads across 1,774 open-source MCP repositories, and a 1,350-cell factorial experiment across `gpt-oss-20B` and `gpt-oss-120B` on `MCP-Bench`, `OpenAI Agents SDK`, and `LangChain` (arXiv:2610.32555).
 
@@ -342,25 +355,11 @@ Tension with "DO: Require session-stateful deterministic commit oracles and type
 
 ---
 
-### DO: Require session-stateful deterministic commit oracles and typed fault objects on formalizable tool chains, and avoid LLM-judge commit retries
-
-In multi-step tool or service pipelines where syntactically valid `200 OK` JSON responses can carry silent semantic corruptions or constraint-violating plans, do not treat stateless request–response schema validation (`MCP`) as a state-commitment boundary, and never wire an LLM-as-judge into a pre-commit retry gate:.
-
-1. **Separate candidate generation from `COMMITTED` / `ABORTED` state transitions behind an independent deterministic execution oracle**: Bind multi-turn negotiation and bounded recovery (`<= 3` execution retries, `<= 3` negotiation rounds) to an explicit `SessionID`, return structured semantic diagnostics (`ERROR_OBJECT`: `error_code`, `failed_constraint`, `severity`, `recoverable`, `context`) rather than unstructured error strings inside `200 OK` payloads, and require an independent deterministic oracle (unit/SQL execution equivalence, SMT/hard-constraint assertions, or field invariants) to verify `END_TASK` outputs *before* writing `COMMITTED` to shared state—transitioning exhausted retries terminally to `ABORTED` so downstream steps never execute over corrupted upstream state.
-2. **Restrict retry-until-commit protocol gates strictly to deterministic oracles**: On open-ended or non-formalizable tasks lacking a machine-checkable postcondition, do **not** substitute an LLM-as-judge inside the commit retry loop (which degrades false-commitment rate to `0.333`—worse than single-shot `MCP` on that slice—while inflating token cost `23–32x`).
-
-Tension with "DO: Enforce fast-fail circuit breakers, output schema validation, and grounded-fulfillment gates for MCP tool faults" (this file): permanent transport/server outages (`91.3%` permanent `OP4–OP6` faults in `arXiv:2610.32555`) and infeasible `Unreachable Goals` (`0.0%` pass at `>= 4` calls in `arXiv:2611.07689`) require hard `<= 2`-retry fast-fail circuit breakers, whereas **recoverable semantic/logical output faults on formalizable tasks** (`arXiv:2612.16953`, where schema-only checks still pass **`0.615` `FCR`** at $\varepsilon = 0.2$) benefit from `<= 3` session-stateful `ERROR_OBJECT` retries behind an independent deterministic execution oracle (`0.000` `FCR`, `0.600 -> 0.900` `Haiku` `TCR`, net compute savings at `K >= 5` [$\varepsilon = 0.4$] / `K >= 2` [$\varepsilon = 0.8$]) before transitioning terminally to `ABORTED`.
-
-**Scope:** Controlled `Agent Contract Protocol` (`ACP`) vs. stateless `MCP` evaluation (`temperature = 0.3`, `max_tokens = 2,048`, `<= 3` retries, at most `1` semantic corruption event per session) across `gpt-4o-mini`, `claude-haiku-4-5`, and `gemini-2.5-flash` (plus `GPT-4o` in `Fig. 1`) on `InterCode-Spider` (`20` tasks $\times$ `6` trials $\times$ `4` noise levels = `480` trials/model; `960` chained `2`- and `3`-step SQL trials), `APPS` (`40` problems), preliminary `SWE-bench Verified` ($n = 3$, $\varepsilon = 0.0$), `TravelPlanner` (`180` trials, `8` hard rules), `4`-step chained codegen (`10` trials/cell), and an `11`-scenario synthetic noise sweep (`550` trials/protocol across $\varepsilon \in \{0.0..0.8\}$ + `35` validation trials at $\varepsilon = 1.0$) (`arXiv:2612.16953`).
-
-> Source: Reliability Must Be A Protocol-Level Requirement of the Agentic Web (arXiv:2612.16953)
-
----
-
 ## Related Skills
 
 - [`hash-pinned-load-time-skill-vetting`](../skills/hash-pinned-load-time-skill-vetting/SKILL.md) — Vet third-party agent skill bundles synchronously at the pre-tool load boundary (`skill.load` / `tool.pre_call` NLIP Type-3 hook) by enforcing structural bundle hygiene, pinning verdicts to `(content_hash, engine_fingerprint)` cache keys, verifying LLM-scanner analyzer completion fail-closed, separating malicious-intent verdicts from vulnerability warnings, and handing only verified bytes (or post-load re-hash aborts) to the host harness alongside runtime action monitoring.
 - [`role-calibrated-correction-skill-distillation`](../skills/role-calibrated-correction-skill-distillation/SKILL.md) — Distill stepwise tool-verified self-correction trajectories into reusable solver-facing text skills without ground-truth labels by halting verification at the first failed claim, enforcing itemwise solver-role calibration both before and after skill-library aggregation, and keeping the runtime verifier unconditioned on the evolved skill library.
+- [`failure-driven-mcp-tool-evolution`](../skills/failure-driven-mcp-tool-evolution/SKILL.md) — Harden and evolve production data and observability MCP servers post-deployment by splitting agent-facing correlation IDs from developer-facing failure-stage telemetry, cataloging recurring failures across four root-cause buckets, embedding anti-pattern consequence annotations and schema-discovery tools without silent filter injection, replacing synchronous timeouts with durable async query handles, and routing bulk mechanical sweeps to REST scripts.
 - [`skeptical-mcp-state-parameter-override`](../skills/skeptical-mcp-state-parameter-override/SKILL.md) — Harden Model Context Protocol (MCP) tool boundaries against LLM parameter omission, placeholder fabrication, silent wrong-backend default routing, and history-induced zero-tool outcome fabrication by stripping and injecting session identity server-side, overriding routing parameters from authoritative session state after lookup-key ownership checks, withholding multi-turn chat history on tool-grounded turns, scrubbing sensitive metadata before LLM ingestion, and stamping outcome-tiered trust labels with deterministic templates.
 - [`behavioral-rubric-guided-harness-evolution`](../skills/behavioral-rubric-guided-harness-evolution/SKILL.md) — Decouple trajectory failure diagnosis from concrete harness edits by synthesizing implementation-agnostic behavioral rubrics (`desired behavior`, `applicable context`, `boundary constraints`, `evidence refs`), retrieving linked historical evidence and realizations from a three-tier provenance memory to guide parallel structural and guidance candidates, and screening rubrics by target applicability before cross-environment transfer (`RHE`).
 - [`complementary-wake-sleep-harness-self-improvement`](../skills/complementary-wake-sleep-harness-self-improvement/SKILL.md) — Evolve frozen-model agent harnesses across streaming task batches without localized forgetting by separating fast wake-stage paired-flip admission of scoped on-demand skills and `+8 pp`-gated code edits from periodic and end-of-run slow sleep-stage ablation replay, regression narrowing, and re-evaluation-noise-gated promotion into the always-on core (`CLS-RSI`).
@@ -368,13 +367,12 @@ Tension with "DO: Enforce fast-fail circuit breakers, output schema validation, 
 - [`observation-dependency-step-fusion`](../skills/observation-dependency-step-fusion/SKILL.md) — Reduce multi-step tool-use reasoning rounds and inference cost in `CodeAct` and programmatic tool agents by fusing all observation-resolved operations plus prerequisite lookups for deferred observation-dependent operations into each execution block, while selectively printing only values the next reasoning turn must inspect (`ODFuse`).
 - [`port-contract-manifest-orchestration`](../skills/port-contract-manifest-orchestration/SKILL.md) — Orchestrate multi-stage, multi-agent asset and document pipelines in plain Markdown without imperative glue code by pairing topology-decoupled file/parameter port signatures with symbolic wave data-flow auditing, per-worker CWD sandboxing, zero-LLM MCP lifecycle manifests, and session-resumed surgical edits.
 - [`capability-aware-skill-selection`](../skills/capability-aware-skill-selection/SKILL.md) — How to select which skills to load into an LLM agent's bounded context window.
-- [`counterpart-aware-coevolution-trajectory-allocation`](../skills/counterpart-aware-coevolution-trajectory-allocation/SKILL.md) — Allocate candidate tasks and failure trajectories separately to model weight updates and harness source evolvers across long-horizon alternating co-evolution by combining null-corrected counterpart behavioral displacement (success plus reliability-weighted execution cost) with post-execution failure attribution scaled by observed intervention feedback.
+- [`trace-diagnosed-gated-harness-building`](../skills/trace-diagnosed-gated-harness-building/SKILL.md) — Automatically build and adapt a model-specific agent harness (instructions, custom CLI/function tools, memory notes, sub-agent delegation edges, and runtime loop/restart controls) for a frozen LLM from multi-attempt execution traces using contrastive failure diagnosis, fix-symbol decontamination, container tool smoke checks, and two-stage screen-then-confirm paired permutation gating.
+- [`cross-level-multi-agent-harness-optimization`](../skills/cross-level-multi-agent-harness-optimization/SKILL.md) — Optimize multi-agent execution harnesses across Node (local execution), Edge (inter-agent requests and handoffs), and Graph (team planning, conflict resolution, and stopping) hooks while holding models, roles, and topology fixed, using backward information-gap root-cause consolidation and a three-stage syntax/effectiveness/robustness filtering cascade (`MASH`, arXiv:2611.38998).
 - [`cross-fitted-double-checked-rsi-acceptance`](../skills/cross-fitted-double-checked-rsi-acceptance/SKILL.md) — Eliminate Winner's Curse confirmation bias and cut confirmation MSE by `28%–51%` at zero extra validation executions when selecting among K candidate scaffold edits by partitioning each validation batch into two disjoint halves, selecting per-half paired-gain winners, and gating on swapped out-of-fold confirmation scores via `Consensus` or sign-checked `Argmax` (`Double-Checked Acceptance`).
 - [`skill-evolution-defense`](../skills/skill-evolution-defense/SKILL.md) — How to harden autonomous skill generation and evolution loops against adversarial injection.
 - [`skill-design-methodology`](../skills/skill-design-methodology/SKILL.md) — How to design agent skills that transfer reliably across tasks.
 - [`tool-implementation-grounded-skill-revision`](../skills/tool-implementation-grounded-skill-revision/SKILL.md) — - Revise existing agent skill guidance without task-specific verifiers by extracting AST-indexed operational contracts from bundled tool implementations, aligning them against unlabeled execution traces, and applying bounded read-only substring patches.
-- [`decoupled-interface-action-repair`](../skills/decoupled-interface-action-repair/SKILL.md) — Decouple an agent's semantic action commitment (which operation and typed arguments are intended) from its interface-specific realization (MCP JSON schema vs CLI command/flags), preserve validated semantic commitments when a tool call fails surface decoding or validation, and run targeted local realization repair instead of re-invoking full trajectory replanning.
-- [`hybrid-sandbox-skill-intent-audit`](../skills/hybrid-sandbox-skill-intent-audit/SKILL.md) — Audit third-party or candidate Markdown agent skills (`SKILL.md` bundles) before admission by combining severity-curated static pattern extraction, safety-constrained dry-run sandbox execution with provenance-weighted evidence multipliers, and bounded retrieval-augmented multi-agent adjudication emitting line-cited SARIF reports.
 
 ## Sources
 
@@ -384,6 +382,7 @@ Tension with "DO: Enforce fast-fail circuit breakers, output schema validation, 
 - [WikiSkill (arXiv:2608.27454)](https://arxiv.org/abs/2608.27454)
 - [EvoSkill Injection (arXiv:2608.30429)](https://arxiv.org/abs/2608.30429)
 - [ExecRetrieval: Measuring the Functional-Correctness Gap in Code-Embedding Retrieval (arXiv:2609.01865)](https://arxiv.org/abs/2609.01865)
+- [SkillGLoW: Procedural-Family Skill Consolidation (arXiv:2609.02217)](https://arxiv.org/abs/2609.02217)
 - [Speculative Macro Commit for Faster Tool-Using Agents (arXiv:2609.03236)](https://arxiv.org/abs/2609.03236)
 - [arXiv:2609.08175 (arXiv:2609.08175)](https://arxiv.org/abs/2609.08175)
 - [RobustSGPO (arXiv:2609.09646)](https://arxiv.org/abs/2609.09646)
@@ -416,7 +415,6 @@ Tension with "DO: Enforce fast-fail circuit breakers, output schema validation, 
 - [Beyond Plain MCP: Do Decision Models and Code Mode Make Tool Use Cheaper and Faster? (arXiv:2611.19123)](https://arxiv.org/abs/2611.19123)
 - [Beyond Clumsy Agentic Tool Calling: How Cueing and Spotting Make the Difference (arXiv:2611.19275)](https://arxiv.org/abs/2611.19275)
 - [Do Rule-Based Tools Help LLMs Translate Endangered Uralic Languages in the Prompt or over MCP? (arXiv:2611.19439)](https://arxiv.org/abs/2611.19439)
-- [Procedure without Judgment: What Small Language Models Learn under an Exact Verifier (arXiv:2611.21529)](https://arxiv.org/abs/2611.21529)
 - [arXiv:2611.22299 (arXiv:2611.22299)](https://arxiv.org/abs/2611.22299)
 - [MedicalRSI: Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution (arXiv:2611.26806)](https://arxiv.org/abs/2611.26806)
 - [Self-Evolving Beyond Human-Crafted Experience for EDA Scripting (arXiv:2611.26912)](https://arxiv.org/abs/2611.26912)
@@ -424,4 +422,3 @@ Tension with "DO: Enforce fast-fail circuit breakers, output schema validation, 
 - [arXiv:2611.41288 (arXiv:2611.41288)](https://arxiv.org/abs/2611.41288)
 - [Sentinel: Vetting Agent Skills at the NLIP Tool Boundary (arXiv:2612.09027)](https://arxiv.org/abs/2612.09027)
 - [arXiv:2612.14864 (arXiv:2612.14864)](https://arxiv.org/abs/2612.14864)
-- [Reliability Must Be A Protocol-Level Requirement of the Agentic Web (arXiv:2612.16953)](https://arxiv.org/abs/2612.16953)

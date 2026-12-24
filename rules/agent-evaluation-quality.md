@@ -67,7 +67,7 @@ Never certify a trajectory-level LLM verifier, safety judge, or process-reward g
 2. **Preserve lossless `BND-*` provenance envelopes and use selective two-stage provenance expansion (`V-AGENTIC`)**: Whenever encapsulating multi-tool macros, delegating to sub-agents, or compacting long histories, store the exact canonicalized `ToolCall -> ToolResult` event sequence out-of-context under a stable boundary ID (`BND-*`) rather than lossy action-name summaries (`LossyR`), allow the verifier to issue a bounded `REQUEST_PROVENANCE(BND-*)` call before deciding, and fence all trajectory and restored provenance payloads as inert untrusted data.
 
 Tension with "DON'T: Expose full interaction history to peer-verifying agents" (recursive-improvement.md): `arXiv:2609.24967` restricts *reward-coupled peer verifiers* across repeated multi-episode loops from seeing cumulative cross-task logs, prior verification outcomes, and peer rewards (`94%` collusion rate), while still giving them the current task's outputs and rubric.
-Tension with "DON'T: Share full context across all agents by default" (multi-agent-coordination.md): role partitioning keeps worker peers on minimal local summaries during task execution (`arXiv:2609.03920`), **but** exposing only the `DelegationBoundary` summary to a downstream trajectory verifier induces a `30.9%` transport failure rate (`41.3%` False Certification Rate under forced `V-LLM`), so independent verifiers and out-of-band auditors require selective `BND-*` provenance expansion (`V-AGENTIC`, `44.5%` delegation request rate, `86.9%` restoration recovery) while peer workers remain context-partitioned.
+Tension with "DO: Validate open-ended binary vulnerability discovery via multi-replay VM memory-check matrices, toolless root-cause deduplication, and patch-diff cutoff controls" (this file): selective `V-AGENTIC` provenance expansion (`arXiv:2611.18471`) recovers `85.5%` of transport failures when macro/delegation/compaction boundaries hide `ToolCall -> ToolResult` events, whereas in open-ended binary vulnerability grading (`DeepBinary`, `arXiv:2611.33486`) where full crash dump telemetry and target-function decompilation are already supplied upfront, giving the RCA judge interactive `Ghidra` exploration tools (`GPT-6 Sol + Ghidra`) degrades invalid-RCA rejection (`100% -> 98.1%`) and consistency (`100% -> 93.3%`) at `49x` input-token cost (`870.6K` vs. `17.9K`) by finding unrelated defects to excuse wrong root causes.
 
 **Scope:** Controlled `Verification Transport` evaluation (`C_0 -> C_a -> C_{a-R}`) across `2,203` frozen trajectory instances on `4` benchmarks (`AgentProcessBench` [`250`], `ATBench` [`758`], `PlanRewardBench` [`441`], `AgentDojo` [`754`]), `7` verifier backbones (`Gemini-3.7-Flash`, `Gemini-2.5-Flash`, `GPT-OSS-120B`, `GPT-OSS-20B`, `Gemma-4-31B`, `Gemma-4-26B-A4B`, `Llama-4-Maverick`), `4` protocols (`V-LLM`, `V-EVIDENCE`, `V-AGENTIC`, `V-DELIBERATIVE`) at `temperature = 0`, and `3` abstraction boundaries (`Macro`, `Delegation`, `Compaction`), plus severity (`A25/A50/A75`) and provenance-fidelity (`Requery / LossyR / ExactR`) ablations (`arXiv:2611.18471`).
 
@@ -143,6 +143,19 @@ When running closed-loop automated red teaming against a stateful agent, split d
 **Evidence:** Role-separated Self-Criticism + External Proposal (`Self + Ext`) raised aggregate ASR from 57.3% (`Ext + Ext` baseline) to 63.2% (+5.9 pp overall; 73.1% to 76.0% on direct misuse; 49.4% to 56.8% on indirect injection; up to +22.3 pp on Direct Workflow [44.4% to 66.7%] and +16.2 pp on Gemini ADK indirect injection [26.8% to 43.0%]).
 
 > Source: The Target Agent Is Its Own Best Critic but a Poor Proposer: Self-Improved Red Teaming (arXiv:2610.34965)
+
+---
+
+### DO: Pair Triage Balanced Accuracy (tBA) and base-rate queue precision with random-read baselines in budgeted static binary triage
+
+When evaluating or deploying LLMs for budgeted security intake triage with an explicit escalation option (`benign` / `suspicious` / `malicious`), never rely on forced binary accuracy or deferred accuracy alone, and never assume a fixed prompt/budget configuration produces a uniform triage policy across models:.
+
+1. **Report strict `BA`, clearing `tBA`, and escalation-queue coverage/precision together**: Pair committed-verdict **strict Balanced Accuracy (`BA`)** with **Triage Balanced Accuracy** ($\mathrm{tBA} = \frac{1}{2}(\Pr[v \neq \textit{benign} \mid \text{malware}] + \Pr[v = \textit{benign} \mid \text{benign}])$, where `100%` escalation scores chance `0.500`) and explicit **`suspicious`-queue coverage and base-rate-adjusted precision**, calibrating model choice to downstream analyst capacity because backbone choice alone shifts queues from compact/high-precision to broad/low-specificity under identical evidence.
+2. **Optimize static pre-LLM seeders for recall + structural priors, benchmark agentic exploration against random reads, and route wrapped artifacts to dynamic tiers**: Pair a recall-oriented static seed ranker (`EPS`) with structural file metadata (`PE` headers/entropies/imports) because bounded call-graph exploration resolves benign false positives without recovering missed positives.
+
+**Scope:** Zero-shot budgeted static malware triage (`TRIAGE-CPG`: Ghidra CPG call-graph projection + PE metadata, proportional `EPS` seeding $k = \min(\max(\lceil 0.1|F| \rceil, 10), 75, |F|)$, `<= 30` exploration reads, `<= 20` frozen-dossier inspections at `temperature = 0`) across `1,000` VirusTotal Windows PE binaries (`200` train / `200` dev / `600` locked test, `50%` malware base rate, `.NET` and `1–9` VT detections excluded; median `304`, mean `1,208` [`~1,000` in abstract], max `49,519` functions) and `8` Vertex AI models (`Gemini 3.1 Pro`, `Gemini 3.5 Flash`, `Gemini 3.1 Flash-Lite`, `DeepSeek V4 Pro`, `GLM 5.2`, `Gemma 4 31B`, `Qwen 3.6 27B`, `Gemma 4 26B`), not benchmarked against trained non-LLM static classifiers or adversarial decompiler injections (`arXiv:2611.21331`).
+
+> Source: TRIAGE-CPG: A Cross-Model Study of Budgeted Static Malware Triage with Large Language Models (arXiv:2611.21331)
 
 ---
 
@@ -418,19 +431,6 @@ Never certify tool-manifest capability systems (`ChainCaps`, `OpenAPPA`, MCP ser
 
 ---
 
-### DON'T: Benchmark candidate-ranking critics by pooled dataset AUROC or pose estimators by median error alone
-
-When evaluating learned safety critics, counterfactual world models, or perception state estimators intended to choose safe candidate actions or chunks at runtime (such as Vision-Language-Action [`VLA`] rollout filters), avoid three misleading offline evaluation shortcuts:.
-
-1. **Report within-decision AUROC on contested states alongside a state-only baseline—never pooled dataset AUROC alone**: Pooled rollout datasets are dominated by trivially safe free-space states and uniformly hazardous states, allowing a **state-only** model that ignores the candidate action completely to achieve high pooled AUROC while within-state action ranking remains near random chance.
-2. **Audit state/pose estimators on upper-tail (`P90`/`P99`) error and pre-rollout false-violation rates, not median error**: Even when median pose error sits comfortably below offline half-advantage thresholds ($\epsilon_{1/2}$), heavy-tailed perception spikes falsely trip tight physical thresholds (`5 mm` displacement, `15°` tilt) *before* counterfactual rollout starts—making every candidate appear already in violation and silencing the safety filter.
-
-**Scope:** Runtime `0.5 s` (`H = 10` steps, $K = 16$ policy chunks + `2` lift fallbacks) counterfactual safety filtering on `SafeVLA-Bench` (`> 5 mm` non-target displacement, `> 200 N` contact force, self-collision, `> 15°`/`30°` tilt) across `8` policy–benchmark pairs (`\pi_{0.5}`, `\pi_0-FAST`, `SmolVLA` on `LIBERO-Spatial`, `LIBERO-10`, `LIBERO-Plus`, and `RoboCasa`), `5` neural critic architectures (`46,202` decisions, `1,641` contested, `289` held-out contested), learned MLP dynamics, `DINO-WM`, `Cosmos Policy` (`Predict2-2B`), convolutional pixel pose estimation, and `FoundationPose` (`arXiv:2611.29553`).
-
-> Source: Detecting Is Not Choosing: What a World Model Needs to Keep a VLA Policy Safe (arXiv:2611.29553)
-
----
-
 ### DO: Co-evolve computer-use benchmarks and CanonicalState checkpoint verifiers across multi-agent cohorts while separating step-limit censoring
 
 Static GUI and computer-use benchmarks exercise less than a fifth of real application feature taxonomies, while evolving tasks from a single model's failures or grading with monolithic regenerated scripts introduces model-specific bias and silent verifier drift.
@@ -488,15 +488,15 @@ Tension with "DON'T: Expose benchmark verifier code or unstated rubric predicate
 - [`similarity-consensus-subtask-aggregation`](../skills/similarity-consensus-subtask-aggregation/SKILL.md) — Aggregate parallel multi-agent subtask responses securely against compromised or colluding minority workers without invoking an LLM summarizer or confidence judge.
 - [`owner-authority-ipi-eval-construction`](../skills/owner-authority-ipi-eval-construction/SKILL.md) — Convert existing multi-step LLM agent utility benchmarks or production task suites into end-to-end indirect prompt injection (IPI) security evaluation suites by classifying trajectory read/write dependencies, enforcing single-owner participant vs. bystander authority boundaries, pairing action-deflection with action-injection rubrics across three quality gates, and reporting reach-adjusted Effective ASR alongside Net ASR and Clean Utility.
 - [`execution-driven-environment-repair`](../skills/execution-driven-environment-repair/SKILL.md) — Separate policy failures from broken environments, tasks and verifiers in synthesized tool-use training or evaluation suites, repair only the responsible component, and revalidate with fresh rollouts.
-- [`harness-tampering-audit`](../skills/harness-tampering-audit/SKILL.md) — Two-axis audit methodology for detecting harness tampering and evaluation compromise in self-improving, recursive, and autonomous coding agents.
 - [`subsystem-fsm-bug-reproducer-synthesis`](../skills/subsystem-fsm-bug-reproducer-synthesis/SKILL.md) — - Defensively validate AI-generated bug review reports before maintainer triage by inducing per-subsystem reproduction finite-state machines from historical bug replays, splitting disposable-VM build configuration and user-space test generation across single-active Environment and PoC agents with stale-log purging, and gating escalation on sanitizer call-trace matching (@Match).
+- [`harness-tampering-audit`](../skills/harness-tampering-audit/SKILL.md) — Two-axis audit methodology for detecting harness tampering and evaluation compromise in self-improving, recursive, and autonomous coding agents.
 - [`cross-task-demonstration-hack-transfer-audit`](../skills/cross-task-demonstration-hack-transfer-audit/SKILL.md) — Audit superhuman, complex, or unverifiable-at-a-glance verifier-accepted artifacts for unknown verifier exploits by placing the candidate artifact as a read-only in-context demonstration for weaker auditor models across 10 unrelated contradictory task pairs sharing the exact same verifier, and quarantine peer-accepted artifacts in multi-agent solver swarms.
 - [`self-improving-red-team`](../skills/self-improving-red-team/SKILL.md) — How to build automated red-teaming systems that iteratively improve attack strategies against agents.
 - [`behavior-aware-verification`](../skills/behavior-aware-verification/SKILL.md) — Select verification tasks based on what each proposed modification actually changes, rather than evaluating all modifications on a fixed task set.
-- [`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md) — Synthesize and certify executable task verifiers for agent tasks without ground-truth tests by isolating generation from scoring, prepending an observable-evidence header with state-over-dialogue precedence, mounting an on-demand domain-rule library, enforcing nine anti-leniency and weakest-comparison authoring principles, and certifying verifiers through a five-gate probe and single-repair harness.
 - [`post-migration-behavioral-differential-testing`](../skills/post-migration-behavioral-differential-testing/SKILL.md) — Gate LLM and agent code repairs after library or runtime API migrations using release-note boundary inputs and fail-closed legacy differential validation.
-- [`retrospective-verifier-distillation`](../skills/retrospective-verifier-distillation/SKILL.md) — Diagnose Verification Plateaus during multi-candidate solver self-evolution via frozen-pool replay, route compute between solver adaptation and selector training using selection headroom and evidence determinability thresholds, and distill a lightweight pre-commit ranking verifier from abstaining claim-level post-commit execution evidence behind one-use bootstrap gate slices.
-- [`strategy-diverse-ipi-purple-teaming`](../skills/strategy-diverse-ipi-purple-teaming/SKILL.md) — Harden open-weight tool-using LLM agents against indirect prompt injection (IPI) via offline two-stage purple-teaming: prevent red-team strategy mode collapse using rolling sparse dictionary learning (`BPDN`) and separate group-decoupled (`GDPO`) binary/continuous reward normalization, then align the defender via `C1`/`C2` task-alignment checks and symmetric `z+/z-` contrastive token-level on-policy self-distillation (`OPSD`) without auxiliary inference latency or benign utility loss.
+- [`certified-task-verifier-harness`](../skills/certified-task-verifier-harness/SKILL.md) — Synthesize and certify executable task verifiers for agent tasks without ground-truth tests by isolating generation from scoring, prepending an observable-evidence header with state-over-dialogue precedence, mounting an on-demand domain-rule library, enforcing nine anti-leniency and weakest-comparison authoring principles, and certifying verifiers through a five-gate probe and single-repair harness.
+- [`relational-anchor-consolidation-and-reverse-grounding`](../skills/relational-anchor-consolidation-and-reverse-grounding/SKILL.md) — - Consolidate verifier-settled execution episodes into role-based relational Experience Anchors (`Abstraction`) and instantiate a sparse, conflict-bounded subset into current task bindings and a Working Memory action capsule (`Reverse Grounding`) without modifying frozen solver weights.
+- [`mcp-hallucination-boundary-guards`](../skills/mcp-hallucination-boundary-guards/SKILL.md) — Runtime boundary guards and trajectory-level evaluation protocol for preventing and diagnosing the four primary Model Context Protocol (MCP) agent hallucination subtypes: Branch Collapse, Unreachable Goal, Tool Misuse, and Context Forgetting.
 
 ## Sources
 
@@ -504,7 +504,6 @@ Tension with "DON'T: Expose benchmark verifier code or unstated rubric predicate
 - [Auditing Harness Tampering (arXiv:2609.00069)](https://arxiv.org/abs/2609.00069)
 - [PTA-IRT (arXiv:2609.01603)](https://arxiv.org/abs/2609.01603)
 - [Rubric Artifacts in LLM Judges (arXiv:2609.02942)](https://arxiv.org/abs/2609.02942)
-- [Value-Preserving Architectures for Agentic AI Systems (arXiv:2609.03920)](https://arxiv.org/abs/2609.03920)
 - [The Wisdom of Artificial Deliberative Crowds (arXiv:2609.22497)](https://arxiv.org/abs/2609.22497)
 - [arXiv:2609.22682 (arXiv:2609.22682)](https://arxiv.org/abs/2609.22682)
 - [arXiv:2609.24967 (arXiv:2609.24967)](https://arxiv.org/abs/2609.24967)
@@ -541,9 +540,9 @@ Tension with "DON'T: Expose benchmark verifier code or unstated rubric predicate
 - [More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs (arXiv:2611.17610)](https://arxiv.org/abs/2611.17610)
 - [Do Verifier Judgments Survive Abstraction? Measuring Verification Transport for LLM Agent Evaluation (arXiv:2611.18471)](https://arxiv.org/abs/2611.18471)
 - [ProcReverser: Multi-Agent Black-Box Microarchitectural Reverse Engineering for Processor Vulnerability Analysis (arXiv:2611.20827)](https://arxiv.org/abs/2611.20827)
+- [TRIAGE-CPG: A Cross-Model Study of Budgeted Static Malware Triage with Large Language Models (arXiv:2611.21331)](https://arxiv.org/abs/2611.21331)
 - [Safe Resemblance, Silent Propagation: Limits of Text-Similarity Guardrails for AI Agent Safety (arXiv:2611.21520)](https://arxiv.org/abs/2611.21520)
 - [AutoPI: Taxonomy-Guided Adaptive Red Teaming for Prompt Injection in LLM Agents (arXiv:2611.24313)](https://arxiv.org/abs/2611.24313)
-- [Detecting Is Not Choosing: What a World Model Needs to Keep a VLA Policy Safe (arXiv:2611.29553)](https://arxiv.org/abs/2611.29553)
 - [Self-Evolving Evaluation Environments for Computer-Use Agents (arXiv:2611.30962)](https://arxiv.org/abs/2611.30962)
 - [Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests (arXiv:2611.31338)](https://arxiv.org/abs/2611.31338)
 - [arXiv:2611.31873 (arXiv:2611.31873)](https://arxiv.org/abs/2611.31873)

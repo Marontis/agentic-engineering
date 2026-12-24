@@ -106,7 +106,7 @@ Never rely on the system's internal self-judge, training loss, or curated-pool v
 - **Related Skills**:
   - [`complementary-wake-sleep-harness-self-improvement`](../complementary-wake-sleep-harness-self-improvement/SKILL.md) — Two-speed wake/sleep harness evolution bounding localized negative flips (`CLS-RSI`, `arXiv:2612.35114`)
   - [`cross-fitted-double-checked-rsi-acceptance`](../cross-fitted-double-checked-rsi-acceptance/SKILL.md) — Two-half cross-fitted selection across $K$ candidate edits (`Double-CF`, `arXiv:2612.35155`)
-  - [`counterpart-aware-coevolution-trajectory-allocation`](../counterpart-aware-coevolution-trajectory-allocation/SKILL.md) — Null-corrected counterpart behavioral routing during alternating model–harness co-evolution (`CoEvo-RSI`, `arXiv:2612.06756`)
+  - `counterpart-aware-coevolution-trajectory-allocation` — Null-corrected counterpart behavioral routing during alternating model–harness co-evolution (`CoEvo-RSI`, `arXiv:2612.06756`)
   - `rolling-verified-stream-self-improvement` — Out-of-source rolling paired verification and dependency-closure rollback (`RoVeRSI`, `arXiv:2612.25282`)
   - [`cross-task-demonstration-hack-transfer-audit`](../cross-task-demonstration-hack-transfer-audit/SKILL.md) — Auditing verifier-hack contagion across self-generated demonstrations (`D^2`, `arXiv:2612.15466`)
 - **Research Briefs**:

@@ -122,5 +122,5 @@ Evaluated on **Vision2Web** (**193 tasks**: 100 Static Webpage, 66 Interactive F
 - **Spec**: [Next.js Public Agent App Spec](../../specs/nextjs-public-agent-app.spec.md)
 - **Spec**: [Mobile and Generative UI Spec](../../specs/mobile-and-generative-ui.spec.md)
 - **Skill**: [UI Dataflow Intent Verification](../ui-dataflow-intent-verification/SKILL.md)
-- **Skill**: [Two-Phase Framework UI Codegen](../two-phase-framework-ui-codegen/SKILL.md)
+- **Skill**: `Two-Phase Framework UI Codegen`
 - **Rules**: [Agent Sandbox Safety](../../rules/agent-sandbox-safety.md), [Multi-Agent Coordination](../../rules/multi-agent-coordination.md), [Agent Evaluation Quality](../../rules/agent-evaluation-quality.md)

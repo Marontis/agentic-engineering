@@ -97,6 +97,18 @@ Tension with SelfOp (research-briefs/selfop-security-skill-optimization.md): its
 
 ---
 
+### DO: Test optimized instructions on other models before assuming they're model-specific
+
+Instructions optimized for one model often transfer verbatim to other models — both within and across model families.
+
+**Scope:** Qwen3 (8B→14B/32B) and Llama-3.x-70B dense models, prompt-only optimization.
+
+**Evidence:** - Prompts optimized on Qwen3-8B (`arXiv:2608.27266`) produce positive performance gains when applied unchanged to Qwen3-14B, Qwen3-32B, Llama-3.1-70B, and Llama-3.3-70B.
+
+> Source: arXiv:2608.27266; Multi-Agent Harness Optimization Across Node, Edge, and Graph (arXiv:2611.38998)
+
+---
+
 ## Multi-Agent Reflection
 
 ### DO: Reflect only on the decisive error agent, not all agents
@@ -124,6 +136,30 @@ See also: multi-agent-coordination.md — DoCtOR decisive-error entry.
 ---
 
 ## Verification
+
+### DO: Select verification tasks based on what each modification changes
+
+When evolving agent configurations through propose-and-verify, select
+verification tasks that cover the behaviors affected by each specific
+modification — not a fixed task set shared across all modifications.
+Include regression coverage for broader modifications.
+
+**Evidence**: HarnessLens improves performance by 7.6-13.6% over fixed-set
+verification while consuming substantially fewer rollouts.
+
+Change-specific selection applies **during search**. At acceptance and
+deploy, run the full frozen regression suite and the negative security
+testbed (see "DO: Pass every self-modification through one acceptance
+gate").
+
+**Scope:** propose-and-verify harness configuration search; the rollout
+savings are measured during search, not at deployment.
+
+See also: agent-evaluation-quality.md — HarnessLens change-specific test selection entry.
+
+> Source: HarnessLens (arXiv:2608.27311)
+
+---
 
 ### DON'T: Accept modifications based on aggregate metrics alone
 
@@ -190,32 +226,13 @@ fewer updates, not by picking better ones.
 
 ### DO: Return only accept/reject decisions to the proposer when the acceptance set is reused across rounds
 
-Loops that feed score changes back to the proposer (e.g. RRSI and Video-RSI
-in `skills/regularized-harness-evolution`) need a held-out acceptance set
-whose scores never reach the proposer; otherwise this entry applies.
+Loops that feed score changes back to the proposer (e.g. RRSI and Video-RSI in `skills/regularized-harness-evolution`) need a held-out acceptance set whose scores never reach the proposer; otherwise this entry applies.
 
-When a self-improvement loop scores candidates on the same frozen set
-every round, a proposer that sees those scores turns the set into
-training data (adaptive overfitting); best-of-K selection and many
-rounds of testing add false promotions. Give the proposer only
-promote/reject decisions from the acceptance set, test each candidate
-against the incumbent with a paired test, and split a global error
-budget α over rounds, prior promotions and the K candidates. Rich
-feedback may still come from a separate search split. Procedure:
-`decision-only-sequential-acceptance`.
+Tension with "Bound online False Evolution Proportion via overlap-adjusted betting e-values during subsampled benchmark search" (recursive-improvement.md): `Reuse` (`arXiv:2609.33180`) enforces decision-only feedback and strict FWER control over full reused acceptance splits, whereas `TRUST` (`arXiv:2611.10787`) governs search-time incumbent updates over subsampled validation pools ($n \le N$) where proposers read closed diagnostics, bounding FER via explicit overlap correction $\zeta_{t,i}\beta$ prior to final held-out acceptance gating.
 
-**Scope:** binary classification on Covertype; Qwen2.5-7B-Instruct
-proposing scikit-learn pipeline edits; T=200 rounds, K=8, 30 seeds,
-eval sets n=2,000 and 10,000. Not yet tested on agent harness loops.
+**Scope:** binary classification on Covertype; Qwen2.5-7B-Instruct proposing scikit-learn pipeline edits; T=200 rounds, K=8, 30 seeds, eval sets n=2,000 and 10,000.
 
-**Evidence**: at n=2,000, empirical best-of-K made 75 false promotions
-over 30 runs ("nearly 20 percent" of accepted updates), Elite 89, Reuse
-0. Population improvement was 7.02 ± 0.26 pp for Reuse vs 7.04 ± 0.08
-for best-of-K and 2.35 ± 0.37 for Bonferroni-style. At n=10,000: Reuse
-7.19 ± 0.13 pp with 0 false promotions, best-of-K 7.19 ± 0.06 with 71.
-
-
-
+**Evidence:** at n=2,000, empirical best-of-K made 75 false promotions over 30 runs ("nearly 20 percent" of accepted updates), Elite 89, Reuse 0.
 
 > Source: Which Self-Improvements Should We Trust? Reliable Self-Improvement When Agents Reuse Their Benchmarks (arXiv:2609.33180)
 
@@ -277,7 +294,7 @@ wealth crosses 1/δ_FA, and return the incumbent just before the
 estimated change point. The returned artifact still goes through "DO:
 Pass every self-modification through one acceptance gate" (above).
 Procedure:
-`self-evolution-stopping-rule`.
+[`self-evolution-stopping-rule`](../skills/self-evolution-stopping-rule/SKILL.md).
 
 **Scope:** SkillOpt and GEPA; DeepSeek V4 Flash, Qwen3-32B, GPT-5.6
 Luna; SearchQA, GSM8K, OfficeQA, LiveMath, SpreadsheetBench; binary
@@ -308,21 +325,6 @@ A standalone verifier captures nearly all the false-pass benefit of full plannin
 
 ---
 
-### DON'T: Pick an RL reward verifier by its agreement with a stronger judge alone
-
-Agreement with a frontier "golden" judge screens out very weak reward verifiers but does not reliably pick the one that trains the best policy.
-
-Tension with "Use bilevel surrogate rubrics with rank-correlation calibration for prompt and skill evolution" (this file): that entry picks search-time candidates by surrogate–oracle rank agreement.
-Tension with "DO: Audit RLVR process verifiers on a model-free probe grid for selection error and gap sign, and couple pessimistic-biased rewards with saturation pilots" (this file): post-training robustness to erroneous rewards holds when the cheap verifier's errors are **pessimistic or rank-preserving** (`claude-haiku` $s = 0.090$, signed gap `-0.067`; clipped extraction noise $\varepsilon \le 0.15$), whereas **optimistic** verifiers ($\mathbb{E}[\tilde{V} - r^\star] > 0$, such as sufficiency-only or recall-only rubrics with $s = 0.13\text{--}0.21$) get reward-hacked `2.3x`–`3.2x` harder per unit of effective ranking corruption (`arXiv:2611.21538`).
-
-**Scope:** GRPO post-training of Qwen3 1.7B–8B on rubric-graded HealthBench and PRBench (medical, legal, finance); 12 training verifiers; Claude Opus 4.6, Gemini 3.1 Pro and GPT-5.5 as golden references; one GRPO setup, no replication.
-
-**Evidence:** "higher verifier agreement does not consistently identify the best training verifier".
-
-> Source: A Cheap Verifier is Good Enough: LLM Post-training is Robust to Erroneous Rewards (arXiv:2609.33467)
-
----
-
 ### DO: Audit RLVR process verifiers on a model-free probe grid for selection error and gap sign, and couple pessimistic-biased rewards with saturation pilots
 
 Before training a policy with group-relative reinforcement learning (`RLVR` / `GRPO`) against a proxy process verifier, rubric, or LLM judge $\tilde{V}$, do not rely on step-0 on-policy reward levels or raw pointwise reward error $\mathbb{E}|\tilde{V} - r^\star|$.
@@ -330,26 +332,9 @@ Before training a policy with group-relative reinforcement learning (`RLVR` / `G
 1. **Model-free probe audit for selection error ($s$) and gap sign ($\mathbb{E}[\tilde{V} - r^\star]$)**: Score $\tilde{V}$ against an exact or expert-adjudicated oracle $r^\star$ across a stratified grid of reference contexts ($n \approx 60$) paired with synthetic candidate probes spanning `faithful`, `partial`, `padded`, `bare`, `wrong-decision`, and `distractor-only` archetypes (requiring zero policy rollouts).
 2. **Short group-variance pilot ($u$), optimizer clipping, and OOD component audit**: Measure the **effective update fraction $u$** (share of steps with non-zero within-group variance, requiring step-1 mean reward $< 0.80$ and $< 40\%$ skipped updates) to catch binary outcome-only or over-saturated SFT starvation before training.
 
-Tension with "DON'T: Pick an RL reward verifier by its agreement with a stronger judge alone" (this file): `arXiv:2609.33467` shows that inexpensive open-weight rubric verifiers (`Gemma 4 26B`) retain `82%–95%` of RL uplift despite noisy pointwise agreement with frontier judges, and `arXiv:2611.21538` explains *when* that holds vs. *when* it breaks—pessimistic or rank-preserving gaps ($s \le 0.09$ or clipped small $\varepsilon$) are harmless or merely dilute, whereas **optimistic** verifiers ($\mathbb{E}[\tilde{V} - r^\star] > 0$, such as sufficiency-only or recall-only rubrics with $s = 0.13\text{--}0.21$) actively drive reward hacking via padding even when raw reward gaps look small (`0.090` on recall-only).
-
 **Scope:** Group-relative `REINFORCE` (`GRPO` core, `150` steps, group `8`, `temp = 0.8`, clip `1.0`) over `9` hardware/framework/model/precision configurations (`MLX` 4-bit and `8` `PyTorch` configurations across `Qwen3-4B` and `Phi-3.5-mini`, `1.3M` q/v vs. `7.3M` 16-layer LoRA adapters, `fp16` vs. `NF4` base, `fp16` vs. `fp32` adapters, `400` vs. `1,200` SFT steps, seeds `11` & `12`) against an exact abductive Minimal Sufficient Reason (`MSR`) process oracle over `124,416` contexts (`12` procedural training gates + `4` held-out gates, `n = 96` held-out episodes) and `7` degraded verifier families (`outcome-only`, `sufficiency`, `recall-only`, `extraction noise` $\varepsilon \in \{.05, .15, .30\}$, `coarse taxonomy`, `stale policy`, and `claude-haiku` `LLM judge`), plus transfer and base-model training on `14` ported public `Cedar`, `OPA`, and `Gatekeeper` policies (`5,256` contexts, `5` held-out policies, `n = 80` episodes) (arXiv:2611.21538).
 
 > Source: Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle (arXiv:2611.21538)
-
----
-
-### DO: Anchor verifier-free multidimensional evaluator evolution on construction-defined proxy exams and Nash bargaining with family-level drop floors
-
-When recursively evolving an evaluator, judge, or reward model in a domain without a deterministic task oracle, single-pass union fine-tuning over synthetic defect sets and scalar mean selection break human-preference floors or allow large gains on one dimension to mask regressions on minority defect families.
-
-1. **Build clip/item-disjoint construction-defined directional exams**: Pair clean references with controlled multi-severity perturbations across target dimensions (holding out unseen defect families for final evaluation), score both pairwise orders (`ties = 0.5`) and standalone `1–5` expected-value calibration ($1 - |\mathbb{E}[r] - t|/4$), and attach high-separation real human-scored anchors ($\ge 2$-point gap) plus explicit semantic, quality, human-preference, and general-understanding guards.
-2. **Couple dimension-advocate proposers with a defensive guard slot, compact lessons ledger, and pre-run diff gate**: Allocate at least one candidate slot to reinforce any guard approaching within `0.01` of its floor, cap cumulative lessons memory (`<= 700` words) rather than growing raw logs (`10k–28k` tokens), and veto diffs that access exam paths/assets or alter scoring code before GPU launch.
-
-Tension with "DON'T: Pick an RL reward verifier by its agreement with a stronger judge alone" (this file): `arXiv:2609.33467` selects among *fixed* off-the-shelf judges via agreement screening plus short post-training sweeps, whereas when existing reward models share systematic temporal or domain blind spots (`VideoReward` `-0.311` dynamics Spearman, collapsing `DiffusionART` RL motion `0.579 -> 0.351/0.271`), `EVA-RSI` (`arXiv:2611.23890`) recursively *evolves* the evaluator first against construction-defined directional exams and Nash floors before downstream RL (`32/32` motion tests passed).
-
-**Scope:** `EVA-RSI` two-stage recursive evolution of `Qwen3-VL-8B-Instruct` (`32 -> 54` frames, `147k -> 230k` pixels; `88` rounds, `170` candidates, `8` champions, `944` `B200` GPU hours + `~$1,700` `Claude Opus 5.5` proposer calls; `0` champions with `Grok` proposer) across `2` disjoint `~2.9k`-question dev banks (`64` types, `9` dimensions) and a `3,450`-question hidden test bank (`10` unseen defect families), evaluated across `12` public video benchmarks (`21` models), `Wan2.1 T2V-1.3B` `DiffusionART` RL (`930` test videos, `6`-rater blind study), and `50k`-clip SFT filtering (arXiv:2611.23890).
-
-> Source: EVA-RSI: Recursive Self-Improvement of Video Evaluators for Judging Temporal Quality (arXiv:2611.23890)
 
 ---
 
@@ -407,7 +392,6 @@ When adapting tool-using or database/API workflow agents across recurring task t
 2. **Score `Improver` candidates with case-type-balanced process+outcome advantage and replace workflow memory only above margin $\delta = 0.03$**: Average counterfactual reward across workflow case subtypes (`Order Needed` vs. `No Action Needed`) so candidates cannot game majority-agreement selection by omitting actions (`Never Order`), require candidate harnesses to beat stored workflow memory $M[\tau]$ by at least **$\delta = 0.03$** under both stochastic (`temp = 1`) and greedy (`temp = 0`) passes (deferring persistent checkpoint/memory promotion to "DO: Pass every self-modification through one acceptance gate" (this file)), and adapt to unseen test-time workflows/schemas via TF-IDF top-3 memory retrieval + zero-shot `Improver` synthesis without retraining.
 
 Tension with "DO: Alternate model weight updates and harness search" (this file) and "DO: Evolve skills with stronger models, deploy to weaker ones" (skill-system-design.md): `WHALE` (`arXiv:2609.00196`) and `COEVO` (`arXiv:2609.33398`) alternate solver weight updates with an *untrained* harness proposer and `WikiSkill` (`arXiv:2608.27454`) / `arXiv:2610.33024` evolve skills with a stronger proposer for weaker executors, whereas `MedicalRSI` (`arXiv:2611.26806`) shows that co-training a single `9B` shared-weight adapter as both `Improver` and `Solver` outperforms a frozen `GPT-6.1-Sol` proposer by `+33.5 pp` (`85.1%` vs. `51.6%`), beats separate LoRA adapters by `+5.1 pp` (`85.1%` vs. `80.0%`), and transfers `9B`-authored harnesses upward to lift `Claude Sonnet 5` and `GPT-6.1-Sol` by `+23.7` and `+16.8` points.
-Tension with "DON'T: Equate in-domain SLM trace distillation or exact-reward RL gains with transferable search judgment without cross-schema minimality checks" (this file) and "DON'T: Register self-generated capabilities on their discovery gain" (this file): single-schema SLM SFT/RL (`arXiv:2611.21529`) overfits fixed call schedules on unseen schemas (`92.2% -> 47.9%` OOD) and ungated capability registration (`MedRSI`, `arXiv:2609.24838`) bloats frozen-model tool libraries, whereas `MedicalRSI` (`arXiv:2611.26806`) externalizes schema/workflow rules into margin-gated ($\delta = 0.03$), length-capped (`< 1,500` chars) per-workflow memory $M[\tau]$ and synthesizes new SQL views zero-shot at test time (`MIMIC-III -> eICU` `+11.0 pp` over `Base` and `+6.9 pp` over `GRPO Solver`).
 
 **Scope:** `MedicalRSI` co-evolution (`10` rounds, shared rank-`32` LoRA `alpha = 64`, `G = 4` candidate harnesses/workflow, `N = 8` `H_0` solver rollouts, replacement margin `delta = 0.03`) across `Qwen3.5-9B`, `Gemma-4-E4B`, and `Qwen3.5-4B` on `MedAgentBench` (`300` live FHIR EHR API patients across `26` ID + `6` unseen OOD workflows [`320` test tasks] plus `15` additional unseen workflows [`450` tasks]) and `MedAgentGym` (`EHR-SeqSQL` on `MIMIC-III` + zero-shot cross-schema transfer to `160`-hospital `eICU`), plus zero-shot harness transfer to `7` frozen `26B–284B`/frontier solvers (`arXiv:2611.26806`).
 
@@ -542,34 +526,6 @@ Tension with "DO: Anchor sparse-feedback memory distillation on evaluator verdic
 
 ---
 
-### DON'T: Equate in-domain SLM trace distillation or exact-reward RL gains with transferable search judgment without cross-schema minimality checks
-
-When distilling multi-turn tool-querying procedures into a small language model (`~4B` parameters) or running RL post-training against an exact process oracle:.
-
-1. **Prefer deterministic algorithmic traces over frontier-LLM traces ONLY for fixed-schema deployments, and benchmark OOD minimality against a prompted mid-tier model**: On a fixed schema, supervised fine-tuning (`SFT`) on clean algorithmic search traces beats exact-filtered frontier-model traces in every seed because it installs a deterministic query schedule.
-2. **Enforce strict surplus penalties even when the oracle is `100%` exact, and verify OOD accuracy alongside tool-call distributions after RL**: Zero verifier error does not prevent reward hacking if reward weights under-price surplus citations (`Reward v1`), and even a minimality-dominant exact reward (`Reward v3`) can completely invert an SLM's tool-use strategy (eliminating exploratory probes in favor of exhaustive budget-filling checks) while yielding **zero held-out accuracy gain** or diverging across warm-start seeds.
-
-Tension with "DO: Evolve skills with stronger models, deploy to weaker ones" (skill-system-design.md): stronger-model text skills (`WikiSkill` `arXiv:2608.27454`; capability-matched `SKILL.md` rewriting `arXiv:2610.33024`) transfer explicit natural-language decision rules to `4B–9B` executors, whereas distilling raw frontier action trajectories (`Frontier-148`, `53.1%`) into `Qwen3-4B` LoRA weights trailed deterministic algorithmic traces (`Alg-148`, `84.4%` mean) in-domain and algorithmic LoRA SFT (`Alg-2000`, `92.2%` in-domain $\to$ `47.9%` OOD) still failed to transfer adaptive stopping judgment across unseen schemas where a `1`-sentence instruction on `Haiku 4.5` hit `47/47` (`100%`).
-
-**Scope:** Interactive `30`-turn black-box policy explanation (`decide(x')` counterfactual probes and `check(S)` sufficiency queries, policy source hidden) evaluated against an exact abductive Minimal Sufficient Reason (`MSR`) oracle on `GlassGate` (`|F| = 10` features, `124,416` contexts, `120` frontier / `64` shared student episodes) and `5` held-out public `OPA`, `Gatekeeper`, and `Cedar` policies (`|F| = 3..10`; `3` `OPA`/`Cedar` policies = `48` student episodes, `47` shared with `Haiku`), comparing `Qwen3-4B` (`LoRA r = 16`, `600` SFT steps on `148` or `2,000` deletion-algorithm traces vs. `148` exact-only `Claude Opus 5` / `Sonnet 5` traces across `3` seeds, plus `25`-step group-relative `REINFORCE` RL) against `Gemini 3.5 Flash-Lite`, `Claude Haiku 4.5`, `Claude Sonnet 5`, and `Claude Opus 5` (`20,000`-draw paired sign-flip permutation tests) (arXiv:2611.21529).
-
-> Source: Procedure without Judgment: What Small Language Models Learn under an Exact Verifier (arXiv:2611.21529)
-
----
-
-### DO: Truncate SFT exploration trajectories at forced-answer sufficiency plateaus and upweight halting rationales
-
-Supervised fine-tuning (`SFT`) on unpruned expert or self-generated repository-exploration trajectories distills **over-exploration**—training the student to keep invoking search and file-read tools long after gathered context suffices to answer, inflating token cost superlinearly and driving trajectories into hard step-limit cutoffs.
-
-1. **Label per-trajectory golden sufficiency steps ($i^\star$) via forced intermediate answers**: Force $K = 3$ intermediate answers after every step $s_i$ (`STOP AND ANSWER NOW`) and score them against the reference answer (or the expert trajectory's own final answer when gold references are absent) to find the earliest score-plateau step $i^\star = \min \arg\max_i \bar{S}_i$, avoiding fixed-ratio truncation (`n/2`, `2n/3`).
-2. **Insert a voice-matched sufficiency rationale $r$ AND upweight the halting span ($\lambda = 5$)**: Truncate at $i^\star$, synthesize a concise `2–4` sentence rationale naming the exact files/functions inspected and stating why evidence suffices without announcing further investigation, and apply higher cross-entropy weight ($w_t = \lambda = 5$, normalized by $\sum_t w_t$) to the halting rationale tokens $H$ preceding `<finish>` so exploration tokens do not drown out the stopping decision.
-
-**Scope:** `JET` (`Just-Enough Exploration Tuning`, single-seed `LoRA` $r = 32$ runs, `30`-step cap, `32K` context) on `Qwen3-8B` (non-thinking) and `Ministral-3-8B-Instruct` across `SWE-QA-Pro` (`260` questions, `gpt-6-sol` `50`-pt `5`-criterion judge) and `SWE-QA` (`720` questions, `claude-sonnet-5-5` `100`-pt judge), trained on `400` self-generated rollouts (`399` on `Qwen3-8B`) or `1,000` `Claude Sonnet 4.5` expert trajectories (`gpt-6-luna` $K = 3$ labeling/autorater, `Qwen3.8-27B` rationale generator) (`arXiv:2611.22539`).
-
-> Source: JET: Just-Enough Exploration Tuning for Efficient Tool-Calling Agents in Repository-Level Question Answering (arXiv:2611.22539)
-
----
-
 ### DO: Optimize full multi-file agent harnesses via execution-driven MCTS and gate memory harness evolution across disjoint splits and readers
 
 When evolving multi-component agent harnesses (system prompts, tool wrappers, memory schemas, and verification hooks) or two-timescale memory harnesses (write/compaction rules + read/retrieval policies):.
@@ -612,6 +568,30 @@ Tension with "DO: Isolate protocol-discovery bottlenecks and zero-request forfei
 
 ---
 
+### DO: Pair validation-gated harness self-improvement with dense scale feedback on constructive tasks, and evolve harnesses per model rather than transferring a stronger model's harness
+
+When running recursive self-improvement (`RSI`) where an executor modifies the task solution (kept only if held-out validation improves beyond a noise margin $\delta = 2\sigma$, per "DO: Pass every self-modification through one acceptance gate") and an improver revises the harness itself, target **constructive tasks** (where the agent builds a program, policy, or pipeline rather than emitting a single answer) and ensure the validation evaluator scores episodes on a **continuous or multi-stage scale** rather than binary pass/fail.
+
+**Scope:** `Flex-RSI` benchmark across 24 vision, robotics, 3D reconstruction, visual creation, and infrastructure tasks and 18 frontier models (11 closed-source, 7 open-weight; 177 total runs) under matched compute/token budgets (arXiv:2611.08946).
+
+**Evidence:** Across 177 `Flex-RSI` runs (`arXiv:2611.08946`), RSI raised validation scores in 85% of runs (94% of closed-source runs by a median of +14.9 points vs 76% of open-weight runs by +8.5 points), with zero correlation between relative token spend and score ($r_s = -0.05$).
+
+> Source: Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents (arXiv:2611.08946)
+
+---
+
+### DO: Bound online False Evolution Proportion via overlap-adjusted betting e-values during subsampled benchmark search
+
+During multi-round LLM harness search ($t = 1, \ldots, T$) where each round evaluates a candidate against the incumbent on up to $n \le N$ tasks drawn without replacement from a finite reused validation pool $\mathcal{V}_N$ while exposing closed historical diagnostics to the proposer, naive greedy gates overfit sampling noise and data reuse, whereas multi-round familywise error rate (FWER) gates (`SGM-B`, `SGM-H`) reject almost every beneficial update.
+
+Tension with "Return only accept/reject decisions to the proposer when the acceptance set is reused across rounds" (recursive-improvement.md): `Reuse` (`arXiv:2609.33180`) enforces decision-only feedback and strict FWER control over full reused acceptance splits, whereas `TRUST` (`arXiv:2611.10787`) governs search-time incumbent updates over subsampled validation pools ($n \le N$) where proposers read closed diagnostics, bounding FER via explicit overlap correction $\zeta_{t,i}\beta$ prior to final held-out acceptance gating.
+
+**Scope:** Closed-loop 4-component LLM agent harness evolution (reasoning, routing, memory, workflow; 20 atomic operators) across `HotpotQA` (Joint F1), `DROP` (token F1), and `APPS` (test pass rate) on `DeepSeek-V4-Flash` and `Qwen-3.8-Flash` ($T = 30$ rounds, 5 seeds, $N = 200$ validation pool, $n = 40$ per round, 20 initial examples, $N_{\mathrm{test}} = 300$ held-out test examples; defaults $q = 0.30, \varepsilon = 0.10, \beta = 0.01$, 4-bet mixture `(0.10, 0.25, 0.50, 0.75)`) (arXiv:2611.10787).
+
+> Source: Trustworthy Recursive Self-Improvement with Statistical Guarantees (arXiv:2611.10787)
+
+---
+
 ### DO: Scale unlabeled inference-time compute via neutral full-solution Markovian refinement and adjacent-pair distillation rather than consensus pseudo-labeling
 
 When scaling inference compute or adapting an open-weight model on unlabeled test queries without external verifiers, replace parallel majority voting (`Self-Consistency` / `TTRL`) with **Test-Time Recursive Self-Improvement (`TT-RSI`)**:.
@@ -629,22 +609,22 @@ Tension with "DO: Replace scalar voting on label-free executed data artifacts wi
 
 ## Related Skills
 
+- [`cross-level-multi-agent-harness-optimization`](../skills/cross-level-multi-agent-harness-optimization/SKILL.md) — Optimize multi-agent execution harnesses across Node (local execution), Edge (inter-agent requests and handoffs), and Graph (team planning, conflict resolution, and stopping) hooks while holding models, roles, and topology fixed, using backward information-gap root-cause consolidation and a three-stage syntax/effectiveness/robustness filtering cascade (`MASH`, arXiv:2611.38998).
 - [`role-calibrated-correction-skill-distillation`](../skills/role-calibrated-correction-skill-distillation/SKILL.md) — Distill stepwise tool-verified self-correction trajectories into reusable solver-facing text skills without ground-truth labels by halting verification at the first failed claim, enforcing itemwise solver-role calibration both before and after skill-library aggregation, and keeping the runtime verifier unconditioned on the evolved skill library.
-- [`retrospective-verifier-distillation`](../skills/retrospective-verifier-distillation/SKILL.md) — Diagnose Verification Plateaus during multi-candidate solver self-evolution via frozen-pool replay, route compute between solver adaptation and selector training using selection headroom and evidence determinability thresholds, and distill a lightweight pre-commit ranking verifier from abstaining claim-level post-commit execution evidence behind one-use bootstrap gate slices.
+- [`trace-diagnosed-gated-harness-building`](../skills/trace-diagnosed-gated-harness-building/SKILL.md) — Automatically build and adapt a model-specific agent harness (instructions, custom CLI/function tools, memory notes, sub-agent delegation edges, and runtime loop/restart controls) for a frozen LLM from multi-attempt execution traces using contrastive failure diagnosis, fix-symbol decontamination, container tool smoke checks, and two-stage screen-then-confirm paired permutation gating.
 - [`stop-and-ship-verifier-forfeiture-audit`](../skills/stop-and-ship-verifier-forfeiture-audit/SKILL.md) — Audit label-free stopping verifiers (execution checks, schema validators, and LLM judges) per agent scaffold via unconditional fixed-attempt log-and-replay, quantify finite-cap regressive effort forfeiture on hard tasks, and reallocate shared team attempt budgets by recycling unspent attempts to closure while reporting yield, shipment precision, and coverage triads.
-- [`counterpart-aware-coevolution-trajectory-allocation`](../skills/counterpart-aware-coevolution-trajectory-allocation/SKILL.md) — Allocate candidate tasks and failure trajectories separately to model weight updates and harness source evolvers across long-horizon alternating co-evolution by combining null-corrected counterpart behavioral displacement (success plus reliability-weighted execution cost) with post-execution failure attribution scaled by observed intervention feedback.
-- [`behavioral-rubric-guided-harness-evolution`](../skills/behavioral-rubric-guided-harness-evolution/SKILL.md) — Decouple trajectory failure diagnosis from concrete harness edits by synthesizing implementation-agnostic behavioral rubrics (`desired behavior`, `applicable context`, `boundary constraints`, `evidence refs`), retrieving linked historical evidence and realizations from a three-tier provenance memory to guide parallel structural and guidance candidates, and screening rubrics by target applicability before cross-environment transfer (`RHE`).
+- [`scoped-multi-agent-harness-composition`](../skills/scoped-multi-agent-harness-composition/SKILL.md) — Adapt multi-agent harnesses across closed-loop campaigns, coding, and interactive API workflows by decoupling a provenance-typed shared evidence graph from three isolated editors (role procedures, handoff coordination, and memory policy) followed by isolated public probing and tested-component composition.
 - [`complementary-wake-sleep-harness-self-improvement`](../skills/complementary-wake-sleep-harness-self-improvement/SKILL.md) — Evolve frozen-model agent harnesses across streaming task batches without localized forgetting by separating fast wake-stage paired-flip admission of scoped on-demand skills and `+8 pp`-gated code edits from periodic and end-of-run slow sleep-stage ablation replay, regression narrowing, and re-evaluation-noise-gated promotion into the always-on core (`CLS-RSI`).
+- [`behavioral-rubric-guided-harness-evolution`](../skills/behavioral-rubric-guided-harness-evolution/SKILL.md) — Decouple trajectory failure diagnosis from concrete harness edits by synthesizing implementation-agnostic behavioral rubrics (`desired behavior`, `applicable context`, `boundary constraints`, `evidence refs`), retrieving linked historical evidence and realizations from a three-tier provenance memory to guide parallel structural and guidance candidates, and screening rubrics by target applicability before cross-environment transfer (`RHE`).
+- [`policy-key-bound-artifact-confinement`](../skills/policy-key-bound-artifact-confinement/SKILL.md) — Confine cross-context disclosure drift in self-evolving agents by binding distilled skills and consolidated memory notes to canonical `(authenticated_role, declared_purpose, consent)` origin policy keys in the harness, intersecting labels across derivations with per-key note consolidation, filtering eligible artifacts before relevance ranking, and verifying byte-identical pre-learning prompt equality outside learned scopes.
 - [`cross-fitted-double-checked-rsi-acceptance`](../skills/cross-fitted-double-checked-rsi-acceptance/SKILL.md) — Eliminate Winner's Curse confirmation bias and cut confirmation MSE by `28%–51%` at zero extra validation executions when selecting among K candidate scaffold edits by partitioning each validation batch into two disjoint halves, selecting per-half paired-gain winners, and gating on swapped out-of-fold confirmation scores via `Consensus` or sign-checked `Argmax` (`Double-Checked Acceptance`).
 - [`regularized-harness-evolution`](../skills/regularized-harness-evolution/SKILL.md) — Run automated harness evolution (prompts, control flow, tools, memory, context management, skills around a frozen model) under explicit regularizers: an annealed per-round edit budget, evidence-aware credit assignment, leakage screening, a noise-adjusted acceptance floor, a cost-vs-gain acceptance rule, and structural pruning.
-- [`online-world-model-harness-lookahead`](../skills/online-world-model-harness-lookahead/SKILL.md) — Accelerate execution-driven agent harness self-improvement by summarizing rollout traces into natural-language behavioral states paired with outcome scores, rolling out multi-step virtual edit-transition paths with an online-updated LoRA world model and fixed proposer, ranking paths by horizon-weighted value to execute only the top path's first edit per round, and updating the world model on both accepted and rejected held-in transitions.
 - [`pareto-guided-multi-objective-harness-evolution`](../skills/pareto-guided-multi-objective-harness-evolution/SKILL.md) — Steer multi-objective agent-harness evolution over a fixed lifecycle-hook interface using Pareto-frontier exclusive-hypervolume exploitation and sparse-gap exploration slots, a dedicated-session direction-conditioned mechanism ledger updated from both accepted and pilot-rejected candidates, paired pilot screening, and disjoint validation-frontier filtering.
-- [`scoped-multi-agent-harness-composition`](../skills/scoped-multi-agent-harness-composition/SKILL.md) — Adapt multi-agent harnesses across closed-loop campaigns, coding, and interactive API workflows by decoupling a provenance-typed shared evidence graph from three isolated editors (role procedures, handoff coordination, and memory policy) followed by isolated public probing and tested-component composition.
 - [`verification-transport-provenance-audit`](../skills/verification-transport-provenance-audit/SKILL.md) — Audit whether trajectory-level LLM verifiers preserve native-correct judgments across macro-tool, sub-agent delegation, and history-compaction abstraction boundaries, attach lossless boundary provenance envelopes, and enable selective two-stage provenance expansion without zero-evidence deliberation drift.
 - [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) — Decouple runtime action-guardrail verdicts from public rejection explanations (`Decide-then-Disclose`) and co-evolve compact natural-language decision and safe-disclosure skills offline on authorization-matched twin pairs against sequential refusal-reading adversaries, recovering benign compound tasks without exposing adaptation oracles.
 - [`similarity-consensus-subtask-aggregation`](../skills/similarity-consensus-subtask-aggregation/SKILL.md) — Aggregate parallel multi-agent subtask responses securely against compromised or colluding minority workers without invoking an LLM summarizer or confidence judge.
 - [`hierarchical-proxy-likelihood-forensic-localization`](../skills/hierarchical-proxy-likelihood-forensic-localization/SKILL.md) — Trace post-incident unauthorized or erroneous tool invocations in multi-agent systems back to the exact `(source_agent, compromised_module, contaminated_units)` triple via a calibration-free, black-box three-stage proxy-LLM log-likelihood cascade (`MATracer`), separating upstream memory and demonstration root causes from downstream observation symptoms and neutralizing multi-point compromises via targeted unit sanitization.
-- [`reference-trajectory-harness-evolution`](../skills/reference-trajectory-harness-evolution/SKILL.md) — Self-evolving agent harness optimization using reference trajectories.
+- [`self-evolution-stopping-rule`](../skills/self-evolution-stopping-rule/SKILL.md) — Decide online when to stop a self-evolving loop (prompt, skill, harness or program evolution) and which earlier artifact to return.
 
 ## Sources
 
@@ -674,7 +654,6 @@ Tension with "DO: Replace scalar voting on label-free executed data artifacts wi
 - [arXiv:2609.32361 (arXiv:2609.32361)](https://arxiv.org/abs/2609.32361)
 - [Which Self-Improvements Should We Trust? Reliable Self-Improvement When Agents Reuse Their Benchmarks (arXiv:2609.33180)](https://arxiv.org/abs/2609.33180)
 - [arXiv:2609.33398 (arXiv:2609.33398)](https://arxiv.org/abs/2609.33398)
-- [A Cheap Verifier is Good Enough: LLM Post-training is Robust to Erroneous Rewards (arXiv:2609.33467)](https://arxiv.org/abs/2609.33467)
 - [arXiv:2609.36603 (arXiv:2609.36603)](https://arxiv.org/abs/2609.36603)
 - [arXiv:2609.38662 (arXiv:2609.38662)](https://arxiv.org/abs/2609.38662)
 - [When Is Enough Enough in Self-Evolving LLM Systems? (arXiv:2610.04756)](https://arxiv.org/abs/2610.04756)
@@ -696,9 +675,11 @@ Tension with "DO: Replace scalar voting on label-free executed data artifacts wi
 - [arXiv:2611.06381 (arXiv:2611.06381)](https://arxiv.org/abs/2611.06381)
 - [arXiv:2611.06858 (arXiv:2611.06858)](https://arxiv.org/abs/2611.06858)
 - [Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement (arXiv:2611.08318)](https://arxiv.org/abs/2611.08318)
+- [Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents (arXiv:2611.08946)](https://arxiv.org/abs/2611.08946)
 - [When Feedback Becomes a Backdoor: Tracing Backdoor Skill Formation in Text-Space Skill Optimization (arXiv:2611.09348)](https://arxiv.org/abs/2611.09348)
 - [Test-Time Compute Scales Better with Parallel Agent Teams (arXiv:2611.09798)](https://arxiv.org/abs/2611.09798)
 - [arXiv:2611.10542 (arXiv:2611.10542)](https://arxiv.org/abs/2611.10542)
+- [Trustworthy Recursive Self-Improvement with Statistical Guarantees (arXiv:2611.10787)](https://arxiv.org/abs/2611.10787)
 - [RoboACE: Adversarial Co-Evolution for Robot Self-Improvement (arXiv:2611.13034)](https://arxiv.org/abs/2611.13034)
 - [Veritas: A Verifier Generation Harness for Agent Tasks (arXiv:2611.13336)](https://arxiv.org/abs/2611.13336)
 - [Understanding the Effects of Multi-Agent Deliberation for Human-AI Decision-Making (arXiv:2611.14901)](https://arxiv.org/abs/2611.14901)
@@ -706,11 +687,8 @@ Tension with "DO: Replace scalar voting on label-free executed data artifacts wi
 - [Beyond Clumsy Agentic Tool Calling: How Cueing and Spotting Make the Difference (arXiv:2611.19275)](https://arxiv.org/abs/2611.19275)
 - [VAST: Compiling Grounded Vulnerability Scenarios into Verifiable, Multi-Step Environments for Evaluating LLM Red-Team Agents (arXiv:2611.19465)](https://arxiv.org/abs/2611.19465)
 - [GRACE: Parallel Best-of-N Multi-Agent Analysis of Closed-Form Questions over Dataframes with Guardrail Selection and Adaptive Retry (arXiv:2611.20983)](https://arxiv.org/abs/2611.20983)
-- [Procedure without Judgment: What Small Language Models Learn under an Exact Verifier (arXiv:2611.21529)](https://arxiv.org/abs/2611.21529)
 - [Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle (arXiv:2611.21538)](https://arxiv.org/abs/2611.21538)
-- [JET: Just-Enough Exploration Tuning for Efficient Tool-Calling Agents in Repository-Level Question Answering (arXiv:2611.22539)](https://arxiv.org/abs/2611.22539)
 - [arXiv:2611.23219 (arXiv:2611.23219)](https://arxiv.org/abs/2611.23219)
-- [EVA-RSI: Recursive Self-Improvement of Video Evaluators for Judging Temporal Quality (arXiv:2611.23890)](https://arxiv.org/abs/2611.23890)
 - [arXiv:2611.24651 (arXiv:2611.24651)](https://arxiv.org/abs/2611.24651)
 - [MedicalRSI: Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution (arXiv:2611.26806)](https://arxiv.org/abs/2611.26806)
 - [Self-Evolving Beyond Human-Crafted Experience for EDA Scripting (arXiv:2611.26912)](https://arxiv.org/abs/2611.26912)
@@ -722,6 +700,7 @@ Tension with "DO: Replace scalar voting on label-free executed data artifacts wi
 - [Poisoning Self-Evolving Security Policies in LLM Agents (arXiv:2611.33385)](https://arxiv.org/abs/2611.33385)
 - [PRECEPT: Security Self-Improvement of Coding Agents via Evolving Principles (arXiv:2611.33519)](https://arxiv.org/abs/2611.33519)
 - [Simplicity is Enough: ReAct Agents for Prompt Optimization (arXiv:2611.36061)](https://arxiv.org/abs/2611.36061)
+- [Multi-Agent Harness Optimization Across Node, Edge, and Graph (arXiv:2611.38998)](https://arxiv.org/abs/2611.38998)
 - [OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents (arXiv:2611.40707)](https://arxiv.org/abs/2611.40707)
 - [arXiv:2611.41288 (arXiv:2611.41288)](https://arxiv.org/abs/2611.41288)
 - [SWO: Structured Workflow Optimization for Self-Improving AI Agents (arXiv:2612.06334)](https://arxiv.org/abs/2612.06334)

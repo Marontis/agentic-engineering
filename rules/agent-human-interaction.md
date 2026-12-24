@@ -265,6 +265,7 @@ erroneously verifying developer identity based solely on technical
 dialogue. Authentication must derive from external cryptographic
 tokens or environment capability leases.
 
+See also: rules/agent-sandbox-safety.md — "DON'T: Permit dialogue-driven identity authentication or self-issued credentials"
 
 > Source: Conversational False Authentication (arXiv:2609.03247)
 
@@ -314,9 +315,9 @@ Tension with "DON'T: Defer irreversible coding-agent contracts to post-generatio
 - [`universal-tool-defense`](../skills/universal-tool-defense/SKILL.md) — Multi-layered defense framework protecting tool-integrated LLM agents against direct prompt injection, indirect prompt injection, memory poisoning, and backdoor tools.
 - [`hierarchical-proxy-likelihood-forensic-localization`](../skills/hierarchical-proxy-likelihood-forensic-localization/SKILL.md) — Trace post-incident unauthorized or erroneous tool invocations in multi-agent systems back to the exact `(source_agent, compromised_module, contaminated_units)` triple via a calibration-free, black-box three-stage proxy-LLM log-likelihood cascade (`MATracer`), separating upstream memory and demonstration root causes from downstream observation symptoms and neutralizing multi-point compromises via targeted unit sanitization.
 - [`agentic-review-deploy-loop`](../skills/agentic-review-deploy-loop/SKILL.md) — Structure the downstream SDLC stages (test, review, deploy, maintain) for agentic software development.
-- [`pentest-harness-assurance`](../skills/pentest-harness-assurance/SKILL.md) — Add assurance controls to an autonomous security-testing agent harness so its output can be trusted and audited.
 - [`poisoned-skill-tool-call-authorization`](../skills/poisoned-skill-tool-call-authorization/SKILL.md) — Authorize each tool call at the before-tool-call boundary when the agent follows third-party skills that may be poisoned.
 - [`intent-driven-sdlc-planning`](../skills/intent-driven-sdlc-planning/SKILL.md) — Structure upstream planning for agentic software development as a three-artifact pipeline: intent.md → spec.md → plan.md.
+- [`pentest-harness-assurance`](../skills/pentest-harness-assurance/SKILL.md) — Add assurance controls to an autonomous security-testing agent harness so its output can be trusted and audited.
 - [`mcp-server-design`](../skills/mcp-server-design/SKILL.md) — Best practices for designing MCP servers in the era of progressive tool discovery and programmatic tool calling (code mode).
 
 ## Sources
