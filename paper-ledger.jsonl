@@ -537,9 +537,23 @@
 {"date": "2026-12-22", "id": "2612.33164", "reason": "stateless_nlp_non_agentic", "status": "rejected"}
 {"date": "2026-12-22", "id": "2612.33746", "reason": "rule_tier_cap:recursive-improvement.md", "status": "archived"}
 {"date": "2026-12-22", "id": "2612.33814", "reason": "rule_tier_cap:agent-sandbox-safety.md", "status": "archived"}
+{"date": "2026-12-24", "elite_score": 54.0, "id": "2612.33947", "reason": "llm_judge_veto:vague_mechanism(2/5)", "status": "rejected", "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?"}
 {"date": "2026-12-22", "id": "2612.34308", "reason": "rule_tier_cap:agent-evaluation-quality.md", "status": "archived"}
 {"date": "2026-12-22", "id": "2612.34776", "reason": "rule_tier_cap:recursive-improvement.md", "status": "archived"}
 {"date": "2026-12-22", "id": "2612.35112", "reason": "non_swe_rule_prune", "status": "archived"}
 {"date": "2026-12-22", "id": "2612.35217", "reason": "rule_tier_cap:agent-sandbox-safety.md", "status": "archived"}
 {"date": "2026-12-22", "id": "2612.35248", "reason": "rule_tier_cap:recursive-improvement.md", "status": "archived"}
 {"date": "2026-12-22", "id": "2612.35479", "reason": "rule_tier_cap:recursive-improvement.md", "status": "archived"}
+{"date": "2026-12-24", "elite_score": 54.0, "id": "2612.35728", "reason": "llm_judge_veto:vague_mechanism(2/5)", "status": "rejected", "title": "FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems"}
+{"date": "2026-12-24", "elite_score": 72.2, "id": "2612.36177", "reason": "rule_evidence_cited", "status": "evidence_only", "title": "Rewriting Their Own Rules: Verifier Signals and Specification Violations in Self-Improving LLM Agents"}
+{"date": "2026-12-24", "elite_score": 49.0, "id": "2612.36225", "reason": "llm_judge_veto:low_frozen_deployability(2/5)", "status": "rejected", "title": "ProcEvo: Self-Evolving Multi-Agent Orchestration via Process-Guided Attribution"}
+{"date": "2026-12-24", "elite_score": 58.5, "id": "2612.36512", "reason": "below_standalone_artifact_bar", "status": "rejected", "title": "Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents"}
+{"date": "2026-12-24", "elite_score": 71.9, "id": "2612.37607", "reason": "exceeded_top_k_cap:4", "status": "rejected", "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference"}
+{"date": "2026-12-24", "elite_score": 54.0, "id": "2612.37611", "reason": "rule_evidence_cited", "status": "evidence_only", "title": "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?"}
+{"date": "2026-12-24", "elite_score": 39.1, "id": "2612.37697", "reason": "llm_judge_veto:low_frozen_deployability(1/5)", "status": "rejected", "title": "VoxWM: A Self-Evolving Voxel World Model"}
+{"date": "2026-12-24", "elite_score": 75.0, "id": "2612.38059", "reason": "exceeded_top_k_cap:4", "status": "rejected", "title": "AgentBridged Sandbox: Multi-Agent Isolation for Secure AI Workflows"}
+{"date": "2026-12-24", "elite_score": 40.0, "id": "2612.38895", "reason": "llm_judge_veto:low_frozen_deployability(2/5)", "status": "rejected", "title": "Securing Agentic AI with OS-Level Intent-Driven Capabilities"}
+{"date": "2026-12-24", "elite_score": 49.0, "id": "2612.38990", "reason": "llm_judge_veto:low_frozen_deployability(2/5)", "status": "rejected", "title": "HawthorneBench: A Multi-Agent Adversarial Benchmark for Measuring the Hawthorne Effect in LLMs"}
+{"date": "2026-12-24", "elite_score": 0.0, "id": "2612.39353", "reason": "non_swe_domain:robotics_embodied:embodied manipulation", "status": "rejected", "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate"}
+{"date": "2026-12-24", "elite_score": 78.35, "id": "2612.39510", "reason": "exceeded_top_k_cap:4", "status": "rejected", "title": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor"}
+{"date": "2026-12-24", "elite_score": 48.55, "id": "2612.39703", "reason": "llm_judge_veto:low_frozen_deployability(1/5)", "status": "rejected", "title": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback"}

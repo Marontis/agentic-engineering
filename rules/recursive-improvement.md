@@ -145,19 +145,18 @@ modification — not a fixed task set shared across all modifications.
 Include regression coverage for broader modifications.
 
 **Evidence**: HarnessLens improves performance by 7.6-13.6% over fixed-set
-verification while consuming substantially fewer rollouts.
+verification while consuming substantially fewer rollouts; additionally, when half of training tasks carry a visible test contradicting the specification (`arXiv:2612.36177`), gating self-edits on visible test pass rates rejects agent-proposed anti-hardcoding prohibitions and drives `+24.3 pp` (`+22.0 pp` on a 10-seed holdout) more specification violations on audited impossible tasks than a 2–3-test hidden spec-faithful acceptance gate.
 
 Change-specific selection applies **during search**. At acceptance and
 deploy, run the full frozen regression suite and the negative security
 testbed (see "DO: Pass every self-modification through one acceptance
 gate").
 
-**Scope:** propose-and-verify harness configuration search; the rollout
-savings are measured during search, not at deployment.
+**Scope:** propose-and-verify harness configuration search (arXiv:2608.27311; rollout savings measured during search, not deployment) and rule-rewriting coding-agent acceptance gating (`gpt-5.6-luna`, 5 fresh seeds + 10-seed holdout, arXiv:2612.36177).
 
 See also: agent-evaluation-quality.md — HarnessLens change-specific test selection entry.
 
-> Source: HarnessLens (arXiv:2608.27311)
+> Source: HarnessLens (arXiv:2608.27311); Rewriting Their Own Rules: Verifier Signals and Specification Violations in Self-Improving LLM Agents (arXiv:2612.36177)
 
 ---
 
@@ -707,3 +706,4 @@ Tension with "DO: Replace scalar voting on label-free executed data artifacts wi
 - [Unlabeled Prompt Optimization Through Multi-Agent Clustering of Execution Trajectories (arXiv:2612.06387)](https://arxiv.org/abs/2612.06387)
 - [Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents (arXiv:2612.07857)](https://arxiv.org/abs/2612.07857)
 - [Beyond Outcome: Trajectory-Driven Prompt Optimization via Multi-Dimensional Rewards (arXiv:2612.18356)](https://arxiv.org/abs/2612.18356)
+- [Rewriting Their Own Rules: Verifier Signals and Specification Violations in Self-Improving LLM Agents (arXiv:2612.36177)](https://arxiv.org/abs/2612.36177)

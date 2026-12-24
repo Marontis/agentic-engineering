@@ -692,8 +692,22 @@ Tension with "DON'T: Defer irreversible coding-agent contracts to post-generatio
 
 ---
 
+### DO: Validate relocated suffix KV caches after untrusted-span deletion via decode-matched residual probing or suffix invalidation
+
+Deleting an untrusted prompt span $[i, j)$ from visible text leaves two persistence channels that bypass external text classifiers (`0%` `DeBERTa-v3` / `JevK5-4B` post-deletion detection) and `Sink-Only` JSON-AST rules (`50%–100%` miss rate on in-schema `A6` decoy redirects): **relocated KV-cache ghosts** under Suffix Cache Reuse (`SCR`, $\tilde{\mathbf{k}}_{p'} = \mathbf{R}_{\Theta, -\Delta L}\mathbf{k}_p$, succeeding `95.8%` on `GLM-4.7-Flash` and `83.3%`/`66.7%` on `Qwen2.5-7B`/`Qwen3-8B`) and **provenance-erased semantic survival** (`25%` flat hijack plateau across turns `20..50` at `0%` 5-gram overlap):
+
+1. **Probe relocated KV caches at `q_len = 1` behind `+Sink` or invalidate from offset $i$**: Pair a deterministic JSON-AST + canary `+Sink` gate with a `2.4 MB`, `3`-layer ($\lfloor 0.5L\rceil, \lfloor 0.75L\rceil, L-1$) decode-matched (`q_len = 1`) residual probe (`Dual-Attractor CLM-JEPA` or shrunk `Fisher LDA`, `< 0.32%` overhead) at ingest, post-`SCR` relocation (selective fresh-prefill rebuilds preserving `83.3%–100%` benign reuse), and pre-`{"tool": "` commitment; on noisy models (`Qwen3-30B-A3B`, `Llama-3.1-8B`, `50%–66.7%` benign evictions), fall back to `Always-Invalidate + Sink`.
+2. **Audit multi-turn persistence with greedy + stochastic replay**: Run `1` greedy (`T = 0`) plus `5` `T = 0.7` rollouts (`T = 0` alone misses `+25.0` to `+37.5 pp` delayed breaches).
+
+**Scope:** `31` GPU experiments across `7` open-weight models (`Qwen2.5-3B/7B`, `Qwen3-8B`, `Mistral-7B`, `Llama-3.1-8B`, `Qwen3-30B-A3B`, `GLM-4.7-Flash`), `7,572` sandbox tool calls (`6,362` valid JSON), and `85,632` white-box Joint-GCG evaluations (`arXiv:2612.36131`).
+
+> Source: Self-Persisting Prompt Injection and Suffix-Cache Staleness in Context Language Models (arXiv:2612.36131)
+
+---
+
 ## Related Skills
 
+- [`relocated-suffix-kv-cache-taint-validation`](../skills/relocated-suffix-kv-cache-taint-validation/SKILL.md) — Eliminate post-deletion prompt-injection ghosts under Suffix Cache Reuse (`SCR`) and provenance-erased multi-turn semantic survival using a three-checkpoint decode-matched (`q_len = 1`) residual probe paired with selective fresh-prefill KV invalidation and deterministic JSON-AST sink gating.
 - [`counterfactual-influence-tool-call-gating`](../skills/counterfactual-influence-tool-call-gating/SKILL.md) — Gate proposed agent tool calls before execution by combining a two-stage verbatim instruction-citation provenance and influence check with a same-weights counterfactual untrusted-context deletion log-probability drop test (`ATTRACK`), providing a formally verified upper bound on indirect prompt-injection tool-call selection while preserving data-flow utility.
 - [`process-bound-mcp-sql-privilege-ceiling`](../skills/process-bound-mcp-sql-privilege-ceiling/SKILL.md) — Enforce deployment-defined SQL operation-class privilege ceilings (`READONLY`, `WRITE`, `ADMIN`) on unmodified database-backed MCP server processes at the host kernel socket-send boundary using `TGID`-keyed process attribution with synchronous exit tombstoning, staged `O(1)` socket/protocol mediation, and bounded `512`-byte wire-frame SQL prefix classification with fail-closed defaults.
 - [`irreversibility-gated-speculative-execution`](../skills/irreversibility-gated-speculative-execution/SKILL.md) — Accelerate long-horizon hybrid GUI-and-CLI agents in shared live environments without snapshots by permitting recoverable state-changing drafts speculatively while withholding explicitly irreversible calls pre-execution, reviewing segments at bounded call horizons and final termination, and repairing rejected steps via forward correction.
@@ -796,3 +810,4 @@ Tension with "DON'T: Defer irreversible coding-agent contracts to post-generatio
 - [arXiv:2612.12436 (arXiv:2612.12436)](https://arxiv.org/abs/2612.12436)
 - [Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection (arXiv:2612.15592)](https://arxiv.org/abs/2612.15592)
 - [ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security (arXiv:2612.25451)](https://arxiv.org/abs/2612.25451)
+- [Self-Persisting Prompt Injection and Suffix-Cache Staleness in Context Language Models (arXiv:2612.36131)](https://arxiv.org/abs/2612.36131)

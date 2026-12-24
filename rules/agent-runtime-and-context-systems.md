@@ -232,8 +232,38 @@ Tension with "DO: Enforce protocol-aware context trimming with adaptive budget g
 
 ---
 
+### DO: Layer zero-LLM visibility hyperedges and two-set invalidation closure above append-only session logs
+
+Keep raw session logs ($\mathcal{M}_0$) append-only with `SHA-256` byte-span `source_anchor`s rather than running write-time LLM chat filtering (`81.5% -> 59.9%` `LoCoMo` QA drop, $p < 10^{-4}$) or pairwise LLM revision linking (`0/168` exact `corrects` edges at `\$15.64`):
+
+1. **Record `\$0` visibility hyperedges and compaction ancestry**: Emit each call's prompt-visibility hyperedge $h_m = (\mathsf{Vis}(m) \to \mathsf{Out}(m))$ plus compaction links $(f \to \mathsf{cp}) \in C_{\mathcal{E}}$ (`< 5 ms` Levi tables) so backward traversal isolates parallel sibling calls (`11.5%` of wild coding steps) across compaction boundaries (`+12.56 pp` `Repo-Compacted-SWE` localization F1 over pairwise dataflow graphs, `47.39%` vs. `34.83%`).
+2. **Separate read-time upward invalidation ($W_T^\uparrow$) from task-scoped write guards ($W_T^* \supseteq W_T^\uparrow$)**: Build mandatory `corrects`/`retracts`/`requires` edges via single-record closed-schema slot extraction and deterministic `(tool, identity_args, slot)` temporal joins (`168/168` dev `corrects` at `\$0.94–\$1.36`), withhold derived conclusions all-or-nothing under $\mathsf{Cl}_T(S)$ (`88.45%` vs. `50.73%` row-level filtering on `MEME v1.1`), and block writes intersecting task-scoped $W_T^*$ (`0/48` gold vs. `25/48` call-scoped unsafe writes) behind wildcard-free entity-slot receipts.
+
+**Scope:** `SMASH` (Lean-4-mechanized closure) across `1,469` wild coding sessions (`296,953` steps), `LoCoMo` ($n = 297$), `MEME v1.1` (`100` episodes), `Repo-Compacted-SWE`, `AppWorld`, `Diary-Compacted-Guard` (`96` trials), and `48` replanning trials (`arXiv:2612.38062`).
+
+> Source: SMASH: Structured Memory from Agent Session Hypergraphs (arXiv:2612.38062)
+
+---
+
+### DO: Co-schedule sender projection, network transfer, and receiver recompute with complete-plan validation for cross-agent KV migration
+
+When migrating trusted long-context KV state across heterogeneous or disaggregated LLM agents (`Sender S -> Receiver R`), avoid receiver-only KV repair (`DroidSpeak`, leaving sender GPUs idle and exceeding full recompute latency on MHA `OLMo2-7B`) and never select multi-layer routes from additive single-layer loss curves alone:
+
+1. **Co-schedule four per-layer routes across `(S, N, R)`**: Offline per `(S, R, bandwidth)` pair (`~20 min` for `70B`), search $a_k \in \{\mathsf{DR}, \mathsf{SP}, \mathsf{RP}, \mathsf{CR}\}$ via branch-and-bound (`LP(G_q)` bounds, `<= 0.04%`-VRAM sender projections, $K_{\mathrm{seg}} \le 2$ contiguous `CR` segments) while retaining only required sender hidden states $\mathcal{H}^{\mathrm{keep}}$ within budget $B_S$.
+2. **Mandate protocol-keyed complete-plan validation**: Gate every candidate route vector $\rho$ end-to-end ($Q_{\mathrm{full}} - Q_\rho \le \epsilon = 2\%$) with no-good cuts and key plans by `(model_pair, route_vector, numerical_protocol)` (`51.2%–86.7%` `TTFT` cut and `2.1–7.6x` throughput at `100 Gbps` with `<= 2.1%` score loss).
+
+Tension with "DON'T: Pass cross-model KV-cache latent handoffs across untrusted data or unauthenticated agent boundaries, or rely on target-side cache guards to preserve prompt-injection utility" (identity-and-protocol-governance.md): run `Handoff / CROSS` strictly between attested single-operator workers on trusted prefixes (`<= 2` hops), using native prefill when upstream inputs are untrusted (`arXiv:2611.34278`).
+
+**Scope:** `Handoff / CROSS` in `vLLM` across `16x A100-80GB` GPUs, `9` model pairs (`0.5B–70B`), `21` held-out evaluations, and `10–400 Gbps` links (`arXiv:2612.34363`).
+
+> Source: Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents (arXiv:2612.34363)
+
+---
+
 ## Related Skills
 
+- [`session-hypergraph-memory-and-closure-guard`](../skills/session-hypergraph-memory-and-closure-guard/SKILL.md) — Layer zero-LLM intra-session execution hyperedges and compaction ancestry plus closed-schema cross-session dependency closure above append-only session logs, enabling parallel-sibling isolation across compaction boundaries, upward invalidation read closure, and task-scoped write guards (`SMASH`).
+- [`cross-agent-kv-migration-route-scheduling`](../skills/cross-agent-kv-migration-route-scheduling/SKILL.md) — Accelerate heterogeneous and cross-instance multi-agent handoffs by co-scheduling sender GPU projection, network transfer, and receiver GPU recomputation across four per-layer KV migration routes with end-to-end plan quality validation and bounded sender state retention (`Handoff / CROSS`).
 - [`recovery-persistence-origin-audit-and-quarantine`](../skills/recovery-persistence-origin-audit-and-quarantine/SKILL.md) — Clean compromised agent state between compromise detection and task rerun via full user-state snapshot diffing (including unlogged objects), untrusted-context call-origin attribution, re-infection carrier quarantine, latent scheduled-effect pausing, and third-party exposure disclosure.
 - [`stop-and-ship-verifier-forfeiture-audit`](../skills/stop-and-ship-verifier-forfeiture-audit/SKILL.md) — Audit label-free stopping verifiers (execution checks, schema validators, and LLM judges) per agent scaffold via unconditional fixed-attempt log-and-replay, quantify finite-cap regressive effort forfeiture on hard tasks, and reallocate shared team attempt budgets by recycling unspent attempts to closure while reporting yield, shipment precision, and coverage triads.
 - [`compute-disk-decoupled-sandbox-pooling`](../skills/compute-disk-decoupled-sandbox-pooling/SKILL.md) — Decouple hardware-isolated KVM sandbox compute slots (`tinyVMs`) from externalized agent rootfs directories (`SandFS`) by pooling resident diskless `PID 1 Warden` guests, hot-swapping workspaces via `virtio-fs` bind-mounts within sticky keep-alive windows, short-circuiting file I/O around shell spawns, and running zero-residue reclamation asynchronously off the critical path (`Sandswap`).
@@ -282,3 +312,5 @@ Tension with "DO: Enforce protocol-aware context trimming with adaptive budget g
 - [What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems (arXiv:2612.28759)](https://arxiv.org/abs/2612.28759)
 - [Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes (arXiv:2612.29884)](https://arxiv.org/abs/2612.29884)
 - [Who Holds the Wallet? A Multivocal Review of Authorization and Recovery Disclosures in Transactional AI Agents (arXiv:2612.30153)](https://arxiv.org/abs/2612.30153)
+- [Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents (arXiv:2612.34363)](https://arxiv.org/abs/2612.34363)
+- [SMASH: Structured Memory from Agent Session Hypergraphs (arXiv:2612.38062)](https://arxiv.org/abs/2612.38062)

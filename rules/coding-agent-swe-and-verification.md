@@ -171,14 +171,14 @@ never sees.
 
 Generic self-correction ("reflect on your mistake and try again") solves only 26.7% of code and formal artifact synthesis tasks, and error-only feedback reaches only 23.3%. Presenting compact false-positive and false-negative witness instances evaluated by a deterministic oracle lifts task resolution to **90.0% within 4 turns** (mean 2.7 turns to success).
 
-**Evidence**: Passing finite held-out test suites does not prove semantic equivalence. Always apply post-repair targeted robustness probes (synthesizing boundary mutations from positive and negative seeds): 23.3% of solutions passing finite test suites fail targeted robustness checks.
+**Evidence**: Passing finite held-out test suites does not prove semantic equivalence. Always apply post-repair targeted robustness probes (synthesizing boundary mutations from positive and negative seeds): 23.3% of solutions passing finite test suites fail targeted robustness checks; likewise, across `DeepSWE-Pro` (`227` multi-requirement tasks in `94` repos and `22` languages, `73.07%` spanning `>= 4`-unit dependency chains; `arXiv:2612.37611`), frontier coding agents peak at `49.78%` `pass@1` because patches passing isolated per-behavior checks violate shared cross-requirement interaction constraints.
 
-**Scope:** code and formal-artifact synthesis with a deterministic oracle.
+**Scope:** code and formal-artifact synthesis with a deterministic oracle (arXiv:2609.02892), plus long-horizon interdependent repository tasks in `DeepSWE-Pro` (arXiv:2612.37611).
 The oracle that produces witnesses is a search oracle; final acceptance
 still uses a held-out evaluator the agent never queries (see "DO:
 Separate exploration from evaluation").
 
-> Source: A-CEGIS: Counterexamples as Feedback for Agent Self-Correction (arXiv:2609.02892)
+> Source: A-CEGIS: Counterexamples as Feedback for Agent Self-Correction (arXiv:2609.02892); DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements? (arXiv:2612.37611)
 
 ---
 
@@ -257,3 +257,4 @@ Tension with "DON'T: Let the model author raw diffs or full rewrites for declara
 - [Transformal: Towards Semantically Faithful Formal Repository Translation in the Wild (arXiv:2612.14408)](https://arxiv.org/abs/2612.14408)
 - [Proof or Hack? Hacks are Contagious, Intelligence is Less So (arXiv:2612.15466)](https://arxiv.org/abs/2612.15466)
 - [KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses (arXiv:2612.33911)](https://arxiv.org/abs/2612.33911)
+- [DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements? (arXiv:2612.37611)](https://arxiv.org/abs/2612.37611)

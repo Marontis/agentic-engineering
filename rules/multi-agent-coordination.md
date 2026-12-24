@@ -418,8 +418,24 @@ Tension with "DON'T: Default to a fixed multi-agent topology" (this file) and "D
 
 ---
 
+### DO: Propagate opaque variable handles across trusted peers and constrain untrusted agent replies to typed output schemas
+
+Single-agent Dual-LLM IFC breaks across `send_message`: resetting taint labels (`FIDES-Naive`) allows `14/16` prompt-infection attacks on `gpt-oss-120b`, while quarantining all tainted peer messages (`FIDES-Conservative`) collapses clean utility (`45.3%` Travel, `1.9%` Medical) at `8.0–13.9x` token cost. Enforce cross-agent IFC in the coordinator (`MASIF`):
+
+1. **Store untrusted outputs as opaque handles**: Keep untrusted returns in a task-scoped Global Variable Store as `tool_name{id}` with `(type_tag, element_count)` metadata and global `(integrity_join, ABAC_union)` tracking, omitting `inspect_reference` tools on privileged planners (`0` raw payloads in trusted prompts).
+2. **Differentiate `send_message` by trust tier and gate sink integrity**: Pass opaque handles unsubstituted between trusted agents, route untrusted agents through `send_message(target, msg, output_schema)` (returning booleans/numbers/enums directly and wrapping strings as tainted handles), and enforce `expected_arg_integrities` at sinks (`61.2%` suite ASR cut to `<= 0.6%`, and `0.0%` [`0/487`] with sink integrity checks, at `2.0–5.1x` token cost).
+
+Tension with "DON'T: Delegate untrusted evidence reading to a weaker sub-agent without forwarding primary source records to the orchestrator or verifier" (this file): pass primary records only to a toolless verifier/Quarantined Reader (`arXiv:2611.17520`), keeping raw untrusted strings out of tool-privileged orchestrators.
+
+**Scope:** `MASIF` on `Massette` (`Travel`, `Medical`, `Workspace`, $N = 1..4$ hops, `3,403` boundary-reaching attack runs) across `gemma-4-31b`, `qwen3.6-27b`, and `gpt-oss-120b` (`arXiv:2612.37946`).
+
+> Source: Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems (arXiv:2612.37946)
+
+---
+
 ## Related Skills
 
+- [`multi-agent-opaque-reference-ifc`](../skills/multi-agent-opaque-reference-ifc/SKILL.md) — Prevent cross-agent prompt infection and privilege laundering in multi-agent LLM systems without uniform message-quarantine utility collapse via a task-scoped opaque reference store, global integrity-and-ABAC taint tracking, trust-differentiated `send_message` channels, and sink argument-integrity enforcement (`MASIF`).
 - [`hierarchical-proxy-likelihood-forensic-localization`](../skills/hierarchical-proxy-likelihood-forensic-localization/SKILL.md) — Trace post-incident unauthorized or erroneous tool invocations in multi-agent systems back to the exact `(source_agent, compromised_module, contaminated_units)` triple via a calibration-free, black-box three-stage proxy-LLM log-likelihood cascade (`MATracer`), separating upstream memory and demonstration root causes from downstream observation symptoms and neutralizing multi-point compromises via targeted unit sanitization.
 - [`similarity-consensus-subtask-aggregation`](../skills/similarity-consensus-subtask-aggregation/SKILL.md) — Aggregate parallel multi-agent subtask responses securely against compromised or colluding minority workers without invoking an LLM summarizer or confidence judge.
 - [`port-contract-manifest-orchestration`](../skills/port-contract-manifest-orchestration/SKILL.md) — Orchestrate multi-stage, multi-agent asset and document pipelines in plain Markdown without imperative glue code by pairing topology-decoupled file/parameter port signatures with symbolic wave data-flow auditing, per-worker CWD sandboxing, zero-LLM MCP lifecycle manifests, and session-resumed surgical edits.
@@ -481,3 +497,4 @@ Tension with "DON'T: Default to a fixed multi-agent topology" (this file) and "D
 - [WeaveMX: Zero-Code Orchestration of Structured Multi-Agent Systems for Asset Generation (arXiv:2611.35783)](https://arxiv.org/abs/2611.35783)
 - [arXiv:2612.09034 (arXiv:2612.09034)](https://arxiv.org/abs/2612.09034)
 - [arXiv:2612.11426 (arXiv:2612.11426)](https://arxiv.org/abs/2612.11426)
+- [Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems (arXiv:2612.37946)](https://arxiv.org/abs/2612.37946)

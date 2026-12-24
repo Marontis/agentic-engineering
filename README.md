@@ -1,7 +1,7 @@
 # Agentic Engineering Knowledge Base
 
-> **Last Updated**: 2026-12-24 | **Evaluated Corpus**: 940+ `cs.AI` arXiv papers (curated frozen-model harness tier + [paper-ledger.jsonl](paper-ledger.jsonl))
-> **Active Footprint**: `253` canonical rules (`12` domain files) · `176` SWE & harness skills · `57` landmark SWE & security briefs · `10` kickoff spec templates
+> **Last Updated**: 2026-12-24 | **Evaluated Corpus**: 960+ `cs.AI` arXiv papers (curated frozen-model harness tier + [paper-ledger.jsonl](paper-ledger.jsonl))
+> **Active Footprint**: `257` canonical rules (`12` domain files) · `180` SWE & harness skills · `57` landmark SWE & security briefs · `10` kickoff spec templates
 
 A high-signal, source-traceable engineering knowledge base for building, sandboxing, orchestrating, verifying, and evolving software & LLM agent harnesses.
 
@@ -17,14 +17,14 @@ Incoming `cs.AI` papers pass a **two-pass Hybrid Harness-Builder Quality Gate** 
 
 | Rule File | Rules | Focus Area |
 |:---|---:|:---|
-| [`agent-sandbox-safety.md`](rules/agent-sandbox-safety.md) | 45 | OS/container sandboxes, taint/provenance tracking, clean-room recovery, and indirect prompt injection defense |
+| [`agent-sandbox-safety.md`](rules/agent-sandbox-safety.md) | 46 | OS/container sandboxes, taint/provenance tracking, clean-room recovery, and indirect prompt injection defense |
 | [`identity-and-protocol-governance.md`](rules/identity-and-protocol-governance.md) | 16 | Vault-mediated zero-context secrets, passkey/OAuth auth, capability leases, deontic receipts, and MCP/A2A delegation |
 | [`coding-agent-swe-and-verification.md`](rules/coding-agent-swe-and-verification.md) | 14 | Repository exploration, brownfield takeover, PR security review, SAST/AST triage, contract mocks, and Lean 4/TLA+ contracts |
-| [`agent-runtime-and-context-systems.md`](rules/agent-runtime-and-context-systems.md) | 16 | Protocol-preserving context trimming, KV-cache reuse, constraint restoration, microVM/OverlayFS sandbox pools, and FinOps |
+| [`agent-runtime-and-context-systems.md`](rules/agent-runtime-and-context-systems.md) | 18 | Protocol-preserving context trimming, KV-cache reuse, constraint restoration, microVM/OverlayFS sandbox pools, and FinOps |
 | [`fullstack-and-ui-engineering.md`](rules/fullstack-and-ui-engineering.md) | 15 | Stateful prototype-to-webapp codegen, DOM/visual grounding, route-bound auth parity, and A2UI/WebMCP |
 | [`recursive-improvement.md`](rules/recursive-improvement.md) | 34 | Frozen-model layered harness evolution, cross-fitted Winner's Curse gates, E-detector stopping rules, and RSD audits |
 | [`agent-evaluation-quality.md`](rules/agent-evaluation-quality.md) | 30 | Cross-family judges, counterfactual probes, likelihood-ratio monitor vetoes, verifier verdict formatting, and anti-contamination |
-| [`multi-agent-coordination.md`](rules/multi-agent-coordination.md) | 25 | Typed operator-IR & DAG compilation, coordinator-executor separation, forensic attribution, and debate aggregation |
+| [`multi-agent-coordination.md`](rules/multi-agent-coordination.md) | 26 | Typed operator-IR & DAG compilation, coordinator-executor separation, forensic attribution, and debate aggregation |
 | [`skill-system-design.md`](rules/skill-system-design.md) | 22 | Subtask decomposition, skill-graph attribution, feedback-poisoning promotion guards, and BPS skill packing |
 | [`agent-human-interaction.md`](rules/agent-human-interaction.md) | 15 | Out-of-band human approval gates, calibrated escalation, and authority boundary UX |
 | [`adk-security-and-evaluation.md`](rules/adk-security-and-evaluation.md) | 11 | Google ADK Workload Identity, Model Armor guardrails, and production evaluation pipelines |
@@ -51,14 +51,15 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 
 ---
 
-## 3. On-Demand Procedures (`skills/` — 176 Skills)
+## 3. On-Demand Procedures (`skills/` — 180 Skills)
 
-### Agent Runtime Systems, Context/KV & Sandbox Pools (16)
+### Agent Runtime Systems, Context/KV & Sandbox Pools (18)
 
 | Skill | Primary Source | Summary |
 |:---|:---|:---|
 | [`agent-working-memory-eval`](skills/agent-working-memory-eval/SKILL.md) | `arXiv:2608.31057` | How to evaluate and manage coding agent working memory (context window utilization). |
 | [`agentic-data-cracking`](skills/agentic-data-cracking/SKILL.md) | `arXiv:2608.31082` | How to adaptively structure unstructured data as a byproduct of agent reasoning, turning repeated document reads into cheap database lookups. |
+| [`cross-agent-kv-migration-route-scheduling`](skills/cross-agent-kv-migration-route-scheduling/SKILL.md) | `arXiv:2612.34363` | Accelerate heterogeneous and cross-instance multi-agent handoffs by co-scheduling sender GPU projection, network transfer, and receiver GPU recomputation across four per-layer KV migration routes with end-to-end plan quality validation and bounded sender state retention (`Handoff / CROSS`). |
 | [`germline-isolated-tool-execution`](skills/germline-isolated-tool-execution/SKILL.md) | `arXiv:2611.06585` | - Enforce invocation purity for untrusted or third-party agent tools via pre-fork data-free germline verification, declared-destination view splitting, horizon-keyed state slots, and twin-execution tripwire witnesses. |
 | [`historical-constraint-restoration`](skills/historical-constraint-restoration/SKILL.md) | `arXiv:2610.02664` | Keep user-stated safety constraints in force across long, benign agent conversations. |
 | [`idle-aware-sandbox-memory-tiering`](skills/idle-aware-sandbox-memory-tiering/SKILL.md) | `arXiv:2607.23933` | Coordinate per-sandbox memory reclamation (CXL migration, hardware/software compression, and NVMe SSD offload) and proactive hot-page restoration across agentic tool-LLM-user wait windows using contiguous gather-scatter delta snapshots and streaming tool-call decode hints. |
@@ -68,6 +69,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`program-level-kv-reuse-agentic-reflection`](skills/program-level-kv-reuse-agentic-reflection/SKILL.md) | `arXiv:2609.00749` | Accelerate multi-stage agentic reflection (`generation -> feedback -> refinement`) over long contexts without retraining by pinning inter-stage KV and hybrid recurrent states per program with successor-first admission, keeping later-stage prefills on home decode instances within a relative decode-latency budget δ, and setting retrieval-based speculative draft lengths from deployment-probed verification step-time tables per KV precision (`TurboReflect`). |
 | [`protocol-preserving-context-trimming`](skills/protocol-preserving-context-trimming/SKILL.md) | `arXiv:2609.16461` | Protocol-preserving context trimming and adaptive budget guardrails for multi-step agentic workflows. |
 | [`serving-stack-eval-checklist`](skills/serving-stack-eval-checklist/SKILL.md) | `arXiv:2609.26693` | Treat the serving stack as part of the evaluation protocol when benchmarking local tool-use agents. |
+| [`session-hypergraph-memory-and-closure-guard`](skills/session-hypergraph-memory-and-closure-guard/SKILL.md) | `arXiv:2612.38062` | Layer zero-LLM intra-session execution hyperedges and compaction ancestry plus closed-schema cross-session dependency closure above append-only agent session logs, enabling parallel-sibling isolation across compaction boundaries, upward invalidation read closure, and task-scoped write guards (`SMASH`). |
 | [`speculative-macro-commit`](skills/speculative-macro-commit/SKILL.md) | `arXiv:2609.03236` | Accelerate tool-using agent execution via speculative multi-step action chains. |
 | [`speculative-sandbox-scheduler`](skills/speculative-sandbox-scheduler/SKILL.md) | `arXiv:2607.23933` | Patterns for speculative sandbox preallocation and scheduling in LLM agent serving runtimes. |
 | [`syscall-inferred-stateful-ifc-monitoring`](skills/syscall-inferred-stateful-ifc-monitoring/SKILL.md) | `arXiv:2611.25599` | Mediate OS-level agent command execution by running commands speculatively inside a per-directory OverlayFS and held network proxy, inferring a minimal 11-action dataflow trace from strace and proxy logs, and enforcing mechanized stateful Information-Flow Control (IFC) policies with direct-transfer label propagation and provenance-DAG differential fuzzing. |
@@ -121,7 +123,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`trajectory-aware-eval-pruning`](skills/trajectory-aware-eval-pruning/SKILL.md) | `arXiv:2609.01603` | Trajectory-aware evaluation subset selection and cost pruning for software engineering and multi-step agent benchmarks. |
 | [`verified-policy-action-governance`](skills/verified-policy-action-governance/SKILL.md) | `arXiv:2609.24446` | Authorize every LLM-proposed tool call deterministically against a policy bundle that was generated offline and checked with an SMT solver. |
 
-### Multi-Agent Orchestration, Protocols & Forensics (15)
+### Multi-Agent Orchestration, Protocols & Forensics (16)
 
 | Skill | Primary Source | Summary |
 |:---|:---|:---|
@@ -133,6 +135,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`evidential-debate-aggregation`](skills/evidential-debate-aggregation/SKILL.md) | `arXiv:2611.28660` | Aggregate structured multi-agent debates over finite candidate sets using Dempster-Shafer belief masses, an independent non-debating referee discount, and leave-one-out dissent-preserving trust evolution to prevent majority conformity collapse. |
 | [`hash-pinned-load-time-skill-vetting`](skills/hash-pinned-load-time-skill-vetting/SKILL.md) | `arXiv:2609.04135` | Vet third-party agent skill bundles synchronously at the pre-tool load boundary (`skill.load` / `tool.pre_call` NLIP Type-3 hook) by enforcing structural bundle hygiene, pinning verdicts to `(content_hash, engine_fingerprint)` cache keys, verifying LLM-scanner analyzer completion fail-closed, separating malicious-intent verdicts from vulnerability warnings, and handing only verified bytes (or post-load re-hash aborts) to the host harness alongside runtime action monitoring. |
 | [`hierarchical-proxy-likelihood-forensic-localization`](skills/hierarchical-proxy-likelihood-forensic-localization/SKILL.md) | `arXiv:2608.28264` | Trace post-incident unauthorized or erroneous tool invocations in multi-agent systems back to the exact `(source_agent, compromised_module, contaminated_units)` triple via a calibration-free, black-box three-stage proxy-LLM log-likelihood cascade (`MATracer`), separating upstream memory and demonstration root causes from downstream observation symptoms and neutralizing multi-point compromises via targeted unit sanitization. |
+| [`multi-agent-opaque-reference-ifc`](skills/multi-agent-opaque-reference-ifc/SKILL.md) | `arXiv:2612.37946` | Prevent cross-agent prompt infection and privilege laundering in multi-agent LLM systems without uniform message-quarantine utility collapse by combining a task-scoped opaque reference store, global integrity-and-ABAC taint tracking, trust-differentiated `send_message` channels, and sink integrity enforcement (`MASIF`). |
 | [`multi-layer-compromise-filtering-and-traceback`](skills/multi-layer-compromise-filtering-and-traceback/SKILL.md) | `arXiv:2611.18693` | - Detect persistent latent compromise across multi-agent memory, logic, and infrastructure layers using a zero-LLM event-triggered factored Kalman filter, multi-trigger conformal early warning, 2-hop RTS backward trace-back, and staged credible-set remediation. |
 | [`policy-centroid-routing`](skills/policy-centroid-routing/SKILL.md) | `arXiv:2608.30757` | How to select which policy rules to activate before an agent acts, using centroid-based routing over embedded policy regimes. |
 | [`similarity-consensus-subtask-aggregation`](skills/similarity-consensus-subtask-aggregation/SKILL.md) | `arXiv:2609.03619` | Aggregate parallel multi-agent subtask responses securely against compromised or colluding minority workers without invoking an LLM summarizer or confidence judge. |
@@ -237,7 +240,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`verifier-equivalent-comparative-update-vetting`](skills/verifier-equivalent-comparative-update-vetting/SKILL.md) | `arXiv:2611.29306` | - Vet candidate persistent memory, prompt, or code-skill updates before commit by synthesizing visibly divergent alternatives with byte-identical native-verifier readouts, judging paired trajectories in both presentation orders, and abstaining on ambiguity. |
 | [`visual-evidence-workspace`](skills/visual-evidence-workspace/SKILL.md) | `arXiv:2609.24362` | Manage image-valued intermediate evidence (crops, masks, overlays, renderings) produced by a sandboxed VLM agent: register every artifact in a ledger with stable ids and provenance, keep only a bounded set of images (focus + aux) visible, require an explicit Promote action to bring an artifact into view, and compile each request deterministically from recent turns plus a textual recap. |
 
-### Sandboxing, Taint Bounds & Adversarial Security (22)
+### Sandboxing, Taint Bounds & Adversarial Security (23)
 
 | Skill | Primary Source | Summary |
 |:---|:---|:---|
@@ -255,6 +258,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`mcp-decode-provenance-binding`](skills/mcp-decode-provenance-binding/SKILL.md) | `arXiv:2610.31974` | - Bind HMAC-authenticated trust labels and transitive dependency lineage inside the MCP transport layer whenever a concealment-reversing tool (steganography extraction, OCR, metadata parser, Base64 decoder) emits text, propagate context taint across multi-agent relays, block side-effecting sink tools on untrusted data or context lineage, and support audited trusted-promotion for benign tasks. |
 | [`nlip-agent-message-envelope`](skills/nlip-agent-message-envelope/SKILL.md) | `arXiv:2609.04135` | Construct, parse, validate, and bridge standardized semantic message envelopes for multi-agent communication across heterogeneous transports (HTTP, WebSocket, AMQP), context stores, and tool gateways. |
 | [`port-contract-manifest-orchestration`](skills/port-contract-manifest-orchestration/SKILL.md) | `arXiv:2608.26480` | Orchestrate multi-stage, multi-agent asset and document pipelines in plain Markdown without imperative glue code by pairing topology-decoupled file/parameter port signatures with symbolic wave data-flow auditing, per-worker CWD sandboxing, zero-LLM MCP lifecycle manifests, and session-resumed surgical edits. |
+| [`relocated-suffix-kv-cache-taint-validation`](skills/relocated-suffix-kv-cache-taint-validation/SKILL.md) | `arXiv:2612.36131` | Eliminate post-deletion prompt-injection ghosts under Suffix Cache Reuse (`SCR`) and provenance-erased multi-turn semantic survival using a three-checkpoint decode-matched (`q_len = 1`) residual probe paired with selective fresh-prefill KV invalidation and deterministic JSON-AST sink gating. |
 | [`schema-derived-write-integrity-gate`](skills/schema-derived-write-integrity-gate/SKILL.md) | `arXiv:2609.24446` | Enforce prompt-injection write integrity for small language model (SLM) and local tool-using agents without model-written security artifacts. |
 | [`scoped-multi-agent-harness-composition`](skills/scoped-multi-agent-harness-composition/SKILL.md) | `arXiv:2608.28264` | Adapt multi-agent harnesses across closed-loop campaigns, coding, and interactive API workflows by decoupling a provenance-typed shared evidence graph from three isolated editors (role procedures, handoff coordination, and memory policy) followed by isolated public probing and tested-component composition. |
 | [`sink-scoped-provenance-minting-and-recovery`](skills/sink-scoped-provenance-minting-and-recovery/SKILL.md) | `arXiv:2612.15592` | - Protect designated authority-bearing tool arguments (recipients, upload URLs, SQL targets, shell commands, destructive paths) against indirect prompt injection using zero-LLM four-label lexical provenance minting ({U, T, E, D}) paired with task-reference-bound trusted-resolver recovery, while preventing wrong-trusted-target state-matching substitution and surfacing typed no-trusted-source failures. |
