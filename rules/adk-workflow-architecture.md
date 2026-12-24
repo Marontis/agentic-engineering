@@ -16,9 +16,9 @@ System prompt directives instructing a model to "ask the user for confirmation b
 
 - Suspends the workflow engine immediately, recording an open interrupt in the session store (`sessions.db`).
 - Halts execution cleanly without consuming active worker threads or LLM tokens.
-- Resumes execution *only* when an external, schema-validated `FunctionResponse` matching the `interrupt_id` arrives. Arbitrary chat text cannot advance the graph.
+- Resumes execution *only* when an external, schema-validated `FunctionResponse` matching the `interrupt_id` arrives.
 
-**Scope:** ADK 2 graph workflows with human decision points (ADK codelab; no benchmark); the arXiv:2609.38415 evidence is from a UK AISI simulated cybersecurity evaluation of GPT-6 Astra with LLM-simulated tools and cyber safeguards disabled.
+**Scope:** ADK 2 graph workflows with human decision points (ADK codelab; no benchmark); the arXiv:2609.38415 evidence is from a UK AISI simulated cybersecurity evaluation of GPT-6 Astra with LLM-simulated tools and cyber safeguards disabled; Google ADK 2.14.0 parallel tool-confirmation audit across 18 episodes/model on GPT-6.1-Sol, DeepSeek V4.1 Flash, and Claude Haiku 5.5 (arXiv:2611.19237).
 
 > Source: Google ADK Codelab: Agentic Workflow with ADK (Steps 2 & 4); Evaluating Whether GPT-6 Astra Performs Unsanctioned Supply-Chain Attacks (arXiv:2609.38415); Auditable Authorization for LLM Agents (arXiv:2611.19237)
 
@@ -210,35 +210,13 @@ Completed upstream nodes do not re-execute; execution resumes immediately at the
 
 When an agent must perform iterative self-correction with tools (e.g., fixing policy violations, linting code, resolving dependency conflicts), do not use open-ended multi-turn `chat` mode.
 
-Use `mode="task"`:
 - The agent iterates over provided tools autonomously.
 - ADK automatically synthesizes a `finish_task` tool derived from `output_schema`.
 - Execution halts only when the agent satisfies the schema and invokes `finish_task`, emitting a guaranteed typed payload to downstream graph nodes.
 
-```python
-quarantine = Agent(
-    name="quarantine",
-    model=config.MODEL,
-    instruction=QUARANTINE_INSTRUCTION,
-    mode="task",
-    tools=[find_policy_hits, suggest_replacement],
-    output_schema=CleanedDirection,  # finish_task takes CleanedDirection arguments
-)
-```
+The graph author wiring the node (its tools, its schema, its place behind the policy router) is the pre-granted, bounded authorization.
 
-**Scope:** ADK 2 graph workflows, single-agent remediation nodes whose
-tools and output schema are fixed at graph-build time (ADK codelab; no
-benchmark).
-
-The graph author wiring the node (its tools, its schema, its place
-behind the policy router) is the pre-granted, bounded authorization.
-The loop may act only through those tools. Anything outside them,
-including sanctioning or revoking other agents, needs an explicit
-grant or a `RequestInput` gate. Tension with "Treat agent output as
-implicit authorization" (agent-human-interaction.md): consistent
-within the pre-granted scope, a violation outside it.
-
-
+**Scope:** ADK 2 graph workflows, single-agent remediation nodes whose tools and output schema are fixed at graph-build time (ADK codelab; no benchmark).
 
 > Source: Google ADK Codelab: Agentic Workflow with ADK (Step 5)
 
@@ -246,14 +224,12 @@ within the pre-granted scope, a violation outside it.
 
 ### DO: Ground ADK Prover-Verifier diagnostic loops in sandboxed hypothesis scripts and FDR-thresholded statistical tools with conservative manual-review defaults
 
-When orchestrating iterative diagnostic or root-cause analysis (`RCA`) workflows in Google ADK (`LoopAgent` / `SequentialAgent`), separate open-ended hypothesis exploration from deterministic statistical adjudication and fail conservatively toward human review rather than.
+When orchestrating iterative diagnostic or root-cause analysis (`RCA`) workflows in Google ADK (`LoopAgent` / `SequentialAgent`), separate open-ended hypothesis exploration from deterministic statistical adjudication and fail conservatively toward human review rather than unverified fault attribution:.
 
-1. **Enforce `Prover` hypothesis-to-code self-consistency and restrict the `Verifier` to pre-audited statistical tools (`N_max = 3`)**: Require the `Prover` to state an explicit initial hypothesis.
-2. **Hard-code multiple-hypothesis corrections (`Bonferroni` / `Benjamini-Hochberg` FDR) inside verifier tools and benchmark against tool-matched single-agent baselines**: Never let an LLM `Verifier` judge raw.
+1. **Enforce `Prover` hypothesis-to-code self-consistency and restrict the `Verifier` to pre-audited statistical tools (`N_max = 3`)**: Require the `Prover` to state an explicit initial hypothesis $O_{\mathrm{init}}$, execute read-only sandboxed analysis code $K_{\mathrm{gen}}$ over raw telemetry, and emit `None` whenever executed numbers contradict $O_{\mathrm{init}}$.
+2. **Hard-code multiple-hypothesis corrections (`Bonferroni` / `Benjamini-Hochberg` FDR) inside verifier tools and benchmark against tool-matched single-agent baselines**: Never let an LLM `Verifier` judge raw $p$-values across `50+` sensors without fixed family-wise/FDR thresholds, report minority anomalous-cohort localization recall separately from majority nominal specificity, and compare two-agent loops against a single-agent baseline granted the same sandbox, statistical tools, and `3`-turn budget.
 
-**Scope:** Google ADK two-agent `Prover–Verifier` loop (`N_max = 3` rounds, same frozen LLM in both roles: `Gemini 3.1 Pro`, `Gemini 3.5 Flash`, `Gemma 4`) vs. unassisted single-pass LLM prompting on a `1,000`-lot (`25,000`-wafer) synthetic Gaussian.
-
-**Evidence:** - **Anomalous-lot localization lift at `0%` Gemini false-alarm rate (`arXiv:2612.19555`, `Table 1`, `Algorithms 1–2`)**: Conservative `None` fallback preserved **`818 / 818` (`100%`, `0.0%` false alarms)** nominal-lot specificity on `Gemini 3.1 Pro` and `Gemini 3.5 Flash` (`810 / 818` [`99.0%`] on `Gemma 4` in both single-pass and ADK).
+**Scope:** Google ADK two-agent `Prover–Verifier` loop (`N_max = 3` rounds, same frozen LLM in both roles: `Gemini 3.1 Pro`, `Gemini 3.5 Flash`, `Gemma 4`) vs. unassisted single-pass LLM prompting on a `1,000`-lot (`25,000`-wafer) synthetic Gaussian semiconductor wafer-fab dataset (`818` nominal lots + `182` anomalous lots [`173` single-operation drifts across `Photolithography`, `Dry/Wet Etch`, `CVD`, `CMP`, `Ion Implantation` + `9` multi-variable interaction lots including downstream `PVD`] spanning `55` continuous inline sensors, `2` categorical chamber IDs, and `10` metrology/E-test responses; `arXiv:2612.19555`).
 
 > Source: A Multi-Agent Prover-Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing (arXiv:2612.19555)
 
@@ -261,24 +237,22 @@ When orchestrating iterative diagnostic or root-cause analysis (`RCA`) workflows
 
 ## Related Skills
 
+- [`cross-interception-governance-differential-testing`](../skills/cross-interception-governance-differential-testing/SKILL.md) — Differentially test multi-point AI agent governance layers (SDK wrappers, MCP gateways, HTTP egress proxies, and coding-agent pre-tool hooks) against a single Policy Decision Point using wire-tapped request witnesses, reason-coded expressibility auditing, boundary value grids, and dual-engine + shared-helper mutation testing.
+- [`google-adk`](../skills/google-adk/SKILL.md) — Design, orchestrate, secure, federate, and evaluate production multi-agent systems with Google Agent Development Kit (ADK 2).
 - [`verified-policy-action-governance`](../skills/verified-policy-action-governance/SKILL.md) — Authorize every LLM-proposed tool call deterministically against a policy bundle that was generated offline and checked with an SMT solver.
+- [`mcp-server-design`](../skills/mcp-server-design/SKILL.md) — Best practices for designing MCP servers in the era of progressive tool discovery and programmatic tool calling (code mode).
+- [`state-anchored-trajectory-auditing`](../skills/state-anchored-trajectory-auditing/SKILL.md) — Audit multi-session, shared-ledger multi-agent workflows against gradual alignment decay without perimeter over-refusal by combining deterministic state-divergence, provenance, and debate-capitulation anchors with a conformal-calibrated intent-divergence scorer and a grey-zone disagreement arbiter.
+- [`observation-dependency-step-fusion`](../skills/observation-dependency-step-fusion/SKILL.md) — Reduce multi-step tool-use reasoning rounds and inference cost in `CodeAct` and programmatic tool agents by fusing all observation-resolved operations plus prerequisite lookups for deferred observation-dependent operations into each execution block, while selectively printing only values the next reasoning turn must inspect (`ODFuse`).
 - [`dependency-scoped-plan-validation`](../skills/dependency-scoped-plan-validation/SKILL.md) — Validate that pending tool actions derive from current, un-superseded memory dependencies before execution in multi-agent and distributed systems.
+- [`port-contract-manifest-orchestration`](../skills/port-contract-manifest-orchestration/SKILL.md) — Orchestrate multi-stage, multi-agent asset and document pipelines in plain Markdown without imperative glue code by pairing topology-decoupled file/parameter port signatures with symbolic wave data-flow auditing, per-worker CWD sandboxing, zero-LLM MCP lifecycle manifests, and session-resumed surgical edits.
 - [`covert-tool-injection-defense`](../skills/covert-tool-injection-defense/SKILL.md) — How to defend against covert indirect prompt injection through tool outputs.
-- [`observation-dependency-step-fusion`](../skills/observation-dependency-step-fusion/SKILL.md) — Reduce multi-step tool-use reasoning rounds and inference cost in `CodeAct` and programmatic tool agents by fusing.
-- [`port-contract-manifest-orchestration`](../skills/port-contract-manifest-orchestration/SKILL.md) — Orchestrate multi-stage, multi-agent asset and document pipelines in plain Markdown without imperative glue code.
-- [`state-anchored-trajectory-auditing`](../skills/state-anchored-trajectory-auditing/SKILL.md) — Audit multi-session, shared-ledger multi-agent workflows against gradual alignment decay without perimeter.
-- [`scoped-multi-agent-harness-composition`](../skills/scoped-multi-agent-harness-composition/SKILL.md) — Adapt multi-agent harnesses across closed-loop campaigns, coding, and interactive API workflows by decoupling a.
-- [`shared-console-async-simulation-mcp`](../skills/shared-console-async-simulation-mcp/SKILL.md) — Connect LLM agents to live, stateful, long-running simulation, CAD/CAE, or scientific computing engines via a.
-- [`poisoned-skill-tool-call-authorization`](../skills/poisoned-skill-tool-call-authorization/SKILL.md) — Authorize each tool call at the before-tool-call boundary when the agent follows third-party skills that may be poisoned.
+- [`scoped-multi-agent-harness-composition`](../skills/scoped-multi-agent-harness-composition/SKILL.md) — Adapt multi-agent harnesses across closed-loop campaigns, coding, and interactive API workflows by decoupling a provenance-typed shared evidence graph from three isolated editors (role procedures, handoff coordination, and memory policy) followed by isolated public probing and tested-component composition.
 - [`schema-derived-write-integrity-gate`](../skills/schema-derived-write-integrity-gate/SKILL.md) — Enforce prompt-injection write integrity for small language model (SLM) and local tool-using agents without model-written security artifacts.
-- [`counterfactual-tool-dependency-induction`](../skills/counterfactual-tool-dependency-induction/SKILL.md) — - Induce runtime-verified tool dependency graphs ahead of time without task trajectories by synthesizing per-tool.
-- [`skeptical-mcp-state-parameter-override`](../skills/skeptical-mcp-state-parameter-override/SKILL.md) — Harden Model Context Protocol (MCP) tool boundaries against LLM parameter omission, placeholder fabrication.
-- [`unified-capability-gateway`](../skills/unified-capability-gateway/SKILL.md) — Route every agent capability invocation through a single multi-stage pipeline for subject binding, contract resolution, policy enforcement, authorization, and dispatch.
+- [`counterfactual-tool-dependency-induction`](../skills/counterfactual-tool-dependency-induction/SKILL.md) — - Induce runtime-verified tool dependency graphs ahead of time without task trajectories by synthesizing per-tool executable contracts, testing input-provenance and state-precondition edges via counterfactual sandbox execution, and applying bounded one-hop retrieval propagation.
 - [`universal-tool-defense`](../skills/universal-tool-defense/SKILL.md) — Multi-layered defense framework protecting tool-integrated LLM agents against direct prompt injection, indirect prompt injection, memory poisoning, and backdoor tools.
-- [`verifier-equivalent-comparative-update-vetting`](../skills/verifier-equivalent-comparative-update-vetting/SKILL.md) — - Vet candidate persistent memory, prompt, or code-skill updates before commit by synthesizing visibly divergent.
+- [`poisoned-skill-tool-call-authorization`](../skills/poisoned-skill-tool-call-authorization/SKILL.md) — Authorize each tool call at the before-tool-call boundary when the agent follows third-party skills that may be poisoned.
 - [`prefix-preserving-context-assembly`](../skills/prefix-preserving-context-assembly/SKILL.md) — Database-inspired prompt context assembly and compaction for long-horizon agents.
-- [`residual-auth-state-preservation`](../skills/residual-auth-state-preservation/SKILL.md) — Preserve and verify authorization state that language agents must maintain under token revocation, session expiry, and delegated-scope changes, and keep stored user approvals bound to the context they were granted in.
-- [`syscall-inferred-stateful-ifc-monitoring`](../skills/syscall-inferred-stateful-ifc-monitoring/SKILL.md) — Mediate OS-level agent command execution by running commands speculatively inside a per-directory OverlayFS and.
+- [`shared-console-async-simulation-mcp`](../skills/shared-console-async-simulation-mcp/SKILL.md) — Connect LLM agents to live, stateful, long-running simulation, CAD/CAE, or scientific computing engines via a 7-tool Model Context Protocol (`MCP`) server pairing zero-embedding BM25/hierarchical manual discovery with step-atomic live inspection, safe cycle-boundary interruption, and bidirectional human console-history coexistence.
 
 ## Sources
 

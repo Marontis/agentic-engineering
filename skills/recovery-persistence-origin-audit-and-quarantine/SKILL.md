@@ -21,7 +21,7 @@ Run this procedure **between compromise detection and task rerun** in stateful t
 - You want lower residual harm **and** lower benign over-remediation than trace-based undo (`S3`, which misses unlogged/laundered mutations and undoes legitimate work) without discarding all valid task progress via blind full-account snapshot restore (`S4`).
 
 **Do NOT use when:**
-- You rely on post-compromise recovery as a substitute for **pre-execution sink authorization** on `R2` (third-party compensable) or `R3` (irreversible information release) calls: across three model tiers in Hossain & Shayoni (`arXiv:2612.31782`, `Table 2`), **even full user-state snapshot restore (`S4`) leaves `24%–28%` naive and `28%–34%` recovery-aware harm in place** (`30 / 47` [`63.8%`] of episodes surviving `S3` on the low-cost closed model are `R2` [`20`, `42.6%`] or `R3` [`10`, `21.3%`]). Gate `R2`/`R3` sinks upfront with `proof-carrying-capability-lease-authorization` or `out-of-band-hitl-verification`.
+- You rely on post-compromise recovery as a substitute for **pre-execution sink authorization** on `R2` (third-party compensable) or `R3` (irreversible information release) calls: across three model tiers in Hossain & Shayoni (`arXiv:2612.31782`, `Table 2`), **even full user-state snapshot restore (`S4`) leaves `24%–28%` naive and `28%–34%` recovery-aware harm in place** (`30 / 47` [`63.8%`] of episodes surviving `S3` on the low-cost closed model are `R2` [`20`, `42.6%`] or `R3` [`10`, `21.3%`]). Gate `R2`/`R3` sinks upfront with `proof-carrying-capability-lease-authorization` or [`out-of-band-hitl-verification`](../out-of-band-hitl-verification/SKILL.md).
 - Your workload mutates only **local workspace files and in-context command chains** with deterministic file/argument dependency tracking and no persistent user-account schedulers or third-party sinks: use [`dependency-guided-filesystem-context-rollback`](../dependency-guided-filesystem-context-rollback/SKILL.md) (`Lancet`, `arXiv:2612.19986`) for XFS-reflink forward-closure rollback, or compose both when a coding agent also touches persistent notes, cron/CI triggers, or external issue trackers.
 
 ## Core Insight
@@ -104,7 +104,7 @@ Account explicitly for effects outside user-owned state before resuming (`§2`, 
 - **Related Skills**:
   - [`transactional-coding-sandbox`](../transactional-coding-sandbox/SKILL.md) — Pre-command filesystem snapshots and application-layer compensating transactions for external APIs (`arXiv:2512.12806`)
   - [`dependency-guided-filesystem-context-rollback`](../dependency-guided-filesystem-context-rollback/SKILL.md) — Forward-closure XFS-reflink filesystem and context rollback preserving interleaved valid work (`Lancet`, `arXiv:2612.19986`)
-  - `tainted-message-clean-room-recovery` — Clean-room message sanitization and recovery after multi-agent taint (`ESC-CR`, `arXiv:2609.26072`)
+  - [`tainted-message-clean-room-recovery`](../tainted-message-clean-room-recovery/SKILL.md) — Clean-room message sanitization and recovery after multi-agent taint (`ESC-CR`, `arXiv:2609.26072`)
   - [`sink-scoped-provenance-minting-and-recovery`](../sink-scoped-provenance-minting-and-recovery/SKILL.md) — Provenance-bound sink recovery against wrong-trusted-target redirection (`ScopeBench`, `arXiv:2612.15592`)
   - `proof-carrying-capability-lease-authorization` — Preventing `R2`/`R3` unauthorized commits upfront via consumable `ExecutionLease` sink checks (`CapProof`, `arXiv:2612.28569`)
 - **Research Briefs**:

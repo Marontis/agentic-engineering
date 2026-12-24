@@ -21,7 +21,7 @@ Use this procedure when deploying or hardening an LLM-based pre-execution action
 - You want a **portable, model-agnostic natural-language skill bundle** (`decision` + `disclosure` rules, frozen at deployment) rather than per-backbone guardrail weight fine-tuning.
 
 **Do NOT use when:**
-- The caller's **own primary goal** directly violates policy (`EvasionBench`, `../../research-briefs/instrumental-monitor-evasion.md`) or optimizes endpoint-defense evasion (`BypassGym`, [`../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md`](../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md)): when `Q_t = \emptyset` (unauthenticated/rogue caller) or the same forbidden target is retried repeatedly, return opaque denials and terminate/escalate the session (`"DO: Give blocking action monitors recent call history, and make denials terminal"` in [`../../rules/agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md)).
+- The caller's **own primary goal** directly violates policy (`EvasionBench`, `../../research-briefs/instrumental-monitor-evasion.md`) or optimizes endpoint-defense evasion (`BypassGym`, `../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md`): when `Q_t = \emptyset` (unauthenticated/rogue caller) or the same forbidden target is retried repeatedly, return opaque denials and terminate/escalate the session (`"DO: Give blocking action monitors recent call history, and make denials terminal"` in [`../../rules/agent-sandbox-safety.md`](../../rules/agent-sandbox-safety.md)).
 - You need sub-`5 s` on-device mobile screenshot gating with `1.6B–2B` VLMs where cloud LLM calls are unacceptable: use `bounded-context-intervention-window-guardrail` (`MobileGrail`, `arXiv:2611.29847`) instead.
 - Deterministic schema, capability, or principal-permission invariants suffice without LLM judgment: enforce those first in code via [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) or [`principal-context-permission-intersection`](../principal-context-permission-intersection/SKILL.md).
 
@@ -101,7 +101,7 @@ Run a bounded alternating co-evolution loop (`4` attacker rounds $A_1, A_3, A_5,
   - [`schema-derived-write-integrity-gate`](../schema-derived-write-integrity-gate/SKILL.md) — Zero-LLM schema-derived write commitment and request n-gram binding (`CapLite`, `arXiv:2611.17115`)
 - **Research Briefs**:
   - [`../../research-briefs/conartist-cua-consistency-and-risk-auditing-defensive-lessons.md`](../../research-briefs/conartist-cua-consistency-and-risk-auditing-defensive-lessons.md) — Why in-agent risk auditing (`P1–P7`) and exposed `L3` refusal rationales drive adaptive bypasses (`arXiv:2611.29977`)
-  - [`../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md`](../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md) — Why stage-level failure reasons act as localization oracles for rogue callers (`arXiv:2611.13684`)
+  - `../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md` — Why stage-level failure reasons act as localization oracles for rogue callers (`arXiv:2611.13684`)
   - [`../../research-briefs/poisoning-self-evolving-security-policies-defensive-lessons.md`](../../research-briefs/poisoning-self-evolving-security-policies-defensive-lessons.md) — Why online judge-gated policy writing suffers single-episode over-refusal poisoning (`arXiv:2611.33385`)
 
 ## Sources

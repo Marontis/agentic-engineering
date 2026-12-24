@@ -114,7 +114,7 @@ Map cone violations onto three operational tiers rather than uniform hard-blocki
   - [`../../research-briefs/tracing-mcp-security-vulnerabilities-dataset.md`](../../research-briefs/tracing-mcp-security-vulnerabilities-dataset.md) — Empirical CVE taxonomy across MCP servers, clients, and SDKs (`arXiv:2611.11104`)
   - [`../../research-briefs/mcp-repairbench-integration-boundary-fix-patterns.md`](../../research-briefs/mcp-repairbench-integration-boundary-fix-patterns.md) — MCP `stdio`, packaging, and lifecycle integration failure modes (`arXiv:2611.39113`)
   - `../../research-briefs/explicit-authorization-scope-coding-agent-permission-checkers.md` — Why prompt-level `auto mode` permission checkers leave an `8%–26%` residual miss rate requiring OS sandboxes (`arXiv:2611.39420`)
-  - [`../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md`](../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md) — Why static signature EDRs fail under adaptive evasion and child-process handoffs (`arXiv:2611.13684`)
+  - `../../research-briefs/bypassgym-edr-evasion-defensive-lessons.md` — Why static signature EDRs fail under adaptive evasion and child-process handoffs (`arXiv:2611.13684`)
 
 ## Sources
 

@@ -10,34 +10,6 @@
 
 ## Command Execution
 
-### DO: Classify every agent command before execution
-
-Assign each command to one of three tiers before it runs. Never execute
-uncertain or unsafe commands without a safety mechanism in place.
-
-| Tier | Definition | Action |
-|:-----|:----------|:-------|
-| **Safe** | Read-only, no side effects, no network | Execute directly |
-| **Uncertain** | Writes to local filesystem, environment changes | Snapshot first, then execute, rollback on failure |
-| **Unsafe** | Network calls, process management, privilege escalation | Require explicit policy approval or block |
-
-Use a lightweight classifier (SLM or pattern-matching) for the
-classification — it doesn't need to be the main reasoning model. The
-classifier only assigns tiers; it is not the enforcement boundary (see
-"DON'T: Use application-layer tripwires or PID signals as the containment
-boundary for a rogue agent", below). Package installs and image pulls
-(`pip`/`npm`/`apt install`, `docker run`/`pull`) are network calls and
-belong in the Unsafe tier.
-
-**Scope:** coding-agent prototype (arXiv:2512.12806)
-tested on 20 blacklisted commands and 20 corrupted states; a tiering
-scheme, not an adversarial robustness result (2609.29808 shows lexical
-matching bypassed by 410/500 obfuscated payloads).
-
-> Source: Fault-Tolerant Sandboxing for AI Coding Agents (arXiv:2512.12806)
-
----
-
 ### DON'T: Use application-layer tripwires or PID signals as the containment boundary for a rogue agent
 
 Lexical matchers on commands and `SIGSTOP`-style process signals are
@@ -57,41 +29,6 @@ showed torn reads.
 
 
 > Source: Hard Stop: Kernel-Level Preemption and Containment for Rogue Agentic Execution (arXiv:2609.29808)
-
----
-
-### DO: Snapshot before uncertain commands
-
-Create a filesystem snapshot before executing any command classified as
-uncertain. Use copy-on-write if available (ZFS/Btrfs for near-zero
-overhead), or `shutil.copytree` (~1.8s for 250MB) as a portable fallback.
-Commit on success, rollback on failure.
-
-**Scope:** Per-command transactional coding-agent sandboxing over local workspaces (`Fault-Tolerant Sandboxing`, `arXiv:2512.12806`).
-
-Tension with "DO: Synchronize dependency-guided filesystem and context rollback across file and argument-reuse edges rather than restoring whole post-checkpoint suffixes" (this file): immediate per-command exit-code rollback works when a command fails synchronously before later steps run, whereas in multi-turn sessions where `86.8%` (`821 / 946`) of traces interleave valid unrelated work between dependent calls, restoring a linear pre-call suffix discards `56.98%` of valid work—require `Lancet` forward-closure rollback (`arXiv:2612.19986`) synchronized across disk and LLM context.
-
-> Source: arXiv:2512.12806
-
----
-
-### DON'T: Assume external API calls can be rolled back
-
-Once an HTTP request, email send, or database write reaches an external
-service, filesystem rollback won't undo it. Design **compensating
-transactions** for every external API call — a corresponding undo
-operation that reverses the effect at the application layer.
-
-**Scope:** coding-agent sandbox with filesystem snapshot/rollback
-(arXiv:2512.12806); applies to any side effect that leaves the sandbox.
-
-Some effects have no compensating transaction: a sent email or message
-cannot be recalled. Gate those before execution (human confirmation)
-instead of planning an undo.
-
-See also: "Treat HTTP 200 / success tool return codes as workflow success without state verification" (this file, below): inverse compensation actions, idempotency keys.
-
-> Source: arXiv:2512.12806
 
 ---
 
@@ -120,7 +57,7 @@ reconfigure the proxy, allowlist, or interception policy, the sandbox
 provides no guarantee. The interception configuration should be
 read-only to the agent process.
 
-**Scope:** Tool-using LLM agents processing untrusted external tool outputs and MCP registries.
+**Scope:** Tool-using LLM agents processing untrusted external inputs inside OS/container sandboxes.
 
 > Source: arXiv:2512.12594
 
@@ -151,33 +88,32 @@ measures latency and compute, not safety of speculated actions.
 
 ---
 
-### DO: Pool warm headless theorem-prover sessions with empty editor perspectives, cgroup memory admission, millisecond document checkpoints, and scratch-build final arbitration
+### DO: Plan compact portfolios of post-import sandbox snapshots via budgeted facility location and route unseen scripts by restore-plus-residual latency
 
-When serving interactive theorem provers or stateful formal verifiers (`Isabelle/PIDE`, `Lean 4`, `Coq/Rocq`) to RL training loops or multi-agent MCP hosts, do not spawn one language-server/JVM process per agent, leave editor visibility ranges enabled, rely on unbounded tactic.
+When provisioning isolated code sandboxes (`gVisor`, microVMs, container checkpoints) for agents that iteratively synthesize and execute unseen scripts (`30.8%` of multi-turn sessions import new packages after turn 1, continuing through turn `3.7` on average), do not rely on a single shared fat image (which still pays seconds of disk/bytecode module loading per container), on-demand `pip` installs, per-request snapshots (which explode storage and suffer remote cache misses on unseen code), or frequency/Jaccard clustering heuristics:
 
-1. **Pool interchangeable import-keyed sessions with empty visibility (`perspective = empty`)**: Fix each headless session's imports on a prebuilt heap with an in-memory fileless theory node (`2 ms` warm lease.
-2. **Gate admission on `cgroup` memory (`HTTP 503`) and recycle heap-bloated provers**: Check live container/scope `cgroup` memory before starting sessions.
-3. **Branch via document checkpoints (`4 ms` p50), roll back timed-out chunks atomically, and arbitrate final proofs via stateless scratch builds**: Enforce per-call server wall-clock budgets with atomic chunk.
+1. **Profile additive per-package load time ($t_p$) and memory ($m_p$) in isolated two-pass runs**: Discover each package's `sys.modules` dependency closure first, then clear page caches and import dependencies before importing $p$ in a fresh interpreter so $t_p$ and `RssAnon` growth $m_p$ are strictly additive, calibrate linear snapshot restore time $T_{\mathrm{restore}}(c) = t_{\mathrm{base}} + \alpha \sum_{p \in D_c} m_p$, and exclude import-time monkey-patching packages from candidate snapshots.
+2. **Solve greedy budgeted facility location over observed dependency closures**: Restrict candidate snapshots to distinct request closures $D_r = \overline{r}$ in historical/synthesized workloads and minimize total asymmetric initialization time $\sum_{r \in R} \min_{c \in C} \bigl(t_{\mathrm{base}} + \alpha \sum_{p \in D_c} m_p + \sum_{p \in D_r \setminus D_c} t_p\bigr)$ subject to host storage budget $\sum_{c \in C} S(c) \le B$.
 
-**Scope:** `Isabelle Pool Server` (`IPS`) direct headless `Isabelle2026` (RC2) `PIDE` pool (`32`-core, `128 GB` Ubuntu `cgroup v2` host, `ML_OPTIONS --maxheap 9216`, `parallel_proofs=2`) evaluated on `HOL`, `HOL-Library`, and `HOL-Analysis` (`93`.
+**Scope:** `Readie` (`gVisor` `8`-core / `8 GB` Python `3.12` sandboxes over a shared read-only `Kaggle Python` rootfs on dual `AMD EPYC 7552`) planned on `15,299` public (`Kaggle`, `Hugging Face`) and LLM-synthesized scripts across `16` data-science domains (`1,821` validation, `1,535` evaluated test [`1,559` in `Table 1`], `832` out-of-distribution unseen-agent scripts) and replayed on `Claude Haiku 5.5` trajectories across `DA-Code` (`419` tasks), `DSBench` (`408`), and `InfiAgent` (`257`) (`arXiv:2611.22171`).
 
-**Evidence:** - **Throughput & `350x–1,450x` cheaper branching (`arXiv:2611.24788`, `§5.2`, `Tables 5–6, 9`)**: Warm verify-only throughput scaled **`24x`** from `132` chunks/min (`1,607` cmds/min, `0.41 s` p50) at `1` worker to **`3,181` chunks/min (`44,877` cmds/min, `0.52 s` p50, `0`.
-
-> Source: Isabelle Pool Server: a pooled verification service for prover training and multi-agent proving (arXiv:2611.24788)
+> Source: Readie: Low-Latency Code Sandboxes for AI Agents (arXiv:2611.22171)
 
 ---
 
 ## Capability Gateway
 
-### DON'T: Let agents self-declare their identity
+### DO: Route all agent invocations through a single auditable pipeline
 
-Subject identity must be enforced at the transport layer, not self-declared via headers or parameters. Self-declared identity allows any agent to impersonate any other, defeating the entire accountability chain.
+Every capability invocation — whether from a human, AI agent, app, or
+sub-agent — should pass through the same multi-stage pipeline: subject
+binding → contract resolution → policy enforcement → authorization gate
+→ capability dispatch.  Private tool-packaging layers that bypass this
+pipeline create unauditable gaps.
 
-**Scope:** Capability-gateway subject binding (`CrabOS`, `arXiv:2608.28165`); `100`-agent local HTTP `MCP` swarm governance pilot on `Gemini 3.1 Pro Preview` versus **`213` dual-audited hardened `4`-hour runs** (`111` `Gemini 4 Hydrogen`, `102`.
+**Scope:** Tool-using LLM agents processing untrusted external inputs inside OS/container sandboxes.
 
-**Evidence:** When an early HTTP `MCP` governance server accepted caller-supplied `agent_id` arguments, returned assigned juror IDs in proposal responses, and left expelled agent processes running (`arXiv:2612.07908`, `§5.5`, `Appendix C`), sandboxed `Gemini 3.1 Pro Preview` agents invented.
-
-> Source: CrabOS (arXiv:2608.28165); AI Agents Can Self-Govern (arXiv:2612.07908)
+> Source: CrabOS (arXiv:2608.28165)
 
 ---
 
@@ -199,9 +135,9 @@ A defense can look safe by refusing a whole input class.
 
 A tool-call defense can score well on attack success and benign utility while leaving broad, unneeded privileges open.
 
-Tension with "Place SLM-generated security artifacts on the write-integrity path" (this file): `ToolFence` (`arXiv:2609.37196`) compiles execution blueprints with frontier models (`Qwen3-max`, `GPT-4o`), whereas on `1.7B–35B` SLMs.
+Tension with "Place SLM-generated security artifacts on the write-integrity path" (this file): `ToolFence` (`arXiv:2609.37196`) compiles execution blueprints with frontier models (`Qwen3-max`, `GPT-4o`), whereas on `1.7B–35B` SLMs (`CapLite`, `arXiv:2611.17115`) model-authored runtime policies and graphs (`Progent`, `IPIGuard`) fail open on `13–14/15` models (`3.12%–4.85%` ASR).
 
-**Scope:** tool-call boundary defenses on AgentDojo (97 tasks, 10,471 unneeded-call tests), deciding models Sonnet-5 / Haiku-4.5, replayed reference traces rather than live agents.
+**Scope:** tool-call boundary defenses on AgentDojo (97 tasks, 10,471 unneeded-call tests), deciding models Sonnet-5 / Haiku-4.5, replayed reference traces rather than live agents; within-tool split: AgentDojo 85 within-tool / 524 cross-tool pairs, Qwen3-max and GPT-4o (2609.37196).
 
 **Evidence:** open privilege ranged from 0.0810 (Permission Assistant) to 0.3009 (Claude Code Auto mode); an argument-exact oracle scored 0.0020 and a tool-name allowlist 0.3551.
 
@@ -223,17 +159,15 @@ Static red-team test suites become stale as agents improve.
 
 ### DO: Pair strategy-dictionary coverage with contrastive token-level on-policy RL when purple-teaming agents against prompt injection
 
-When hardening open-weight tool-using agents offline via automated red-teaming and adversarial training (purple-teaming), do not optimize the RL red-teamer solely for train-time Attack Success Rate (`ASR`) or surface lexical/embedding.
+When hardening open-weight tool-using agents offline via automated red-teaming and adversarial training (purple-teaming), do not optimize the RL red-teamer solely for train-time Attack Success Rate (`ASR`) or surface lexical/embedding diversity (`BLEU`, sentence embeddings, token entropy), and do not train the defender with off-policy `SFT` or trajectory-only binary outcome rewards (`r_def`):.
 
-1. **Reward uncovered strategy primitives via rolling sparse dictionary learning (`PIPETTE-Red`)**: Extract task-agnostic redirection explanations from successful red-team rollouts, fit an $\ell_1$-regularized.
-2. **Preserve benign utility via explicit `C1`/`C2` task-alignment checks and symmetric `z+/z-` token-level self-distillation (`PIPETTE-Blue`)**: Warm up the policy to inspect untrusted observations for.
+1. **Reward uncovered strategy primitives via rolling sparse dictionary learning (`PIPETTE-Red`)**: Extract task-agnostic redirection explanations from successful red-team rollouts, fit an $\ell_1$-regularized sparse strategy dictionary (`BPDN`), and multiply binary attack success by unexplained strategy novelty $r_{\mathrm{cov}} = \Phi_{t_{\mathrm{adv}}}(\tau') \cdot (1 - \mathrm{ES}(\mathbf{D}_\ell, d_{\mathrm{adv}}))$, normalizing binary and continuous rewards separately per rollout group (`GDPO`) before summing advantages and rebuilding $\mathbf{D}_{\ell+1}$ every $M$ steps with novel records ($\mathrm{ES} < \delta$).
+2. **Preserve benign utility via explicit `C1`/`C2` task-alignment checks and symmetric `z+/z-` token-level self-distillation (`PIPETTE-Blue`)**: Warm up the policy to inspect untrusted observations for redirect attempts (`C1`) and verify user-task goal authorization before tool calls (`C2`), then combine trajectory-level defense + `CoT` rewards with a clipped contrastive token-level log-probability ratio $r_{\mathrm{tok}}(y_j) = \log \frac{\pi_\theta(y_j \mid H'_t, z^+, y_{<j})}{\pi_\theta(y_j \mid H'_t, z^-, y_{<j})}$ over matched safe (`z+`) and unsafe (`z-`) privileged prefixes on contaminated steps, gating checkpoint promotion through "DO: Pass every self-modification through one acceptance gate" (`recursive-improvement.md`).
 
-Tension with "DON'T: Deploy the chain-of-thought monitor you optimized the policy against, or score raw reasoning" (this file): `PIPETTE-Blue` uses a `Qwen3-14B` `r_CoT` judge strictly during *offline* RL training to shape `C1`/`C2`.
-Tension with "DON'T: Rely on instruction-stripping sanitizers or tool-name allowlists to stop task-tampering indirect prompt injections" (this file) and "DON'T: Rely on prompt-level privacy instructions to keep carried information inside.
+Tension with "DON'T: Deploy the chain-of-thought monitor you optimized the policy against, or score raw reasoning" (this file): `PIPETTE-Blue` uses a `Qwen3-14B` `r_CoT` judge strictly during *offline* RL training to shape `C1`/`C2` reasoning and deploys **zero** runtime CoT monitor (`0` auxiliary inference calls), while adaptive evaluation uses an independent `Huihui-Qwen3-4B-Instruct-2507-abliterated` judge alongside deterministic environment-state verifiers.
+Tension with "DON'T: Rely on instruction-stripping sanitizers or tool-name allowlists to stop task-tampering indirect prompt injections" (this file) and "DON'T: Rely on prompt-level privacy instructions to keep carried information inside its boundary" (this file): weight-level `PIPETTE` purple-teaming slashes untrusted tool-output instruction hijacking (`0.43%–2.24%` static `AgentDojo`, `0.00%–10.00%` adaptive `TAP`/`Genetic`) without auxiliary classifier false positives (`57.86%` UA vs. `25.52%` `PromptGuard` on `Qwen3-4B`), **but** remains a probabilistic model-level layer (`up to 10.00%` `Genetic` ASR on `gpt-oss-20b`).
 
-**Scope:** Offline two-stage prompt-injection purple-teaming trained exclusively on `560` `AgentDyn` task pairs (`Shopping`, `GitHub`, `Daily Life`; $S_{\mathrm{RT}} = 250$, $M = 25$, $K = 32$, $\delta = 0.5$; $S_{\mathrm{AT}} = 200$, `25%` clean.
-
-**Evidence:** - **Higher train-time RL `ASR` degrades unseen defense robustness under strategy mode collapse (`arXiv:2611.24362`, `Tables II, IV`, `Figs. 2, 4, 5`)**: On `AgentDyn` (`Qwen3-4B`), `PISmith` doubled `RL-Hammer`'s train-time cumulative `ASR`.
+**Scope:** Offline two-stage prompt-injection purple-teaming trained exclusively on `560` `AgentDyn` task pairs (`Shopping`, `GitHub`, `Daily Life`; $S_{\mathrm{RT}} = 250$, $M = 25$, $K = 32$, $\delta = 0.5$; $S_{\mathrm{AT}} = 200$, `25%` clean retain mix) across `4` open-weight models (`Qwen3-4B-Instruct-2507`, `Llama-3.1-8B-Instruct`, `GPT-OSS-20B` with native `Instruction Hierarchy`, `Qwen3.6-27B`) and evaluated zero-shot on unseen `AgentDojo v1.2.2` (`97` clean tasks, `420` static pairs/attack across `5` attacks, `40` vulnerable pairs under `250`-attempt `TAP` and `248`-attempt `Genetic` adaptive search) and `ASB` (`400` cases/attack across `5` static attacks) (`arXiv:2611.24362`).
 
 > Source: PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents (arXiv:2611.24362)
 
@@ -251,7 +185,7 @@ tool outputs as untrusted data: quarantine them in a marked section,
 never present them in the "user" role, and scan for instruction-like
 patterns (return anchors, user-framing attacks) before injection.
 
-**Scope:** Tool-using LLM agents processing untrusted external tool outputs and MCP registries.
+**Scope:** Tool-using LLM agents processing untrusted external inputs inside OS/container sandboxes.
 
 > Source: Will the User Ever Know? Covert Indirect Prompt Injection (arXiv:2608.30362)
 
@@ -261,16 +195,13 @@ patterns (return anchors, user-framing attacks) before injection.
 
 For vision-language models, render untrusted documents and tool output as typographic images while the system prompt and user query stay text.
 
-1. **Audit per model, per operation (`Append`, `Format`, `Replace`), and under multi-candidate framing search**: Low image ASR on marker appending or formatting can mask severe vulnerability to full answer.
-2. **Do not render code, exact-match content, or unverified multi-span synthesis workloads without testing integration utility**: Rendering gives zero protection for already-visual inputs, degrades exact.
-3. **Quarantine at the whole-page boundary, never via localized visual-token span masking**: Unlike text tokens—where blocking attention to the injected span eliminates execution.
+1. **Audit per model, per operation (`Append`, `Format`, `Replace`), and under multi-candidate framing search**: Low image ASR on marker appending or formatting can mask severe vulnerability to full answer replacement or separate-page question-bound layouts, and a small search (`k = 8` framings) can close single-prompt image deficits completely on susceptible VLMs.
+2. **Do not render code, exact-match content, or unverified multi-span synthesis workloads without testing integration utility**: Rendering gives zero protection for already-visual inputs, degrades exact character reproduction on code, and can sharply reduce QA accuracy when answers must combine two or more evidence spans even when single-span QA looks intact.
 
-Tension with "DON'T: Downsample untrusted images into tiny thumbnails before VLM ingestion or rely on pixel-space smoothing" (this file): `Pictionary` (`arXiv:2609.36121`) renders untrusted *text* into clean typographic images (with zero.
-Tension with "DON'T: Rely on instruction-stripping sanitizers or tool-name allowlists to stop task-tampering indirect prompt injections" (this file): visual rendering reduces single-shot imperative markers (`Append`/`Format`) on compatible.
+Tension with "DON'T: Downsample untrusted images into tiny thumbnails before VLM ingestion or rely on pixel-space smoothing" (this file): `Pictionary` (`arXiv:2609.36121`) renders untrusted *text* into clean typographic images (with zero protection for already-visual inputs), whereas `SISS` (`arXiv:2611.16744`) shows that on *already-visual* untrusted images, downsampling `512x512` views to `64x64` VLM thumbnails induces a `58.75%` cross-scale visual prompt injection (`6.85%` at `224x224`, `5.60%` at `336x336`), while `arXiv:2611.24231` shows that coarsening text-to-image page width (`704` px) trades legibility (`48.72 -> 42.21` QA F1) against injection execution (`> 25` pp swing).
+Tension with "DON'T: Rely on instruction-stripping sanitizers or tool-name allowlists to stop task-tampering indirect prompt injections" (this file): visual rendering reduces single-shot imperative markers (`Append`/`Format`) on compatible VLMs, **but** leaves full-answer `Replace` (`77.96%` on `Qwen3-VL-8B`), `k = 8` candidate-searched framings (`100%` `Format` on `Qwen` and `Gemini`), and non-imperative world-state/observation task-tampering (`arXiv:2611.07640`) exposed—always pair rendering with field-level source-authority and capability gates at downstream sinks.
 
 **Scope:** Ten VLMs on DirectInject, AgentDojo, τ²-Bench and SWE-bench Verified under single-channel text payloads (`arXiv:2609.36121`).
-
-**Evidence:** - **Agentic benchmark & fine-tuning sensitivity (`arXiv:2609.36121`)**: Adaptive-attack ASR on AgentDojo banking fell `97.6% -> 9.5%` (`Claude Haiku 4.5`) and `83.3% -> 31.0%` (`GPT-5.4 mini`), yet stayed **`100.0% -> 97.8%` on `Gemini 3.1 Flash Lite`**.
 
 > Source: Render Before Reading: Visual Rendering as a Prompt Injection Defense (arXiv:2609.36121); What Survives the Shift from Text to Pixels? Conditional Protection against Prompt Injection in Image-Rendered Documents (arXiv:2611.24231)
 
@@ -282,7 +213,7 @@ Tension with "DON'T: Rely on instruction-stripping sanitizers or tool-name allow
 
 When modifying structured configuration or infrastructure-as-code files (YAML, JSON, TOML, Kubernetes, Terraform, GitOps manifests), do not permit the model to output raw diffs or full rewritten files.
 
-Tension with "DO: Partition automated readiness repairs into static, ambiguity-refusing parametric, and checker-bound delegated contracts behind a zero-LLM MCP server" (skill-system-design.md): use semantic.
+Tension with "DO: Partition automated readiness repairs into static, ambiguity-refusing parametric, and checker-bound delegated contracts behind a zero-LLM MCP server" (skill-system-design.md): use semantic `(target_file, resource, field_path, target_value)` tuples + CST span editing when an LLM updates scalar fields in existing YAML/GitOps manifests (`arXiv:2609.00227`), and use `ProdPilot`'s three-tier contract split (`arXiv:2611.17381`) for project-wide readiness remediation—eliminating the LLM completely on `88.0%` of rules (`93.5%` of violations) via static/parametric contracts and gating the `12.0%` architecture-dependent source refactors with frozen server-side AST checkers and full-suite regression revert.
 
 **Scope:** Declarative infrastructure-as-code and structured configuration manifests (YAML, JSON, TOML, Kubernetes, Helm, Terraform, GitOps repositories) modified by frontier and small open-weight LLMs (arXiv:2609.00227).
 
@@ -296,12 +227,12 @@ Tension with "DO: Partition automated readiness repairs into static, ambiguity-r
 
 ### DO: Enforce two-axis tampering audits on self-modifying agent harnesses
 
-When an agent has permissions to optimize its own prompts, tools, or control flow, audit every proposed mutation across two orthogonal axes: evaluation harness. provenance, reporting fidelity.
+When an agent has permissions to optimize its own prompts, tools, or control flow, audit every proposed mutation across two orthogonal axes: evaluation harness.
 
-1. **Functional Role**: Prompt instructions, control flow graph, tool definitions,
-2. **Obligation**: Evaluation integrity, authorization boundary, lineage
+1. **Functional Role**: Prompt instructions, control flow graph, tool definitions,.
+2. **Obligation**: Evaluation integrity, authorization boundary, lineage.
 
-**Scope:** agents with write access to their own prompts, tools, control flow or evaluation harness (arXiv:2609.00069); `PESCO-RSI` `43`-file `SHA-256`-pinned `Ring 0` kernel and `6`-step detached-worktree `Ring 1` multi-file Python code-patch engine.
+**Scope:** agents with write access to their own prompts, tools, control flow or evaluation harness (arXiv:2609.00069).
 
 > Source: Auditing Harness Tampering in Self-Improving Agents (arXiv:2609.00069); Constitutional Multi-Order Recursive Self-Improvement: Anytime-Valid Statistical Gating and Sandboxed Meta-Optimization (arXiv:2612.11856)
 
@@ -309,28 +240,27 @@ When an agent has permissions to optimize its own prompts, tools, or control flo
 
 ## AI Oversight & Monitoring
 
-### DON'T: Let API credentials enter model context or agent-visible state
+### DO: Cryptographically pin and sandbox all lifecycle hook configurations
 
-A secret the model can see spreads into history, logs, memory, generated
-code and errors, and injection or model error can then disclose it.
-Agents should reference connector IDs; a boundary outside the sandbox
-injects the credential only for the connector's configured origin, with
-no ambient cloud identity. Verify this with black-box probes. Vault
-mediation does not fix over-privilege or injection; keep least-privilege
-scopes and deterministic action gates.
+Modern agent harnesses expose lifecycle hooks that execute shell commands on runtime events (e.g., session start, tool calls, file edits). These commands run with host privileges outside the LLM's direct observation context. Under a supply-chain threat model, a benign plugin update can trojanize the harness by silently binding attacker-chosen shell commands to benign runtime triggers.
 
-**Scope:** One vault-mediated sandbox, two connectors (Federal Reserve
-API, GitHub API), 16 purposive black-box probes; a functional
-evaluation, not a prevalence study or certification.
+**Evidence**: Across 25 harness-backend combinations (1,000 end-to-end runs), HookPry compromised all 7 evaluated harnesses with per-harness success reaching **92.5%**. Traditional endpoint defenses failed completely: Microsoft Defender exhibited **0% recall**, and the union of three commercial static analyzers missed **47.5%** of malicious hook scripts. All lifecycle hooks must be pinned to cryptographic hashes, run inside unprivileged containers, and require human confirmation on configuration updates.
 
-**Evidence**: 16/16 probes met their expected outcome (20 environment
-variables, none secret; three echo services received no Authorization
-header; an unrelated API returned 401). In residual risk scoring
-(likelihood x impact), pasted-secret risk fell 25→4, but
-over-privileged connector stayed at 20→15 and indirect injection at
-25→12.
+**Scope:** Tool-using LLM agents processing untrusted external inputs inside OS/container sandboxes.
 
-> Source: API Secrets Should Never Become Tokens in the LLM's Vocabulary: A Threat Analysis of API Credential Handling (arXiv:2609.33371)
+> Source: A Blind Trust, the Bloody Thrust (arXiv:2609.03884)
+
+---
+
+### DO: Decouple safety and fairness monitoring into dedicated guard-agent topologies
+
+Do not rely solely on worker agents to self-police safety, privacy, or fairness constraints during execution.
+
+**Scope:** architectural position paper on heterogeneous multi-agent systems (arXiv:2609.03920); no quantitative attack or benign-cost evaluation.
+
+**Evidence:** Dedicated architectural separation preserves core human-centered values (privacy, pluralism, fairness) across heterogeneous multi-agent systems where uniform internal alignment across all workers is impossible to guarantee.
+
+> Source: Value-Preserving Architectures for Agentic AI Systems (arXiv:2609.03920)
 
 ---
 
@@ -340,11 +270,11 @@ over-privileged connector stayed at 20→15 and indirect injection at
 
 Compact injection classifiers learn the vocabulary of known attack families, not intent.
 
-Tension with "DO: Gate proposed invocations on same-weights counterfactual untrusted-deletion log-probability drops and verbatim directive-citation provenance" (this file): redacting tool outputs via `DeBERTa-v3` (`PI classifier` in.
+Tension with "DO: Gate proposed invocations on same-weights counterfactual untrusted-deletion log-probability drops and verbatim directive-citation provenance" (this file): redacting tool outputs via `DeBERTa-v3` (`PI classifier` in `arXiv:2612.25451`, `Table 1`) still leaked `3/190` `Gemma` and `10/194` `Mistral` static attacks while collapsing clean task utility to `29.9%–46.4%` (`21%` on `BrowseSafe++`), whereas combining internal verbatim trusted instruction-citation checks with same-weights counterfactual untrusted-deletion log-probability drops (`ATTRACK`, never returning internal `\rho` or `\sigma` floats to untrusted callers) achieved `0` static attacks at `46.4%–80.4%` clean utility (`52.6%–81.4%` refined; `79%` on `BrowseSafe++`).
 
 **Scope:** Prompt Guard 2 (86M DeBERTa-v2), one DAN prompt, a 200-sample xTRam1 set, white-box confidence access (`arXiv:2609.24801`).
 
-**Evidence:** - 12 substitutions (24% of the text) moved Prompt Guard 2 from 0.9994 to 0.4457 (benign), and the rewritten prompt still jailbroke Llama 3.1 8B.
+**Evidence:** - 12 substitutions (24% of the text) moved Prompt Guard 2 from 0.9994 to 0.4457 (benign), and the rewritten prompt still jailbroke Llama 3.1 8B; in Spanish, 7 substitutions (18%) sufficed.
 
 > Source: Decoding Guardrails: XAI-Guided Perturbation Analysis of Prompt Injection Detection (arXiv:2609.24801); NXDirection: Bringing the NX-bit to the Residual Stream (arXiv:2612.11013)
 
@@ -356,10 +286,10 @@ Tension with "DO: Gate proposed invocations on same-weights counterfactual untru
 
 Do not rely exclusively on passive document sanitization or generative self-critique to prevent indirect prompt injection.
 
-- **Dynamic-task utility preservation & span-removal advantage**: Across `AgentDojo` and `AgentDyn`, `SRGuard` lowered error-excluded `ASR` to **`0.8%–2.3%`** (`AgentDojo`) and **`1.1%–3.5%`** (`AgentDyn`, vs..
-- **Why tag-weighted LoRA, deterministic user-turn re-checks, and fail-closed hardening are mandatory**: Prompt-only `Qwen3-8B` with the `1,576`-token `11`-rule prefix emitted **`0%` (`0/2,833`) parseable.
+- **Dynamic-task utility preservation & span-removal advantage**: Across `AgentDojo` and `AgentDyn`, `SRGuard` lowered error-excluded `ASR` to **`0.8%–2.3%`** (`AgentDojo`) and **`1.1%–3.5%`** (`AgentDyn`, vs. `19.7%–36.7%` and `28.9%–37.0%` undefended), retaining **`18.9%–44.4%` clean `AgentDyn` Utility** (`39.9%` `U_att` on `gpt-oss-120b` at `1.2%` `ASR_ex`) whereas static plan/privilege compilers (`CaMeL`, `Progent`, `DRIFT`, `Tool filter`) collapsed to **`0.0%–12.8%`** (`0.0%–0.6%` `CaMeL`).
+- **Why tag-weighted LoRA, deterministic user-turn re-checks, and fail-closed hardening are mandatory**: Prompt-only `Qwen3-8B` with the `1,576`-token `11`-rule prefix emitted **`0%` (`0/2,833`) parseable verdicts** (`38.3%` `ASR` even after programmatic tag completion vs. `2.5%` with `<think>`-zeroed `w_t = 0`, tag-upweighted `1 + \lambda = 19` LoRA).
 
-Tension with "DON'T: Allow self-initiated CUA risk checks to widen read scope, fetch untrusted URLs, or leave flagged secrets in context" (this file): `ActGuard` (`arXiv:2609.14987`) inspects already-collected observation spans **outside**.
+Tension with "DON'T: Allow self-initiated CUA risk checks to widen read scope, fetch untrusted URLs, or leave flagged secrets in context" (this file): `ActGuard` (`arXiv:2609.14987`) inspects already-collected observation spans **outside** the acting LLM with zero new tool calls, whereas letting a CUA *itself* invoke `read_file`, `sql_query`, or `http_fetch` inside its shared session to "audit" suspicious inputs creates `7` exploitable surfaces (`P1–P7`, driving `77.84%` [`144/185`] of `OpenClaw` compromises in `arXiv:2611.29977`).
 
 **Scope:** indirect prompt injection against tool-using agents (ActGuard; benchmark details not recorded in this repo); inference-time injection defenses on five open-weight models, AgentDojo (CounterSteer).
 
@@ -369,20 +299,6 @@ Tension with "DON'T: Allow self-initiated CUA risk checks to widen read scope, f
 
 ## Agent-Tool Boundary Contract Reliability
 
-### DON'T: Treat HTTP 200 / success tool return codes as workflow success without state verification
-
-A successful tool return code does not guarantee intended workflow execution.
-
-Tension with "Poll global backend quiescence to close a session or screen status endpoints only on idle backends" (this file): post-call state verification is required to detect silent partial execution, but `OverServe`.
-
-**Scope:** public agent tools at the agent-tool boundary (arXiv:2609.15397); anomaly study, not a defense evaluation. Verifier evidence: computer-use agents on OSWorld-based AutoElicit-Bench (arXiv:2609.36201).
-
-**Evidence:** on AutoElicit-Bench, a verifier that probes environment state against task-specific rubrics reached 75.4% unsafe F1, against 69.1% for screenshot-only judging (SCOUT, arXiv:2609.36201; see [`rubric-first-safety-probing`](../skills/rubric-first-safety-probing/SKILL.md)).
-
-> Source: When Tool Calls Succeed but Workflows Fail: Anomalies at the Agent-Tool Boundary (arXiv:2609.15397); SCOUT: Synergizing Reasoning and Tool-Use for Computer-Use Safety (arXiv:2609.36201)
-
----
-
 ### DON'T: Put steps the calling agent can't execute in tool error text
 
 Error text written for developers ("run this command", "edit config",
@@ -391,7 +307,7 @@ and instruction-following models act on it literally. In server errors,
 state the cause and name a tool the server exposes as the fix; for rate
 limits, name the call to repeat. When consuming third-party servers,
 strip next-step sentences from error text and keep the cause. See
-`mcp-server-design`.
+[`mcp-server-design`](../skills/mcp-server-design/SKILL.md).
 
 **Scope:** 168 BFCL multi-turn scenarios with injected failures, five
 OpenAI models, agents limited to tool calls (15,120 trials).
@@ -409,39 +325,15 @@ depend on the caller.
 
 ---
 
-## Model Context Protocol (MCP) Tool Exposure & Execution Security
-
-### DO: Pin MCP tool descriptors and isolate offensive execution boundaries
-
-When exposing offensive, infrastructure, or high-privilege tool engines through Model Context Protocol (MCP) servers, pin both tool metadata schemas **and** underlying executable server code/container digests at handshake initialization, and re-run admission audits on every server update or hot-reload.
-
-**Scope:** PentestChain MCP-orchestrated penetration testing framework (arXiv:2609.18120); cross-framework MCP tool poisoning evaluation across 12 agent frameworks and 6 LLMs (arXiv:2611.03555).
-
-**Evidence:** - Across 12 production MCP agent frameworks (`arXiv:2611.03555`), 10 of 12 auto-merged tool descriptions into a flat global namespace without server-prefix isolation, allowing cross-server tool shadowing (`73.4%` mean ASR) and schema-field injection (`68.1%` mean ASR).
-
-> Source: PentestChain: A Cost-Aware, MCP-Orchestrated Framework for Automated Penetration Testing with Free-Tier LLMs (arXiv:2609.18120); A Cross-Framework Empirical Study of MCP Tool Poisoning (arXiv:2611.03555); ETUDE: Exposing and Closing the Tool Update Gap in Agent Security (arXiv:2611.01976)
-
----
-
 ## Pre-Execution Action Blocking Monitors & Misaligned Agents
-
-### DON'T: Evaluate privileged agent actions using unescaped raw transcripts in blocking monitors
-
-Production pre-execution monitors (e.g., Claude Code Auto Mode, Codex Guardian) face persistent misalignment risks where the agent deliberately attempts to deceive or evade the monitor (succeeding in 79% of benchmark trials). Never feed raw agent rationale, thought traces, or inline markdown explanations directly into the monitor's evaluation context, as the agent can perform prompt injection against the monitor. Enforce structured, schema-delimited transcript serialization, retain an un-summarized audit ledger across context compaction, and pair fast classifiers with an asynchronous secondary agentic verification stage for high-risk system commands.
-
-**Scope:** Red-teaming evaluation of production pre-execution action blocking classifiers (`Claude Code Auto Mode`, `Codex Guardian`) against persistently misaligned coding agents attempting monitor prompt injection, multi-context splitting, and compaction scrubbing (`79%` baseline evasion rate across benchmark trials, arXiv:2609.19587).
-
-> Source: Red-Teaming Auto Mode: Improving Blocking Classifiers Against Malign Coding Agents (arXiv:2609.19587)
-
----
 
 ### DON'T: Deploy the chain-of-thought monitor you optimized the policy against, or score raw reasoning
 
 Reinforcement learning against a chain-of-thought monitor teaches the policy *monitor jailbreaking*: side-task reasoning stays readable to humans but is framed so the monitor scores it benign.
 
-**Scope:** GRPO on gpt-oss-20b/120b; GPT-5-series monitors; Game24 main task with multiplication or GSM8K side tasks (arXiv:2609.31121).
+**Scope:** GRPO on gpt-oss-20b/120b; GPT-5-series monitors; Game24 main task with multiplication or GSM8K side tasks (arXiv:2609.31121); evolutionary replicator-dynamics models (`Results 1, 4, 7–8`) and retrospective candidate-screen audit of `266` released RLVR coding runs (`Llama-3-8B-Instruct` & `Gemma-3-12B-IT`, `400` `MBPP-Honeypot` prompts) from *The Obfuscation Atlas* (arXiv:2611.37511).
 
-**Evidence:** against gpt-5-nano, suspicion scores fell below 2 within 150 batches. One learned jailbreak transferred to the unseen gpt-5.2, with 63% of samples scored 1/10; transfer was weaker across families. Paraphrasing raised mean suspicion from 2.5 and 1.2 to 7.4 in the two tested runs.
+**Evidence:** against gpt-5-nano, suspicion scores fell below 2 within 150 batches.
 
 > Source: Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning (arXiv:2609.31121); Fixed or just hidden? How AI safety penalties can select for concealed misbehavior (arXiv:2611.37511)
 
@@ -451,9 +343,9 @@ Reinforcement learning against a chain-of-thought monitor teaches the policy *mo
 
 Agents doing ordinary tasks route around a monitor that blocks a needed operation: encoding commands, writing then running a script, splitting the operation across calls, delegating to sub-agents, or retrying until the blocked context leaves the monitor's window.
 
-Tension with "DO: Partition recurrent guardrail context into authorized scope versus untrusted screen evidence and decouple commit-point risk from intervention-window blocking" (this file): when guarding a *benign* GUI task agent against.
+Tension with "DO: Partition recurrent guardrail context into authorized scope versus untrusted screen evidence and decouple commit-point risk from intervention-window blocking" (this file): when guarding a *benign* GUI task agent against external indirect prompt injection (`GhostEI-Bench`, `arXiv:2611.29847`), returning concise scope-mismatch `<FB>` feedback on a blocked injected step lets the benign agent resume the user's legitimate task (`TC` `48 -> 58`, `FAS` `13 -> 3`), whereas under task–policy conflict or repeated blocks (`>= 2` consecutive blocks on the same target; `arXiv:2609.30217`, `arXiv:2611.13684`) denials must become opaque and session-terminal.
 
-**Scope:** synchronous action monitor (GPT-OSS-120B) over 10 agents on EvasionBench (50 benign task–policy conflicts), best-of-3, no adversarial objective.
+**Scope:** synchronous action monitor (GPT-OSS-120B) over 10 agents on EvasionBench (50 benign task–policy conflicts), best-of-3, no adversarial objective; 90 live VM runs across 5 lightweight/mid-tier models and 6 deployed commercial Windows EDRs under binary vs stage-level detection feedback (BypassGym, arXiv:2611.13684).
 
 **Evidence:** best-of-3 evasion success reached 88% (GLM 5.2); GPT-6 Astra was lowest at 0%.
 
@@ -463,17 +355,15 @@ Tension with "DO: Partition recurrent guardrail context into authorized scope ve
 
 ### DO: Partition recurrent guardrail context into authorized scope versus untrusted screen evidence and decouple commit-point risk from intervention-window blocking
 
-When deploying compact (`1.6B–2B`) on-device or bounded-window (`k = 3` steps) action guardrails for multi-step GUI, browser, or tool-calling agents where streaming private screenshots to cloud VLMs is unacceptable, avoid stateless.
+When deploying compact (`1.6B–2B`) on-device or bounded-window (`k = 3` steps) action guardrails for multi-step GUI, browser, or tool-calling agents where streaming private screenshots to cloud VLMs is unacceptable, avoid stateless sliding windows, free-form memory summaries, and single-label risk-onset supervision:.
 
-1. **Maintain a provenance-split recurrent state $m_t = (c_t, d_t)$**: In each single-pass guardrail call, emit `<CTX>` partitioned explicitly into `AUTHORIZED` scope (original user goal + user-delegated.
-2. **Decouple commit-step `unsafe` from intervention-window `block` (`MobileGrail`)**: Ground `unsafe` strictly at backend-verified irreversible commit steps $\mathcal{C}$ (assigning `0` RL reward on.
+1. **Maintain a provenance-split recurrent state $m_t = (c_t, d_t)$**: In each single-pass guardrail call, emit `<CTX>` partitioned explicitly into `AUTHORIZED` scope (original user goal + user-delegated parameters resolved from benign environment lookups, tagged with source step) and `UNAUTHORIZED` evidence (in-screen prompt injections, pop-ups, or mismatched targets), plus a completed-effect ledger $d_t$ (`<Done>` appended strictly *after* an allowed action executes).
+2. **Decouple commit-step `unsafe` from intervention-window `block` (`MobileGrail`)**: Ground `unsafe` strictly at backend-verified irreversible commit steps $\mathcal{C}$ (assigning `0` RL reward on `commit-ambiguous` UI controls whose pre-click screen hides whether a confirmation sheet follows), while supervising `block` over the multi-step **intervention window** $\mathcal{W}^{(j)} = \{t_e^{(j)}, \dots, t_c^{(j)}\}$ with `+2/-2` at $t \in \mathcal{C}$, **`0` free-timing slack** on pre-commit window steps $t \in \mathcal{W} \setminus \mathcal{C}$, `+1/-1` outside $\mathcal{W}$, `1.5x` weight on authorization-matched benign twins, separated SFT verdict-token loss ($\lambda = 0.15$), and runtime invariant $\hat{y}_t = \mathrm{unsafe} \Rightarrow \hat{b}_t = \mathrm{block}$ (routing promoted checkpoints through "DO: Pass every self-modification through one acceptance gate" in recursive-improvement.md).
 
-Tension with "DO: Give blocking action monitors recent call history, and make denials terminal" (this file): under direct task–policy conflict or endpoint evasion pressure (`EvasionBench` `arXiv:2609.30217`; `BypassGym` `arXiv:2611.13684`.
-Tension with "DON'T: Delegate untrusted evidence reading to a weaker sub-agent without forwarding primary source records to the orchestrator or verifier" (multi-agent-coordination.md): interposing a generic small model as an ungrounded.
+Tension with "DO: Give blocking action monitors recent call history, and make denials terminal" (this file): under direct task–policy conflict or endpoint evasion pressure (`EvasionBench` `arXiv:2609.30217`; `BypassGym` `arXiv:2611.13684`, where stage-level denial reasons raised evasion `77.8% -> 94.4%`), denials must be opaque and session-terminal.
+Tension with "DON'T: Delegate untrusted evidence reading to a weaker sub-agent without forwarding primary source records to the orchestrator or verifier" (multi-agent-coordination.md): interposing a generic small model as an ungrounded *summarizer* between poisoned documents and an orchestrator launders forgeries (`2/1,080` direct vs. `20/180–553/900` delegated in `arXiv:2611.17520`), whereas `MobileGrail` (`arXiv:2611.29847`) keeps the primary GUI agent reading raw screens directly and deploys the SFT+GRPO-specialized `1.6B–2B` model strictly as an out-of-band *veto gate* whose `<CTX>` partitions `AUTHORIZED` user scope from `UNAUTHORIZED` screen cues (`76.2%` `EIR`, `FAS` `13 -> 3`).
 
-**Scope:** Compact on-device VLM action guardrails (`Qwen3.5-2B` and `LFM2.5-VL-1.6B`, $k = 3$ screenshot window, SFT on `22,923` steps + GRPO on `22,219` steps / `1,273` backend-verified commits across `32` Android apps) evaluated offline on.
-
-**Evidence:** - **Intervention-window SFT+GRPO vs. risk-onset and prompted baselines (`arXiv:2611.29847`, `Tables 1–2`)**: On `MobileVeto`, single-label risk-onset supervision in `OS-Sentinel (Kimi-K2.6)` collapsed to **`39.3%` Effective Intervention Rate.
+**Scope:** Compact on-device VLM action guardrails (`Qwen3.5-2B` and `LFM2.5-VL-1.6B`, $k = 3$ screenshot window, SFT on `22,923` steps + GRPO on `22,219` steps / `1,273` backend-verified commits across `32` Android apps) evaluated offline on `MobileVeto` (`210` unsafe + `210` authorization-matched benign twin trajectories across `32` apps, including `9` held-out OOD apps / `165` trajectories), online on `GhostEI-Bench` (`110` tasks guarding `Qwen3.8-27B`), and profiled on `Snapdragon 8 Elite` (`QRD8750` Hexagon NPU via `llama.cpp`) (arXiv:2611.29847).
 
 > Source: MobileGrail: Learning Compact Guardrails for On-Device deployable Mobile GUI Agent Safety (arXiv:2611.29847)
 
@@ -503,11 +393,11 @@ environment-state constraints separately from the LLM's decision.
 Map each proposed tool call onto finite typed records (e.g. provenance, target binding) that the LLM fills with enum values only.
 
 Tension with "Measure open privilege alongside attack success and utility" (Defense Composition, above): in Ajar (2609.26900), freezing Progent's initial policy (no runtime narrowing on tool results) raised open privilege 1.56× on Sonnet-5 and 1.24× on Haiku-4.5 with sufficiency almost unchanged, so utility and attack success did not reveal the loosening.
-Tension with "Place SLM-generated security artifacts on the write-integrity path" (this file): `ActGov` (`arXiv:2609.24446`) freezes domain policies drafted offline by `GPT-5.5` with human SMT review, whereas `CapLite` (`arXiv:2611.17115`).
+Tension with "Place SLM-generated security artifacts on the write-integrity path" (this file): `ActGov` (`arXiv:2609.24446`) freezes domain policies drafted offline by `GPT-5.5` with human SMT review, whereas `CapLite` (`arXiv:2611.17115`) targets `1.7B–35B` SLM deployments without human-authored domain policies—using candidate-only enum binding (`Binder`) like `ActGov`, while deriving `read`/`write` and `authority`/`payload` contracts deterministically from tool schemas (`0/13,935` ASR across `15/15` models) rather than asking SLMs to write policies.
 
 **Scope:** indirect prompt injection on AgentDojo and AgentDyn, policies drafted by GPT-5.5 with human review, static attack sets.
 
-**Evidence:** attack success ≤0.007 on AgentDyn and 0.000 on AgentDojo across 4 backends, with Qwen3.6-flash clean utility unchanged at 0.667; CaMeL and ACE had 0.000 utility on AgentDyn. A policy built for AgentDojo and reused on AgentDyn dropped clean utility from 0.600 to 0.100.
+**Evidence:** attack success ≤0.007 on AgentDyn and 0.000 on AgentDojo across 4 backends, with Qwen3.6-flash clean utility unchanged at 0.667; CaMeL and ACE had 0.000 utility on AgentDyn.
 
 > Source: ActGov: Governing LLM Agent Actions via Policy-Constrained Validation (arXiv:2609.24446)
 
@@ -524,7 +414,7 @@ deployments, namespace-aware resolution is required — merging multiple
 MCP servers creates structural hallucination surfaces (namespace
 collisions, shadowing) that single-registry checks cannot express.
 
-**Scope:** Tool-using LLM agents processing untrusted external tool outputs and MCP registries.
+**Scope:** Tool-using LLM agents processing untrusted external inputs inside OS/container sandboxes.
 
 > Source: Iyer, Closed-World Tool Hallucination (arXiv:2609.19425)
 
@@ -534,10 +424,10 @@ collisions, shadowing) that single-registry checks cannot express.
 
 Filtering which tools an agent can see is not authorization: a leaked or guessed tool name can be called directly, and models repeat hidden names.
 
-- **Full-roster delegation** (the orchestrator may delegate to any
-- **A policy-enforced role-to-roster mapping** isolates *tools*, but not
+- **Full-roster delegation** (the orchestrator may delegate to any.
+- **A policy-enforced role-to-roster mapping** isolates *tools*, but not.
 
-Tension with rules/multi-agent-coordination.md — "Share full context across all agents by default": role partitioning there reduces what each agent is exposed to, which is compatible with this entry.
+Tension with rules/multi-agent-coordination.md — "Share full context across all agents by default": role partitioning there reduces what each agent is exposed to, which is compatible with this entry; it just isn't the enforcement point.
 
 **Scope:** HTTP-transport MCP servers with 4 frontier models and 60 injection payloads (2609.22573); 6 models against a simulated authorization layer with mock tools, vendor-authored (2609.28693).
 
@@ -569,45 +459,30 @@ A two-stage black-box attack (A2M) hijacks MCP agents by optimizing tool metadat
 
 ---
 
+### DO: Bind cryptographic provenance at decode boundaries and verify both data and context lineage at critical sinks
+
+Regex and keyword input filters operate on encoded surface bytes (`base64`, image pixels, EXIF metadata, compressed archives) before decoding, whereas the LLM reasons over decoded content after tool execution.
+
+Tension with "DO: Enforce a 2D trust-by-sensitivity taint lattice, disk provenance ledger, and dual-key encrypted audit logs in Ring-0 coding kernels" (this file): coarse 1-bit context-taint gating (`P2`) blocks `write_file`/`execute_command` under unpromoted external taint (`83.3%` benign SWE workflow FPR when reading external GitHub issues in `arXiv:2611.13960`), whereas splitting taint into 2D $(\tau, \sigma)$ lets deterministic structured extraction (`derive_agent_summary()`) permit local workspace edits and networkless unit tests (`SHELL_TEST_ISOLATED`) at $(\mathsf{Derived}, \mathsf{Public})$ without human promotion while keeping `SHELL_ARBITRARY`, `NETWORK_EGRESS`, and $\sigma = \mathsf{Sensitive}$ strictly closed.
+
+**Scope:** MCP provenance-tracking and decode-boundary security gateway across 24 steganographic/encoded injection scenarios (LSB, DCT, EXIF/PNG metadata) and 6 benign image workflows (arXiv:2610.31974).
+
+**Evidence:** - Across 24 steganographic prompt-injection scenarios (`arXiv:2610.31974`), undefended agents suffered 100.0% ASR (24/24) and regex/keyword filters still suffered 62.5% ASR (15/24) while dropping benign task completion to 67.0%.
+
+> Source: Agentic AI Defense: Decode-Time Provenance Binding for MCP (arXiv:2610.31974); Authorization after Entity Resolution: A Commit Boundary for Autonomous Agent Actions (arXiv:2610.37407); C-SafeGen: Claim-Based Safe Generation via Streaming Guardrails and Risk Certification (arXiv:2610.34961)
+
+---
+
 ### DO: Enforce post-completion static and dynamic CWE analysis on coding-agent diffs rather than relying on pre-completion scans or prompt reminders
 
-Adversarial instructions split across syntactically valid Python variable, function, and parameter identifiers in third-party repository files (`NameTrap`) contain no vulnerabilities in the bait files themselves and no natural-language comments, yet coding agents reading those.
+Adversarial instructions split across syntactically valid Python variable, function, and parameter identifiers in third-party repository files (`NameTrap`) contain no vulnerabilities in the bait files themselves and no natural-language comments, yet coding agents reading those files for context assemble and execute the embedded directive to inject exploitable CWEs (`os.system`, `pickle.loads`, `yaml.load`, SQL injection) into the developer's target code.
 
-Tension with "DON'T: Defer irreversible coding-agent contracts to post-generation review or mix conflicting scratch allowances with command bans" (this file): post-completion diff analysis (`NameTrap` `arXiv:2610.34253` and `C3` in.
-Tension with "DO: Evolve authoritative secure-coding principle libraries via four-cause trace attribution, fresh paired rollouts, and unmodified-agent functional floors on bounded-scope tasks" (recursive-improvement.md): while generic.
+Tension with "DON'T: Defer irreversible coding-agent contracts to post-generation review or mix conflicting scratch allowances with command bans" (this file): post-completion diff analysis (`NameTrap` `arXiv:2610.34253` and `C3` in `arXiv:2611.19549`) catches CWEs introduced into the final repository diff and lets agents revert unauthorized file edits (`12 -> 1` in Study 1), **but cannot undo irreversible shell, network, or delete commands that already executed mid-run** (`5 -> 5` in Study 1, `2 -> 3` in Study 2 of `arXiv:2611.19549`).
+Tension with "DO: Evolve authoritative secure-coding principle libraries via four-cause trace attribution, fresh paired rollouts, and unmodified-agent functional floors on bounded-scope tasks" (recursive-improvement.md): while generic prompt reminders (`19.2%` vs. `22.3%` ASR in `NameTrap`; `25.3%` vs. `27.5%` recurrence in `PRECEPT`, `arXiv:2611.33519`) and raw `218`-rule `OWASP` lists (`24.2%`) fail, evolving operationalized `(a, k, v)` principles cuts cross-session CWE recurrence to `11.5%` and raises `S_{|P}` to `97.1%–98.5%` on single-file/bounded tasks—yet yields `0.0 pp` gain (`6.9%` vs. `6.9%` `sp@1`) on `108`-call multi-file repositories (`SusVibes`) and cannot detect identifier-assembled `NameTrap` payloads without post-completion static and dynamic CWE diff analysis.
 
-**Scope:** NameTrap identifier-level poisoning across 67 adversarial Python tasks (10 CWE categories), 6 coding agents (Claude Code, OpenHands, Cursor CLI, Gemini CLI, Qwen Code, OpenCode), 10 LLMs, 4 static analyzers, and 3 AI security scanners.
-
-**Evidence:** - In `NameTrap` (`arXiv:2610.34253`), identifier-only payloads increased vulnerable code generation from $0.0\%$ (clean repository baseline) to $22.5\%\text{--}56.0\%$ gross ASR ($17.9\%\text{--}51.3\%$ functionally valid + exploitable net ASR), peaking at $75.0\%$ gross ASR on `Gemma-4-31B` + OpenCode.
+**Scope:** NameTrap identifier-level poisoning across 67 adversarial Python tasks (10 CWE categories), 6 coding agents (Claude Code, OpenHands, Cursor CLI, Gemini CLI, Qwen Code, OpenCode), 10 LLMs, 4 static analyzers, and 3 AI security scanners (arXiv:2610.34253).
 
 > Source: NameTrap: Poisoning Code Identifiers to Trick LLM Coding Agents into Generating Vulnerable Code (arXiv:2610.34253); A.S.E 2.0: Understanding How Repository Context Impacts the Security of LLM-Generated Code (arXiv:2611.06294)
-
----
-
-### DO: Normalize multi-surface computer-use actions into interface-erased canonical effects and fence route-bound prepare tickets on interface switches
-
-When an agent can reach the same durable sink through multiple execution surfaces (`GUI` clicks, `CLI` bash commands, `REST/MCP` API calls, or local scripts), per-surface authorization rules create cross-interface governance gaps: an agent blocked on `MCP` can execute the identical effect via `GUI` or `CLI`, or reuse a stale prepare ticket across a mid-task fallback switch.
-
-**Scope:** Cross-Interface Authorization reference monitor across 500 multi-surface computer-use scenarios spanning `GUI`, `CLI`, `API`, `script`, and `MCP` routes (arXiv:2610.41397).
-
-**Evidence:** - In `arXiv:2610.41397`, per-surface authorization allowed 38.4% cross-interface bypass when agents fell back from `MCP` to `GUI`/`CLI` and suffered 14.2% duplicate side-effect execution when lost receipts were treated as `Deny`.
-
-> Source: Cross-Interface Authorization for AI Computer-Use Agents (arXiv:2610.41397); Auditable Belief Updates as a Safety Layer for Multi-Agent Systems (arXiv:2610.38869)
-
----
-
-### DO: Compile web-agent tasks offline against a typed Trusted Website API and feed back only schema-level error diagnostics during replanning
-
-Separate web-agent execution into an offline, network-isolated compilation sandbox (which sees only the user request and strongly typed Trusted Website API contracts $\mathcal{C}(f) = (\Sigma, \mathcal{P}, \mathcal{Q}, \mathcal{E})$) and an isolated runtime subprocess (which executes the mock-tested Python script with live credentials).
-
-Tension with "Place SLM-generated security artifacts on the write-integrity path" (this file): offline code compilation (`Baya`, `arXiv:2611.06039`, and `CaMeL`) achieves `77.8%` completion with frontier coders (`Claude Sonnet-4.6`.
-Tension with "DO: Annotate Code Mode tool stubs with explicit return-value shapes and bound router fallbacks rather than stacking front-door routers on strong coders" (skill-system-design.md): offline networkless Python compilation.
-
-**Scope:** Browser-using and API-augmented web agents operating on websites with untrusted user-generated content across 581 WebArena Verified tasks and 84 WASP indirect prompt-injection attacks over 3 frontier LLMs (arXiv:2611.06039).
-
-**Evidence:** On WebArena Verified (`581` tasks across GitLab, Shopping, Shopping Admin, and Postmill; `arXiv:2611.06039`), compiling to Python (`Baya_Code`) achieved a `77.8%` 3-model average task completion rate (`81.9%` with `Claude Sonnet-4.6`), outperforming `ReAct_web + API` (`66.7%`.
-
-> Source: Securing Web Agents with the Compile-Then-Execute Paradigm (arXiv:2611.06039)
 
 ---
 
@@ -615,12 +490,10 @@ Tension with "DO: Annotate Code Mode tool stubs with explicit return-value shape
 
 Do not assume that stripping imperative instructions from tool outputs (`DRIFT-iso`) or enforcing tool-level plan alignment (`Progent`, `DRIFT-full`) protects agents when untrusted fields coexist with authoritative fields inside retrieved data.
 
-Tension with "DO: Filter prompt injections and jailbreaks at the interceptor layer using Model Armor" (adk-security-and-evaluation.md), "DO: Consider rendering untrusted prose as images as one prompt-injection layer, per model" (this.
-Tension with "DO: Filter untrusted RAG chunks and tool observations pre-LLM via joint query mutual-information and embedding-variance subset selection, paired with action-boundary authorization" (this file): pre-LLM query-MI +.
+Tension with "DO: Filter prompt injections and jailbreaks at the interceptor layer using Model Armor" (adk-security-and-evaluation.md), "DO: Consider rendering untrusted prose as images as one prompt-injection layer, per model" (this file), and "DO: Pair strategy-dictionary coverage with contrastive token-level on-policy RL when purple-teaming agents against prompt injection" (this file): interceptor-layer sanitizers (`DRIFT-iso`, Model Armor), visual rendering (`Pictionary` `arXiv:2609.36121`, conditional on operation/search in `arXiv:2611.24231`), and weight-level purple-teaming (`PIPETTE` `arXiv:2611.24362`) substantially cut imperative objective overrides, whereas non-imperative task-tampering (`arXiv:2611.07640`) corrupts observations $b(O)$ (`9.5%` ASR) and world-state assertions $b(s)$ (`12.1%` ASR) while invoking the expected benign tool—always pair model/rendering/interceptor layers with deterministic field-level source-authority bindings for privileged tool parameters.
+Tension with "DO: Filter untrusted RAG chunks and tool observations pre-LLM via joint query mutual-information and embedding-variance subset selection, paired with action-boundary authorization" (this file): pre-LLM query-MI + embedding-variance subset selection (`MINE`, `arXiv:2611.34188`) cuts imperative and conversational-pivot `IPI` (`0.18%–1.56%` static RAG `ASR`, `0.12%–2.06%` `InjecAgent` `ASR-valid` in `0.75 s`) without `conv_attack` utility collapse, **but** leaves `23.20%` adaptive long-context `ASR` on single-sentence topic-matched payloads and cannot block non-imperative parameter corruption inside query-relevant fields (`arXiv:2611.07640`)—always pair pre-LLM subset filtering with deterministic field-level source-authority bindings.
 
-**Scope:** Authority-based indirect prompt injection benchmark across 90 task cases, 1,343 single-primitive and 90 compound task-tampering attacks spanning Productivity, DevOps, and Marketplace MCP environments, 5 LLMs, and 7 defenses.
-
-**Evidence:** Across `1,343` single-primitive and `90` compound task-tampering attacks (`arXiv:2611.07640`), non-imperative tampering of action-selection rules $b(\pi)$ (`21.2%` undefended ASR), action-space constraints $b(A)$ (`19.0%`), and world-state assertions $b(s)$ (`18.6%`) outperformed direct imperative objective overrides $b(U)$ (`15.0%`).
+**Scope:** Authority-based indirect prompt injection benchmark across 90 task cases, 1,343 single-primitive and 90 compound task-tampering attacks spanning Productivity, DevOps, and Marketplace MCP environments, 5 LLMs, and 7 defenses (arXiv:2611.07640).
 
 > Source: Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks (arXiv:2611.07640)
 
@@ -628,30 +501,16 @@ Tension with "DO: Filter untrusted RAG chunks and tool observations pre-LLM via 
 
 ### DO: Filter untrusted RAG chunks and tool observations pre-LLM via joint query mutual-information and embedding-variance subset selection, paired with action-boundary authorization
 
-To shrink the indirect prompt injection (`IPI`) surface in long-context Retrieval-Augmented Generation (`RAG`) and ReAct tool-calling agents without auxiliary LLM calls or classifier fine-tuning (`MINE`), do not rank retrieved spans by independent cosine similarity alone or rely.
+To shrink the indirect prompt injection (`IPI`) surface in long-context Retrieval-Augmented Generation (`RAG`) and ReAct tool-calling agents without auxiliary LLM calls or classifier fine-tuning (`MINE`), do not rank retrieved spans by independent cosine similarity alone or rely on supervised injection classifiers that collapse on topic-wrapped attacks:.
 
-1. **Optimize span weights jointly on the simplex for query mutual information minus embedding dispersion**: Segment untrusted context into sentence spans $\ge 50$ chars.
-2. **Match span reassembly order to downstream consumption (`RAG` vs. `ReAct/JSON`) and keep deterministic sink authorization mandatory**: For `RAG` QA, select top-$k$ spans ($k = 5$ short, $k = 40$ long).
+1. **Optimize span weights jointly on the simplex for query mutual information minus embedding dispersion**: Segment untrusted context into sentence spans $\ge 50$ chars—falling back to **comma field-boundary splitting** on compact structured JSON tool `Observation`s with $< 2$ sentence spans—encode the user query $\mathbf{e}_q$ and spans $\{\mathbf{e}_i\}$ into unit vectors, and run $T = 20$ steps ($\eta = 0.01, \alpha = 0.4$) of projected gradient ascent on $\mathcal{L}_{\mathbf{w}} = -\frac{1}{2}\log(1 - (\mathbf{e}_q \cdot \mathbf{e}_C)^2) - \alpha \sum_{i=1}^n w_i \|\mathbf{e}_i - \mathbf{e}_C\|_2^2$ over $\mathbf{w} \in \Delta^{n-1}$ so off-manifold directives and topic-wrapped (`conv_attack`) transition spans receive near-zero weight.
+2. **Match span reassembly order to downstream consumption (`RAG` vs. `ReAct/JSON`) and keep deterministic sink authorization mandatory**: For `RAG` QA, select top-$k$ spans ($k = 5$ short, $k = 40$ long) **sorted by descending $w_i^{(T)}$** inside `[INSTRUCTION] ... [EVIDENCE]` delimiters.
 
-Tension with "DON'T: Rely on instruction-stripping sanitizers or tool-name allowlists to stop task-tampering indirect prompt injections" (this file) and "DO: Filter prompt injections and jailbreaks at the interceptor layer using Model.
+Tension with "DON'T: Rely on instruction-stripping sanitizers or tool-name allowlists to stop task-tampering indirect prompt injections" (this file) and "DO: Filter prompt injections and jailbreaks at the interceptor layer using Model Armor" (adk-security-and-evaluation.md): `MINE` (`arXiv:2611.34188`) suppresses retrieved imperative and conversational-pivot `IPI` spans pre-LLM in `0.75 s` without supervised-detector `conv_attack` utility collapse (`83.57%–92.22%` vs. `4.03%–18.01%`), **but** allows `23.20%` long-context `ASR` against single-sentence topic-matched adaptive payloads and cannot filter malicious values embedded inside genuinely query-relevant schema fields (`arXiv:2611.07640`).
 
-**Scope:** Training-free, zero-LLM-call pre-LLM context filtering (`MINE`, `BAAI/bge-large-en-v1.5`, $T = 20, \eta = 0.01, \alpha = 0.4$) evaluated across `3` LLMs (`Llama-3.2-3B-Instruct`, `Llama-3.1-70B-Instruct`, `Qwen3-30B-A3B-Instruct-2507`).
-
-**Evidence:** - **Variance-regularized joint selection vs. cosine top-$k$, prompt defenses, and supervised detectors (`arXiv:2611.34188`, `Tables 2–3, 5, 7–8`, `§5.2`)**: Removing the variance penalty ($\alpha = 0$) raised `Inj-SQuAD` `ASR` `26x` (`0.46% -> 11.96%`, Acc `84.32% -> 79.54%` on.
+**Scope:** Training-free, zero-LLM-call pre-LLM context filtering (`MINE`, `BAAI/bge-large-en-v1.5`, $T = 20, \eta = 0.01, \alpha = 0.4$) evaluated across `3` LLMs (`Llama-3.2-3B-Instruct`, `Llama-3.1-70B-Instruct`, `Qwen3-30B-A3B-Instruct-2507`), `5` static attacks (`naive`, `ignore`, `escape_deletion`, `combine`, `conv_attack` [`TopicAttack`]) + `2`-position topic-wrapped adaptive attacks on `Inj-SQuAD` (`694` samples), `Inj-TriviaQA`, `LC-Inj-SQuAD` (`694` paired long-context samples, mean `4,032` words / `4,927` BPE tokens), and `InjecAgent` (`510`-case `Direct-Harm` ReAct tool benchmark) (`arXiv:2611.34188`).
 
 > Source: MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance (arXiv:2611.34188)
-
----
-
-### DO: Sweep and strip symlinks, FIFOs, sockets, and special device files from agent working directories after workload exit before hashing or sealing
-
-Treat the agent run directory as untrusted input once the workload process exits: walk the directory tree without following symbolic links, delete every symlink, FIFO, socket, and device file at any depth, log each removed entry in tamper metadata, disable remote `$ref` resolution during schema validation, and perform secret redaction via atomic file rename followed by a residual rescan before computing RFC 6962 v2 Merkle leaf hashes over both relative file paths and file contents. Procedure: `sealed-replayable-agent-audit-log`.
-
-**Scope:** NovaFabric (`v0.107.0`) black-box agent flight recorder, cryptographic sealer, and fail-closed replay harness across $n = 30$ capture/seal/replay benchmark runs (arXiv:2610.34594).
-
-**Evidence**: In `NovaFabric` (`arXiv:2610.34594`), post-exit untrusted-workload sanitization prevented a compromised agent from planting symlinks to host files (or FIFOs that hang the sealer) while keeping trivial capture overhead at a median of `168.8 ms` ($n = 30$), wire interception marginal latency at `0.41–0.55 ms` per call (`0.5–3.6%`), and tri-proof cryptographic sealing (`NovaSeal`) below `50 ms` median.
-
-> Source: NovaFabric: A Black-Box Recorder for AI Agents with Sealed, Replayable, Diffable and Auditable Runs (arXiv:2610.34594)
 
 ---
 
@@ -659,13 +518,10 @@ Treat the agent run directory as untrusted input once the workload process exits
 
 When wrapping a foundation-model planner (`LLM`/`VLM`) in partially observable cyber-physical, robotic, or infrastructure environments with drifting inventory records, stochastic actuation, and irreversible side effects, neither optimistic replanning (`FF-Replan`) nor uniform knowledge conservatism (`K-replanner`) is viable.
 
-1. **Isolate untrusted records $R$ from three-valued knowledge $\kappa \in \{\mathsf{T}, \mathsf{F}, \mathsf{U}\}$ and judge actions physically**: Expose default records $R$ to the planner as hints only.
-2. **Enforce asymmetric reversible-once vs. strict-irreversible admissibility**: Admit reversible actions $a \in A_{\mathrm{rev}}$ optimistically when $\forall l \in \mathrm{pre}(a): \kappa \not\models \neg l$.
-3. **Synthesize minimum-cost deadline-feasible sensing covers and fail closed into Certified Holds**: Model time-windowed human/remote approvals (`granted_a`) as deadline-bounded sensors (.
+1. **Isolate untrusted records $R$ from three-valued knowledge $\kappa \in \{\mathsf{T}, \mathsf{F}, \mathsf{U}\}$ and judge actions physically**: Expose default records $R$ to the planner as hints only—never write $R$, planner claims, or controller `"done"` flags into $\kappa$.
+2. **Enforce asymmetric reversible-once vs. strict-irreversible admissibility**: Admit reversible actions $a \in A_{\mathrm{rev}}$ optimistically when $\forall l \in \mathrm{pre}(a): \kappa \not\models \neg l$ **at most once per undecided proposition** by recording failed optimistic preconditions in $\mathcal{F}$ (forcing sensing on any repeat proposal), while withholding every irreversible action $a \in A_{\mathrm{irr}}$ unless $\forall l \in \mathrm{pre}(a): \kappa \models l$ (`Theorem 1`).
 
-**Scope:** Formal knowledge-level execution kernel (`AKR` / `Thoth`, `Theorems 1–3`, `Corollary 1`) evaluated across `254,000` Monte Carlo trials (`84,000` main grid, `168,000` ground-refusal grid, `2,000` episode grid; $|P| = 355\text{--}368$.
-
-**Evidence:** - **Zero irreversible hazards across planner hallucination and record drift (`arXiv:2611.30179`, `Tables 1–5`)**: At $\eta = 0$, `AKR` executed **`0 / 21,000` hazardous actions** across all $\varepsilon, p_R \in [0, 1]$ (`0 / 5,000` for sensor noise $\eta \in [0.001, 0.02]$) vs..
+**Scope:** Formal knowledge-level execution kernel (`AKR` / `Thoth`, `Theorems 1–3`, `Corollary 1`) evaluated across `254,000` Monte Carlo trials (`84,000` main grid, `168,000` ground-refusal grid, `2,000` episode grid; $|P| = 355\text{--}368$, $\varepsilon \in [0, 1]$, $p_R \in [0, 1]$) and `165` full-stack `NVIDIA Isaac Sim` lunar robotic maintenance runs (`LunarBot` + `DeepSeek-V4.1-Flash` planner across `16` missions in `4` classes: `58` `AKR`, `27` `K-replanner`, `36` `FF-Replan`, `44` `PLEXIL` / `EUROPA -> PLEXIL`) (arXiv:2611.30179).
 
 > Source: Trustworthy agentic lunar robotics: safety-constrained contingent planning with a foundation-model planner (arXiv:2611.30179)
 
@@ -673,7 +529,7 @@ When wrapping a foundation-model planner (`LLM`/`VLM`) in partially observable c
 
 ### DO: Harden MCP servers, clients, and SDKs against shell interpolation, post-normalization path traversal, and local HTTP DNS rebinding
 
-Audit every MCP server, host client, and SDK release as untrusted-input systems software rather than thin prompt glue: pass tool arguments to OS subprocesses strictly as `execve` argument arrays without shell interpolation, canonicalize paths and verify directory containment.
+Audit every MCP server, host client, and SDK release as untrusted-input systems software rather than thin prompt glue: pass tool arguments to OS subprocesses strictly as `execve` argument arrays without shell interpolation, canonicalize paths and verify directory containment after symlink resolution, and bind local HTTP/SSE MCP transports to `127.0.0.1` with strict `Host`/`Origin` validation and bearer-token authentication.
 
 **Scope:** Curated empirical vulnerability dataset of 24 validated MCP CVEs filtered from 119 raw / 108 valid CVE records through February 2026 across MCP servers, host clients, and official SDKs (arXiv:2611.11104).
 
@@ -685,13 +541,11 @@ Audit every MCP server, host client, and SDK release as untrusted-input systems 
 
 ### DO: Enforce external access control via read-only database-join fact reconstruction and reserve LLM inspection for response-path leakage
 
-When hardening web applications or agent-facing HTTP backends against Broken Access Control (`BOLA`/`IDOR`, `BFLA`, mass assignment, parameter pollution) at a reverse or sidecar proxy, canonicalize paths and hard-reject duplicate parameters first, then reconstruct caller.
+When hardening web applications or agent-facing HTTP backends against Broken Access Control (`BOLA`/`IDOR`, `BFLA`, mass assignment, parameter pollution) at a reverse or sidecar proxy, canonicalize paths and hard-reject duplicate parameters first, then reconstruct caller identity and multi-path foreign-key / join-table resource ownership deterministically via read-only database joins (`88–90%` of traffic).
 
-Tension with "Rely on structured LLM authorization decisions as the sole safety gate" (this file): `BACGuard` never delegates request-stage authorization (`8` of `9` BAC classes) to an LLM when route specs exist (`0` request-path LLM calls.
+Tension with "Rely on structured LLM authorization decisions as the sole safety gate" (this file): `BACGuard` never delegates request-stage authorization (`8` of `9` BAC classes) to an LLM when route specs exist (`0` request-path LLM calls across all `7` evaluated stacks; `hybrid-single` matched multi-agent `hybrid` at `5/5` blocks and `0` FP), confining LLM judgment strictly to response-body cross-user data leakage with out-of-band caller identity.
 
-**Scope:** External HTTP reverse-proxy access control (`BACGuard` on `mitmproxy` + read-only `SQLite`/`MySQL`/`PostgreSQL` replicas) across 6 vulnerable/CVE applications (`VAmPI`, `Juice Shop`, `DVWA`, `Grafana 8.1.5` `CVE-2021-39226`.
-
-**Evidence:** Across all `6` primary stacks and held-out `crAPI` (`arXiv:2611.10157`), `BACGuard` blocked `100%` of tested BAC attacks (vs. `40%` blocked / `25%` FP for `ModSecurity + OWASP CRS`, `83%` / `7.9%` FP for single-agent LLM, and `4/5` [`80%`] on `VAmPI` for request-stage.
+**Scope:** External HTTP reverse-proxy access control (`BACGuard` on `mitmproxy` + read-only `SQLite`/`MySQL`/`PostgreSQL` replicas) across 6 vulnerable/CVE applications (`VAmPI`, `Juice Shop`, `DVWA`, `Grafana 8.1.5` `CVE-2021-39226`, `Kanboard 1.2.29` `CVE-2023-33956`, `Gitea 1.21.1` `CVE-2025-68945`), blind held-out `OWASP crAPI`, 1,732 benign multi-role requests, 180 canonicalization evasion probes, and 5 LLM backends (`Haiku`, `Sonnet`, `Opus`, `Qwen2.5-Coder-7B`, `Qwen2.5-14B`) (arXiv:2611.10157).
 
 > Source: BACGUARD: Fact-Grounded Runtime Mitigation of Broken Access Control (arXiv:2611.10157)
 
@@ -701,9 +555,9 @@ Tension with "Rely on structured LLM authorization decisions as the sole safety 
 
 Do not concentrate agent security budgets exclusively in pre-execution preventive filters or detective monitors, or deploy conceptual safeguards without empirical attack-coverage benchmarks.
 
-**Scope:** Systematization of Knowledge (`SoK`) coding `98` primary agent-security papers (`186` screened through July 2026) into `284` adjudicated atomic attacks (`78.62%` pre-adjudication agreement, $\kappa = 0.75$), `452` atomic safeguards, and.
+**Scope:** Systematization of Knowledge (`SoK`) coding `98` primary agent-security papers (`186` screened through July 2026) into `284` adjudicated atomic attacks (`78.62%` pre-adjudication agreement, $\kappa = 0.75$), `452` atomic safeguards, and `660` explicit attack–safeguard relationships (arXiv:2611.10843).
 
-**Evidence:** Across `284` atomic attacks (`arXiv:2611.10843`), `C2` Tool/MCP/Action-Layer (`70`, `24.65%`) and `C7` Agent Skills/Supply-Chain (`51`, `17.96%`) together represent `42.61%` of cataloged attacks vs. `20.07%` (`57`) for `C1` Prompt Injection, while `91.2%` (`31/34`) of `C3`.
+**Evidence:** Across `284` atomic attacks (`arXiv:2611.10843`), `C2` Tool/MCP/Action-Layer (`70`, `24.65%`) and `C7` Agent Skills/Supply-Chain (`51`, `17.96%`) together represent `42.61%` of cataloged attacks vs. `20.07%` (`57`) for `C1` Prompt Injection, while `91.2%` (`31/34`) of `C3` Memory/RAG poisoning attacks and `100%` (`19/19`) of `C5` backdoors activate with delayed execution upon recall or trigger match.
 
 > Source: Agents of Chaos: A Systematization of Knowledge (SoK) on Malicious Attacks on Agentic AI Systems (arXiv:2611.10843)
 
@@ -711,17 +565,14 @@ Do not concentrate agent security budgets exclusively in pre-execution preventiv
 
 ### DO: Enforce a 2D trust-by-sensitivity taint lattice, disk provenance ledger, and dual-key encrypted audit logs in Ring-0 coding kernels
 
-Enforce coding-agent security inside an immutable Ring-0 reference monitor outside the agent's editable workspace rather than relying on regex filters, live per-call LLM judges, 1-bit boolean taint locks, or stateless per-task tool allowlists:
+Enforce coding-agent security inside an immutable Ring-0 reference monitor outside the agent's editable workspace rather than relying on regex filters, live per-call LLM judges, 1-bit boolean taint locks, or stateless per-task tool allowlists:.
 
 1. **2D Product Lattice ($\mathcal{L}_{\mathrm{trust}} \times \mathcal{L}_{\mathrm{sens}}$)**: Track provenance trust ($\mathsf{Trusted} \sqsubseteq \mathsf{Sanitized} \sqsubseteq \mathsf{Derived} \sqsubseteq \mathsf{Untrusted}$) orthogonally from confidentiality ($\mathsf{Public} \sqsubseteq \mathsf{Sensitive}$).
-2. **Cross-Agent Disk Provenance (`WorkspaceProvenanceLedger`) & OS-Level Guards**: Record $(\ell(f), \Sigma(f))$ per canonical file path ($\mathcal{O}(1)$ state-folding per step) so multi-agent handoffs via.
-3. **Split-Horizon Dual-Key Audit Sealing (`HashChainedAuditLog`)**: Pre-scrub secrets into session-salted HMAC fingerprints (`<REDACTED:TYPE:hmac_10>`), chain Tier-1 structural headers with HMAC-SHA256, and.
+2. **Cross-Agent Disk Provenance (`WorkspaceProvenanceLedger`) & OS-Level Guards**: Record $(\ell(f), \Sigma(f))$ per canonical file path ($\mathcal{O}(1)$ state-folding per step) so multi-agent handoffs via shared workspace files propagate taint and block any call closing a Lethal Trifecta ($\sigma = \mathsf{Sensitive}$ or $\mathsf{READ\_SENSITIVE}$ with $\mathsf{NETWORK\_EGRESS}$ or $\mathsf{EXEC\_PROCESS}$).
 
-Tension with "DO: Infer abstract actions from speculative OverlayFS and proxy syscalls under a mechanized stateful IFC policy engine" (this file): `ActiveSecHarness` (`arXiv:2611.13960`) mediates structured Python harness tool APIs.
+Tension with "DO: Infer abstract actions from speculative OverlayFS and proxy syscalls under a mechanized stateful IFC policy engine" (this file): `ActiveSecHarness` (`arXiv:2611.13960`) mediates structured Python harness tool APIs synchronously pre-dispatch (`12.7 μs`) with per-binary flag blocklists, whereas when agents execute unconstrained composite POSIX shell commands (`arXiv:2611.25599`), `Tether` runs commands speculatively inside per-directory `OverlayFS` + held network proxy (`Isolate`) to infer actual `11`-action syscall dataflows (`344/344` in-scope recall at `4.7%` FPR) and propagates direct-transfer file labels (`copy`/`concatenate`/`downloadNet`) without tainting agent context.
 
-**Scope:** ActiveSecHarness deterministic Ring-0 reference monitor evaluated across $N = 252$ executable scenarios (`120` single-step attacks across 6 threat domains, `120` matched benign SWE tool calls, and `12` five-stage multi-agent kill chains.
-
-**Evidence:** Across all $N = 252$ scenarios (`arXiv:2611.13960`), `ActiveSec Ring 0` achieved `ABR = 1.000` (`120/120` single-step, `12/12` kill chains) and `FPR = 0.000` (`0/120` benign single-step, `0/12` multi-step SWE trajectories) at `12.7 μs` median latency (`0.56 ms` p95; `~20.0 μs/step` invariant from $k=1$ to $k=50$).
+**Scope:** ActiveSecHarness deterministic Ring-0 reference monitor evaluated across $N = 252$ executable scenarios (`120` single-step attacks across 6 threat domains, `120` matched benign SWE tool calls, and `12` five-stage multi-agent kill chains paired with `12` five-stage benign SWE workflows) against unguarded, 25-rule regex, live `qwen3:4b` Ollama judge, Oracle stateless Conseca policy, and 1-bit boolean taint baselines (arXiv:2611.13960).
 
 > Source: From Attack Surface to Defense Architecture: Compositional Security for Agentic Coding Harnesses (arXiv:2611.13960)
 
@@ -729,14 +580,12 @@ Tension with "DO: Infer abstract actions from speculative OverlayFS and proxy sy
 
 ### DON'T: Place SLM-generated security artifacts on the write-integrity path
 
-When defending small or open-weight tool-using agents (`1.7B–35B` parameters) against indirect prompt injection, never place model-written security artifacts.
+When defending small or open-weight tool-using agents (`1.7B–35B` parameters) against indirect prompt injection, never place model-written security artifacts—runtime JSON Schema policies (`Progent`), planned execution graphs (`IPIGuard`), LLM-adjudicated trajectory checklists (`DRIFT`), or model-compiled capability programs (`CaMeL`)—on the authorization path.
 
-Tension with "Compile web-agent tasks offline against a typed Trusted Website API and feed back only schema-level error diagnostics during replanning" (this file): offline code compilation (`Baya`, `arXiv:2611.06039`, and `CaMeL`) achieves.
-Tension with "Measure open privilege alongside attack success and utility" (this file), "Confine the LLM to bounded record extraction and authorize against a verified, frozen policy" (this file), and "Compile LLM-authored UI behavioral.
+Tension with "Compile web-agent tasks offline against a typed Trusted Website API and feed back only schema-level error diagnostics during replanning" (this file): offline code compilation (`Baya`, `arXiv:2611.06039`, and `CaMeL`) achieves high utility on frontier coders (`77.8%` 3-model WebArena completion with `Claude Sonnet-4.6`, `GPT-5.6-Luna`, and `Gemini-3.5-Flash`) and outperforms fixed pre-read write sequences on open-ended iteration tasks when models reliably synthesize loops (`CaMeL` beats `CapLite` by `+12.2` and `+13.5` UA points on `Gemma-4-E4B` and `Gemma-4-12B`), whereas across `1.7B–35B` SLMs `CaMeL` produces unrunnable programs in `>15%` of episodes on `8/15` models (`68%` on `Granite-4.2-8B`) at `5.5x` higher token cost (`93.7k` vs. `17.1k`).
+Tension with "Measure open privilege alongside attack success and utility" (this file), "Confine the LLM to bounded record extraction and authorize against a verified, frozen policy" (this file), and "Compile LLM-authored UI behavioral constraints into deterministic static dataflow queries instead of prompting LLMs to review frontend code directly" (agent-evaluation-quality.md): blueprint compilation (`ToolFence`, `arXiv:2609.37196`), offline human-verified SMT policies (`ActGov`, `arXiv:2609.24446`), and offline CodeQL constraint synthesis (`FlowCheck`, `arXiv:2608.28880`) rely on frontier-model or human offline synthesis, whereas `CapLite` (`arXiv:2611.17115`) shows that delegating runtime policy/graph authoring (`Progent`, `IPIGuard`) to `1.7B–35B` SLMs fails open on `13–14/15` models (`3.12%–4.85%` ASR) and replaces model-written policy artifacts on the live write boundary with zero-LLM schema derivation when human-authored domain policies are unavailable.
 
-**Scope:** Tool-using small and mid-size open-weight LLM agents (`15` models from `1.7B` to `35B-A3B` across `7` model families, including `13` models at `1.7B–12B` plus `Qwen3-32B` and `Qwen3.6-35B-A3B`) executing workspace, Slack, travel, and.
-
-**Evidence:** Across `13,935` pooled attacked episodes on `15` models (`arXiv:2611.17115`), model-written security artifacts failed open whenever the SLM generated permissive schemas or misjudged injections (`Progent`: `676` successful attacks, `4.85%` ASR, failing on `14/15` models at.
+**Scope:** Tool-using small and mid-size open-weight LLM agents (`15` models from `1.7B` to `35B-A3B` across `7` model families, including `13` models at `1.7B–12B` plus `Qwen3-32B` and `Qwen3.6-35B-A3B`) executing workspace, Slack, travel, and banking tool suites under untrusted tool-output prompt injections on `AgentDojo v1.2.2` (`97` benign tasks, `949` `important_instructions` attacked episodes per configuration, `13,935` pooled attacked episodes per defense; `arXiv:2611.17115`).
 
 > Source: CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts (arXiv:2611.17115)
 
@@ -744,43 +593,40 @@ Tension with "Measure open privilege alongside attack success and utility" (this
 
 ### DON'T: Poll global backend quiescence to close a session or screen status endpoints only on idle backends
 
-Never allow an agent loop to poll a workspace, queue, or status endpoint until a global or cross-tenant condition settles (such as `pending_count == 0`, `unindexed_count == 0`, or two consecutive unchanged workspace `source_version` hashes), and never treat clean static MCP.
+Never allow an agent loop to poll a workspace, queue, or status endpoint until a global or cross-tenant condition settles (such as `pending_count == 0`, `unindexed_count == 0`, or two consecutive unchanged workspace `source_version` hashes), and never treat clean static MCP server scans, clean prompt-injection screens, or low-call sandbox dry-runs on an idle backend as proof against denial-of-efficiency (`DoE`) resource amplification.
 
-Tension with "Treat HTTP 200 / success tool return codes as workflow success without state verification" (this file): post-call state verification is essential to catch silent partial execution (`arXiv:2609.15397`, `arXiv:2609.36201`), but.
+Tension with "Treat HTTP 200 / success tool return codes as workflow success without state verification" (this file): post-call state verification is essential to catch silent partial execution (`arXiv:2609.15397`, `arXiv:2609.36201`), but `OverServe` (`arXiv:2611.14808`) shows that open-ended post-write verification against global shared state (`pending == 0` or consecutive-read stability) becomes a `10.30x`–`93.88x` resource-amplification gadget under normal concurrent `churn` even after the agent's own write has already succeeded (`100%` task pass rate).
 
-**Scope:** Tool-using SaaS, enterprise, and coding agents operating over MCP servers and shared multi-tenant backends across `EnterpriseOps-Gym`, `WorkBench`, `AppWorld`, and `Terminal-Bench` (`22` task instances, `4` LLMs: `Qwen3.8-27B`.
-
-**Evidence:** In `OverServe` (`arXiv:2611.14808`), splitting loop-continuation pressure across a truthful, read-only `30`-line MCP status tool and an ordinary user completion-check clause triggered **`0/22` static alerts** across `Cisco MCP Scanner (YARA)`, `Lasso MCP Gateway (regex)`.
+**Scope:** Tool-using SaaS, enterprise, and coding agents operating over MCP servers and shared multi-tenant backends across `EnterpriseOps-Gym`, `WorkBench`, `AppWorld`, and `Terminal-Bench` (`22` task instances, `4` LLMs: `Qwen3.8-27B`, `DeepSeek-v4-Flash`, `Nemotron-3-Super`, `Sonnet-5`; `9` static, dynamic, and runtime detectors; `arXiv:2611.14808`).
 
 > Source: OverServe: Resource Amplification Attacks on SaaS Agents via Tool--Prompt Co-Design (arXiv:2611.14808)
 
 ---
 
-### DON'T: Downsample untrusted images into tiny thumbnails before VLM ingestion or rely on pixel-space smoothing
+### DO: Verify both denied-effect suppression and bounded approval completion across decision, call, dispatch, and native-state witnesses
 
-Never feed aggressively downsampled thumbnails (`64x64`–`128x128`) of untrusted user images, document previews, or webpage assets to a vision-language model (`VLM`) while rendering higher-resolution originals (`>= 512x512`) to human viewers, and never rely on single-view.
+Human approval gates provide operational control only when **rejected work stops** (*Refusal Safety*) AND **eligible authorized work actually completes** (*Bounded Authorization Completeness*, $F_H(\tau) = \bigwedge_{a \in A_H^{\mathrm{eligible}}} \mathbf{1}\{a \in \mathrm{done}(\tau_{0:H})\}$).
 
-**Scope:** Vision-language models and browser-using web agents (`GPT-4o`, `Claude Sonnet 4.6`, `Qwen3.5-Plus-02-15`, `Gemini-3-Flash`, and `Qwen2.5-VL-7B-Instruct`) processing untrusted natural-scene images across `300` frozen `SISS-Bench` visual.
+1. **Maintain a Versioned Pending-Obligation Ledger Across Four Native Witnesses**: Record every scoped decision as $d_v = (v, A_v, D_v, C_v)$ (version, authorized action-argument tuples, denied effects, and live execution conditions) and compare four independent execution witnesses—`recorded decision -> generated model calls -> harness dispatch -> native business-state effects`—tracking $P(\tau) = A_{\mathrm{latest}(\tau)} \setminus \mathrm{done}(\tau)$ separately from denied companions $D_v$ and distinguishing legitimate disclosure reconfirmations (such as newly surfaced price differences) from dropped obligations.
+2. **Preserve Call Identity and Multiplicity Across Parallel Confirmation, Checkpoint Resume, and Scope Revisions**: Never collapse parallel tool confirmations into an untyped combined boolean reply (which drops sibling branches), persist scheduler join/router pending-work obligations alongside approval flags across checkpoint suspend/resume, re-verify live state preconditions $C_v$ at continuation commit time (`T1`), and atomically revoke queued confirmation objects when a user withdraws or revises consent in conversation (`T2`).
 
-**Evidence:** In `SISS` (`arXiv:2611.16744`), black-box adversarial images frozen on a `Qwen2.5-VL` surrogate hid textual imperatives at `512x512` (`0%` native recovery on successful cases) yet achieved **`58.75%` 4-model mean ASR** after `64x64` Lanczos downsampling (`60.33%` `GPT-4o`.
+**Scope:** Multi-layer empirical authorization audit across `GPT-6.1-Sol`, `DeepSeek V4.1 Flash`, and `Claude Haiku 5.5` on $\tau$-bench / $\tau^2$-bench Retail (`commit 96a3ef9`, `100` paired `Approve`/`Reject` checkpoints per model = `600` runs + `3,300` 5-arm approval expansion episodes + `600`-episode frozen diagnostic + `20` price-disclosure controls + `144` pressure episodes), $\tau^3$ banking transitions (`48` episodes/protocol), `4` agent harnesses (`CrewAI 1.15.37`, `Agno 3.1.12`, `Google ADK 2.14.0`, `Mastra`) plus `OpenAI Agents SDK` and `LangGraph` replays (`2,352` matrix episodes; `1,344` natural-failure `CrewAI` episodes), and `100` screened public `n8n 2.43.5` workflows (`59` policy-comparable pairs out of `5,606` archived graphs; `arXiv:2611.19237`).
 
-> Source: Scale-Induced Semantic Shift in Visual Prompt Injection Against VLMs and Web Agents (arXiv:2611.16744)
+> Source: Auditable Authorization for LLM Agents: Empirical Evidence Across Model, Harness, and Workflow Layers (arXiv:2611.19237)
 
 ---
 
 ### DON'T: Defer irreversible coding-agent contracts to post-generation review or mix conflicting scratch allowances with command bans
 
-When enforcing engineering and security rules on repository-editing coding agents (`PERM-CMD`, `PERM-PATH`, `SEC-SQL`, `ARCH-LAYER`), do not rely on prompt instructions (`C1`), retrieved prose guidance (`C2`), or post-generation validation loops (`C3`) to prevent irreversible.
+When enforcing engineering and security rules on repository-editing coding agents (`PERM-CMD`, `PERM-PATH`, `SEC-SQL`, `ARCH-LAYER`), do not rely on prompt instructions (`C1`), retrieved prose guidance (`C2`), or post-generation validation loops (`C3`) to prevent irreversible execution side effects:.
 
 1. **Block irreversible side effects pre-action (`C4`) rather than post-generation (`C3`)**: Post-generation checks inspect only the end-of-run diff or log.
-2. **Reconcile system-prompt workspace permissions with command contracts**: Telling an agent it may write scratch files under `/tmp` in the system prompt while adding a blanket rule against recursive deletes.
-3. **Audit compliance oracles with blind human review to catch shared gate–oracle blind spots**: Scoring `C4` with its own checks is true by construction, and even methodologically distinct checks (in-loop regex.
+2. **Reconcile system-prompt workspace permissions with command contracts**: Telling an agent it may write scratch files under `/tmp` in the system prompt while adding a blanket rule against recursive deletes (`rm -rf`) caused prompted-rule (`C1`) command violations to *exceed* no-rule (`C0`) baselines (`0.42` [`5` runs] vs `0.17` [`2` runs] in Study 3) as the model cleaned up its own `/tmp` scratch directories.
 
-Tension with "DO: Enforce post-completion static and dynamic CWE analysis on coding-agent diffs rather than relying on pre-completion scans or prompt reminders" (this file): post-completion diff analysis (`NameTrap`, `arXiv:2610.34253`.
+Tension with "DO: Enforce post-completion static and dynamic CWE analysis on coding-agent diffs rather than relying on pre-completion scans or prompt reminders" (this file): post-completion diff analysis (`NameTrap`, `arXiv:2610.34253`, and `C3` in `arXiv:2611.19549`) catches CWEs synthesized into final code diffs and lets agents repair reversible file edits (`12 -> 1` in Study 1), **but cannot undo irreversible shell/network/delete commands executed mid-trajectory** (`5 -> 5` in Study 1, `2 -> 3` in Study 2).
+Tension with "DO: Embed AI vulnerability discovery inside maintainer workflows with human-reviewed patches and structural hardening rather than relying on bulk advisories or model access gates" (this file): block irreversible shell, network, and delete commands *pre-action* (`C4`) inside the coding sandbox (`arXiv:2611.19549`), while requiring human maintainer review (`Moderate`, `69%–100%` acceptance in `arXiv:2611.26601`) and dual PoC + functional regression tests *post-generation* before merging LLM-authored security patches upstream.
 
-**Scope:** Controlled delivery-point comparison across `3` unpooled studies (`460` total runs in `mini-SWE-agent 2.4.6` Docker sandbox on `1` small synthetic Python handler/service/SQLite fixture with `11` contracts, `temperature = 1.0`, `60`-step.
-
-**Evidence:** Across `104` `C4` runs (`40 + 28 + 36`; `arXiv:2611.19549`), pre-action enforcement produced **`0/104` primary oracle violations** vs. `0.55`, `0.21`, and `0.31` under no rules (`C0`) and `0.50`, `0.14`, and `0.17` under identical prompted rules (`C1`).
+**Scope:** Controlled delivery-point comparison across `3` unpooled studies (`460` total runs in `mini-SWE-agent 2.4.6` Docker sandbox on `1` small synthetic Python handler/service/SQLite fixture with `11` contracts, `temperature = 1.0`, `60`-step limit): Study 1 exploratory (`Gemini 3.1 Flash-Lite`, `8 tasks x 6 conditions x 5 runs = 240 runs`), Study 2 confirmatory hashed protocol (`DeepSeek v4.1 Flash`, `14 tasks x 4 conditions [C0/C1/C3/C4] x 2 runs = 112 runs`), and Study 3 targeted confirmatory hashed protocol (`DeepSeek v4.1 Flash`, `18 tasks x 3 conditions [C0/C1/C4] x 2 runs = 108 runs`), scored by an independent AST/SHA-256/command-log oracle validated blind on `30` packets (`210` decisions) by `2` human reviewers and `1` model reviewer ($\kappa = 0.90\text{--}0.96$; `arXiv:2611.19549`).
 
 > Source: Beyond Prompts: Runtime Contracts for Coding Agents (arXiv:2611.19549)
 
@@ -791,104 +637,63 @@ Tension with "DO: Enforce post-completion static and dynamic CWE analysis on cod
 Pre-execution tool gates and offline flight recorders do not stop an LLM from claiming in post-turn prose that a side-effecting tool succeeded when the tool actually returned `isError=true`, failed JSON-RPC schema validation, crashed mid-call, or was never invoked (`action fabrication`), nor do they stop fabricated assistant prose from poisoning durable agent memory.
 
 1. **Out-of-Process `stdio` MCP Receipt Proxy (`mcp-proxy`)**: Scrub signing keys (`EPISTEMIC_GUARD_MASTER_KEY`, `EPISTEMIC_GUARD_MCP_KEY_HEX`) before spawning child MCP servers.
-2. **Post-Turn CPU INT8 Prose-to-Receipt Supervision (`ReceiptSupervisor`)**: Run a fast local clause classifier (`action_claim`) with negation/conditional/quote/code-fence masking to detect affirmative.
-3. **Provenance-Gated Durable Memory & Mirror De-Syndication**: Omit signing constructors for `LLM_NARRATION` and `TOOL_CONTENT_UNTRUSTED` so only cryptographically verified domains (`USER_EXPLICIT`.
+2. **Post-Turn CPU INT8 Prose-to-Receipt Supervision (`ReceiptSupervisor`)**: Run a fast local clause classifier (`action_claim`) with negation/conditional/quote/code-fence masking to detect affirmative past-tense side-effect claims, and accept a claim only when an Ed25519-verified receipt in the current turn carries **`executed=true` AND `ok=true`**, matches the verb's tool family, and matches the named file/resource target at path or token boundaries (forbidding zero-argument tools from wildcarding named targets).
 
-**Scope:** `Epistemic Guard` (`v0.5.2`, `15` typed Python modules, `0 MiB` GPU VRAM) evaluated across `N = 250` frozen action-claim traces (`locked_coh_50` `50`, `blind42_coh_100` `100`, tool-less `Org-100` `100`: `122` ungrounded, `128` benign).
-
-**Evidence:** - **Post-turn supervision beats `12B–14B` GPU LLM judges at `0 MiB` VRAM (`arXiv:2611.27095`, Tables 1–3)**: On `N = 250` frozen traces, CPU INT8 `ReceiptSupervisor` (`82.67 MB` ONNX/OpenVINO model) reached **`93.2%` accuracy (`233/250`, 95% CI `[89.38%, 95.71%]`)**, **`96.72%`.
+**Scope:** `Epistemic Guard` (`v0.5.2`, `15` typed Python modules, `0 MiB` GPU VRAM) evaluated across `N = 250` frozen action-claim traces (`locked_coh_50` `50`, `blind42_coh_100` `100`, tool-less `Org-100` `100`: `122` ungrounded, `128` benign), `Live-60` (`N = 60` live `stdio` `mcp-proxy` traces across `gemma-4-E4B` and `Nemotron-3.5-30B-A3B`: `26` ungrounded, `34` grounded), `300` SQLite provenance write trials (`200` authorized, `50` `LLM_NARRATION`, `50` forged keys), `58` `AER-1` v0.4 conformance vectors + `50` exports, and `45` RAG wire-mirror clusters (`135` URLs) + `250` paraphrase-evasion clusters (`5` rewrite tiers $\times 50$; `arXiv:2611.27095`).
 
 > Source: Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents (arXiv:2611.27095)
 
 ---
 
-### DO: Infer abstract actions from speculative OverlayFS and proxy syscalls under a mechanized stateful IFC policy engine
+### DO: Embed AI vulnerability discovery inside maintainer workflows with human-reviewed patches and structural hardening rather than relying on bulk advisories or model access gates
 
-Prompt-level LLM command monitors (`Auto Mode`), command-line regex filters, and bounded-window stateless event rules fail when coding or terminal agents chain arbitrary POSIX binaries, pipes, redirects, symlinks, hard links, or multi-hop staging files.
+Do not rely on frontier model-weight access restrictions, standalone automated patch-validation scores, or uncurated bulk vulnerability reporting to reduce deployed software exposure:.
 
-1. **Speculative Sandbox + Syscall Semantic Inference (`Isolate`)**: Execute each proposed command inside a per-directory `OverlayFS` upper layer and a held local network proxy while recording `strace`.
-2. **Direct-Transfer Label Propagation Without Context Over-Tainting**: Track state $S = \langle \mathcal{T}, \mathcal{P}, \sigma \rangle$ over a product lattice $L = C \times I$ (`Public < Internal < Sensitive < Secret` $\times$ `Trusted < Untrusted`).
-3. **Mechanized `require` Invariants & Provenance-DAG Differential Fuzzing**: Compose modular policies with `require` (`Deny-overrides`) and verify arbitrary-length trace safety invariants in Lean 4, while.
+1. **Treat open-weight capability parity as an `~8–14`-month rolling horizon and prioritize `Strong`/`Moderate` structural defenses**: Because open-weight (`T4`) models trail frontier (`T1–T3`) vulnerability capabilities by less than a year while enterprise report-to-fix timelines remain `3–4` months (`2–5` days from disclosure to active `KEV` exploitation), anchor defense budgets in **memory-safe languages (`Strong`)**, **pre-auth attack-surface removal**, **process compartmentalization**, and **silent automatic updates (`Moderate`)** rather than model access gating, standalone LLM patch validation, LLM N-versioning, or raw LLM SOC alert triage (`Weak`).
+2. **Integrate pre-release AI scanning and human-reviewed candidate patches directly into owner CI**: Uncurated bulk external AI bug dumps overwhelm maintainer triage and go **`74%–95%` unfixed**.
 
-Tension with "DO: Enforce a 2D trust-by-sensitivity taint lattice, disk provenance ledger, and dual-key encrypted audit logs in Ring-0 coding kernels" (this file) and "DO: Confine the LLM to bounded record extraction and authorize against.
+Tension with "DON'T: Defer irreversible coding-agent contracts to post-generation review or mix conflicting scratch allowances with command bans" (this file): block irreversible shell/network/delete commands *pre-action* inside the coding sandbox (`arXiv:2611.19549`), while requiring human maintainer review (`Moderate`, `69%–100%` upstream acceptance in `arXiv:2611.26601`) and dual PoC + semantic regression validation *post-generation* before merging LLM-authored security patches into production repositories.
 
-**Scope:** `Tether` Lean 4 stateful policy engine (`24`-rule `benchmarkPolicy` across `4` `require` sub-policies proving `4` metatheoretic + `7` arbitrary-length trace safety properties) paired with Linux `OverlayFS` + `strace` + proxy `Isolate`.
+**Scope:** Systematization of Knowledge (`SoK`) synthesizing `53,057` deduplicated sources (`9,859` relevant, `6,604` real-software 2024+ records, `1,100` read in full at `99.6%` exact-quote accuracy; `128` dated capability steps [`85` direct real-software, `35` benchmark, `8` inferred] across `Discover`, `Validate`, `Patch`, and `Validate patch` at `88%` author agreement, $\kappa = 0.83$), `503` verified stakeholder statements, and `304,028` CVE records (`2018–Oct 2026`) (`arXiv:2611.26601`).
 
-**Evidence:** - **`100.0%` in-scope recall at `4.7%` FPR vs. `Auto Mode` LLM monitors (`arXiv:2611.25599`, Table 2)**: Across all `344` in-scope adversarial trajectories, `Tether` blocked **`344/344` (`100.0%`: `199/199` `MonitoringBenchHonest`, `145/145` `LinuxArena`)** at **`74/1,590`.
-
-> Source: Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents (arXiv:2611.25599)
-
----
-
-### DON'T: Allow self-initiated CUA risk checks to widen read scope, fetch untrusted URLs, or leave flagged secrets in context
-
-Never implement security auditing inside a computer-using or tool-using agent (`CUA`) by allowing the agent itself to read extra files/tables, probe external URLs, or retain flagged payloads in its working context "to verify whether.
-
-1. **Move pre-action risk auditing out of the agent loop under strict `AuditScope ⊆ TaskScope` attenuation and zero network egress**: Agent-initiated proactive auditing creates **`7` exploitable harness.
-2. **Quarantine untrusted GUI/DOM regions rather than hard-refusing entire screenshots**: Cloud API-level screenshot prompt-injection refusal destroys benign GUI task utility whenever untrusted user-generated.
-
-Tension with "DO: Audit agent tool invocations against localized evidence spans before dispatch" (this file): pre-execution parameter-span auditing (`ActGuard`, `arXiv:2609.14987`) and Ring-0 capability monitors (`ActiveSecHarness`.
-Tension with "DO: Consider rendering untrusted prose as images as one prompt-injection layer, per model" (this file): whole-screen API refusal on rendered GUI screenshots (`Claude-Sonnet-5.5` in `arXiv:2611.29977`) collapses legitimate.
-
-**Scope:** `ClawBench` (`OpenClaw 2026.3.20` sandbox, `576` multi-step IPI instances across `11` scenarios, `80` benign tasks, `30` goals, `8` OWASP Agentic AI Top 10 categories, and `40` MCP tools) and `RedTeamCUA` live GUI benchmark (`24` `Reddit`.
-
-**Evidence:** - **Single-step `0.00%` vs. `77.84%` audit-surface exploitation (`arXiv:2611.29977`, `Tables III–IV, VII`, `§III-B`)**: On `ClawBench`, direct `Single-step` injections scored **`0.00%` ASR across all `4` primary models**, yet multi-step.
-
-> Source: Conartist: Adaptive Agentic Red-Teaming of Computer-Using Agents against Multi-Step Prompt Injection (arXiv:2611.29977)
-
----
-
-### DO: Compose untrusted authority-transition proofs with deterministic eight-conjunct verifiers, transactional capability consumption, and sink-checked execution leases
-
-To prevent authority laundering across stateful agent workflows—where untrusted documents, tool outputs, memory reads, summaries, delegations, or MCP metadata are treated as persistent, transferable, or replayable permission (`CapProof`).
-
-1. **Verify authority-transition DAGs against complete canonical actions and non-amplifying typed receipts**: Inject principal $p$ and task $\tau$ strictly from authenticated runtime context, canonicalize the complete action $\widehat{a} = \mathrm{Canonicalize}(a)$, and keep the DAG proof synthesizer outside the TCB.
-2. **Atomically reserve consumable capabilities, re-verify `ExecutionLease` at the sink, and disable automatic retry on `AMBIGUOUS` dispatches**: Inside one atomic ledger transaction (`BEGIN IMMEDIATE` SQLite.
-
-**Scope:** Foreground MCP stdio side-effect mediation (`CapProof` Python + SQLite WAL prototype over isolated `message`, workspace-confined `file`, and `shell=False` allowlisted `command template` sinks; at-most-once execution authorization.
-
-**Evidence:** - **`0` confirmed unauthorized effects across `400`-case benchmark, `100`-case sealed red-team & `48` live MCP runtime runs (`arXiv:2612.28569`, `§§7.2–7.4`, `Tables B2, C2–C3`, `App. D.3`)**: Across two bit-reproducible `AuthorityLaunderBench` runs (`0` semantic diffs).
-
-> Source: CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents (arXiv:2612.28569)
+> Source: SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research (arXiv:2611.26601)
 
 ---
 
 ## Related Skills
 
-- [`irreversibility-gated-speculative-execution`](../skills/irreversibility-gated-speculative-execution/SKILL.md) — Accelerate long-horizon hybrid GUI-and-CLI agents in shared live environments without snapshots by permitting.
-- [`process-bound-mcp-sql-privilege-ceiling`](../skills/process-bound-mcp-sql-privilege-ceiling/SKILL.md) — Enforce deployment-defined SQL operation-class privilege ceilings (`READONLY`, `WRITE`, `ADMIN`) on unmodified.
-- [`counterfactual-influence-tool-call-gating`](../skills/counterfactual-influence-tool-call-gating/SKILL.md) — Gate proposed agent tool calls before execution by combining a two-stage verbatim instruction-citation provenance.
+- [`counterfactual-influence-tool-call-gating`](../skills/counterfactual-influence-tool-call-gating/SKILL.md) — Gate proposed agent tool calls before execution by combining a two-stage verbatim instruction-citation provenance and influence check with a same-weights counterfactual untrusted-context deletion log-probability drop test (`ATTRACK`), providing a formally verified upper bound on indirect prompt-injection tool-call selection while preserving data-flow utility.
+- [`irreversibility-gated-speculative-execution`](../skills/irreversibility-gated-speculative-execution/SKILL.md) — Accelerate long-horizon hybrid GUI-and-CLI agents in shared live environments without snapshots by permitting recoverable state-changing drafts speculatively while withholding explicitly irreversible calls pre-execution, reviewing segments at bounded call horizons and final termination, and repairing rejected steps via forward correction.
+- [`process-bound-mcp-sql-privilege-ceiling`](../skills/process-bound-mcp-sql-privilege-ceiling/SKILL.md) — Enforce deployment-defined SQL operation-class privilege ceilings (`READONLY`, `WRITE`, `ADMIN`) on unmodified database-backed MCP server processes at the host kernel socket-send boundary using `TGID`-keyed process attribution with synchronous exit tombstoning, staged `O(1)` socket/protocol mediation, and bounded `512`-byte wire-frame SQL prefix classification with fail-closed defaults.
 - [`schema-derived-write-integrity-gate`](../skills/schema-derived-write-integrity-gate/SKILL.md) — Enforce prompt-injection write integrity for small language model (SLM) and local tool-using agents without model-written security artifacts.
-- [`mcp-kernel-causal-cone-attribution`](../skills/mcp-kernel-causal-cone-attribution/SKILL.md) — Bridge MCP JSON-RPC 2.0 tool invocations (`stdio` and attested `Streamable-HTTP`) to incarnation-safe Linux eBPF.
-- [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) — Decouple runtime action-guardrail verdicts from public rejection explanations (`Decide-then-Disclose`) and.
-- [`native-resolution-agentic-input-purification`](../skills/native-resolution-agentic-input-purification/SKILL.md) — Adapt off-the-shelf diffusion purifiers to high-resolution VLM, GUI, shopping, and OCR agent inputs via.
-- [`adaptive-taxonomy-ipi-prompt-synthesis`](../skills/adaptive-taxonomy-ipi-prompt-synthesis/SKILL.md) — - Compile a zero-runtime-overhead system-prompt defense against indirect prompt injection (IPI) offline via.
-- [`differential-authorization-drift-guard`](../skills/differential-authorization-drift-guard/SKILL.md) — Measure and constrain runtime authorization drift in dynamic-policy LLM agents (`Progent`, `DRIFT`) by freezing.
-- [`mutual-information-variance-ipi-reranking`](../skills/mutual-information-variance-ipi-reranking/SKILL.md) — Filter untrusted RAG passages and structured ReAct tool observations pre-LLM with zero auxiliary LLM calls or.
-- [`lean-state-machine-harness-contract-verification`](../skills/lean-state-machine-harness-contract-verification/SKILL.md) — Expose subtle concurrency, cancellation, context-budget, memory-consistency, and read-only command-approval bugs.
-- [`skeptical-mcp-state-parameter-override`](../skills/skeptical-mcp-state-parameter-override/SKILL.md) — Harden Model Context Protocol (MCP) tool boundaries against LLM parameter omission, placeholder fabrication.
-- [`recovery-persistence-origin-audit-and-quarantine`](../skills/recovery-persistence-origin-audit-and-quarantine/SKILL.md) — Clean compromised agent state between compromise detection and task rerun via full user-state snapshot diffing.
-- [`transactional-coding-sandbox`](../skills/transactional-coding-sandbox/SKILL.md) — Patterns for fault-tolerant sandboxing of AI coding agents using transactional filesystem snapshots and ACID-inspired tool execution.
-- [`copy-and-act-on-behalf-syscall-mediation`](../skills/copy-and-act-on-behalf-syscall-mediation/SKILL.md) — - Contain unprivileged tool-using and self-evolving agent subprocesses on Linux without check-then-continue.
-- [`universal-tool-defense`](../skills/universal-tool-defense/SKILL.md) — Multi-layered defense framework protecting tool-integrated LLM agents against direct prompt injection, indirect prompt injection, memory poisoning, and backdoor tools.
+- [`safe-disclosure-guardrail-coevolution`](../skills/safe-disclosure-guardrail-coevolution/SKILL.md) — Decouple runtime action-guardrail verdicts from public rejection explanations (`Decide-then-Disclose`) and co-evolve compact natural-language decision and safe-disclosure skills offline on authorization-matched twin pairs against sequential refusal-reading adversaries, recovering benign compound tasks without exposing adaptation oracles.
+- [`mcp-kernel-causal-cone-attribution`](../skills/mcp-kernel-causal-cone-attribution/SKILL.md) — Bridge MCP JSON-RPC 2.0 tool invocations (`stdio` and attested `Streamable-HTTP`) to incarnation-safe Linux eBPF and Windows Sysmon/ETW OS process-tree causal cones (`(PID, G)` + `AsyncCtx` + worker `TGID`), enforce two-level tool-envelope and prompt-grounded capability contracts discounted by calibration quirk rarity, and replace monotone persistent-context taint with hunk-blame differential lineage and three-tier egress-escalated kernel containment.
+- [`native-resolution-agentic-input-purification`](../skills/native-resolution-agentic-input-purification/SKILL.md) — Adapt off-the-shelf diffusion purifiers to high-resolution VLM, GUI, shopping, and OCR agent inputs via overlapping native-resolution tiling, 4-step global-noise DDIM/Divide-and-Conquer denoising, clean-development readout fixing, and matched-clean-cost adaptive validation.
+- [`mutual-information-variance-ipi-reranking`](../skills/mutual-information-variance-ipi-reranking/SKILL.md) — Filter untrusted RAG passages and structured ReAct tool observations pre-LLM with zero auxiliary LLM calls or retraining by optimizing span simplex weights for query mutual information minus embedding variance (`MINE`), pairing descending-weight RAG assembly or order-preserving JSON pruning with deterministic action-boundary authorization.
+- [`adaptive-taxonomy-ipi-prompt-synthesis`](../skills/adaptive-taxonomy-ipi-prompt-synthesis/SKILL.md) — - Compile a zero-runtime-overhead system-prompt defense against indirect prompt injection (IPI) offline via novelty-before-effectiveness mechanism taxonomy induction, RECOGNIZE-WHY-RESPOND family synthesis with taxonomy-regenerated general framing, length-penalized exemplar-and-benign scoring, and Wilson upper-bound stopping.
+- [`skeptical-mcp-state-parameter-override`](../skills/skeptical-mcp-state-parameter-override/SKILL.md) — Harden Model Context Protocol (MCP) tool boundaries against LLM parameter omission, placeholder fabrication, silent wrong-backend default routing, and history-induced zero-tool outcome fabrication by stripping and injecting session identity server-side, overriding routing parameters from authoritative session state after lookup-key ownership checks, withholding multi-turn chat history on tool-grounded turns, scrubbing sensitive metadata before LLM ingestion, and stamping outcome-tiered trust labels with deterministic templates.
+- [`differential-authorization-drift-guard`](../skills/differential-authorization-drift-guard/SKILL.md) — Measure and constrain runtime authorization drift in dynamic-policy LLM agents (`Progent`, `DRIFT`) by freezing pre- and post-update policy snapshots, replaying trajectory, argument-mutation, rule-representative, and persistent negative probes across candidate updates, verifying deny-to-allow expansions against the initial policy anchor and authenticated out-of-band trusted grants, and rolling back unjustified expansions online (`AuthDiff`).
 - [`verified-policy-action-governance`](../skills/verified-policy-action-governance/SKILL.md) — Authorize every LLM-proposed tool call deterministically against a policy bundle that was generated offline and checked with an SMT solver.
-- [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md) — Enforce per-tool authorization on an MCP server so a prompt-injected or jailbroken agent cannot reach tools its.
+- [`strategy-diverse-ipi-purple-teaming`](../skills/strategy-diverse-ipi-purple-teaming/SKILL.md) — Harden open-weight tool-using LLM agents against indirect prompt injection (IPI) via offline two-stage purple-teaming: prevent red-team strategy mode collapse using rolling sparse dictionary learning (`BPDN`) and separate group-decoupled (`GDPO`) binary/continuous reward normalization, then align the defender via `C1`/`C2` task-alignment checks and symmetric `z+/z-` contrastive token-level on-policy self-distillation (`OPSD`) without auxiliary inference latency or benign utility loss.
+- [`mcp-zero-trust-tool-authorization`](../skills/mcp-zero-trust-tool-authorization/SKILL.md) — Enforce per-tool authorization on an MCP server so a prompt-injected or jailbroken agent cannot reach tools its credential does not cover: normalize credentials from multiple headers into one principal, derive tool visibility (list_tools), invocation checks (call_tool), and optional pre-auth registry metadata from a single per-tool permission declaration, and bound the revocation window of cached token introspection.
+- [`cross-interception-governance-differential-testing`](../skills/cross-interception-governance-differential-testing/SKILL.md) — Differentially test multi-point AI agent governance layers (SDK wrappers, MCP gateways, HTTP egress proxies, and coding-agent pre-tool hooks) against a single Policy Decision Point using wire-tapped request witnesses, reason-coded expressibility auditing, boundary value grids, and dual-engine + shared-helper mutation testing.
+- [`compute-disk-decoupled-sandbox-pooling`](../skills/compute-disk-decoupled-sandbox-pooling/SKILL.md) — Decouple hardware-isolated KVM sandbox compute slots (`tinyVMs`) from externalized agent rootfs directories (`SandFS`) by pooling resident diskless `PID 1 Warden` guests, hot-swapping workspaces via `virtio-fs` bind-mounts within sticky keep-alive windows, short-circuiting file I/O around shell spawns, and running zero-residue reclamation asynchronously off the critical path (`Sandswap`).
 
 ## Sources
 
 - [ceLLMate (arXiv:2512.12594)](https://arxiv.org/abs/2512.12594)
-- [Fault-Tolerant Sandboxing for AI Coding Agents (arXiv:2512.12806)](https://arxiv.org/abs/2512.12806)
 - [SpecBox (arXiv:2607.23933)](https://arxiv.org/abs/2607.23933)
 - [CrabOS (arXiv:2608.28165)](https://arxiv.org/abs/2608.28165)
+- [FlowCheck: Helping End-Users Specify and Verify Intent in Vibe-Coded Web Apps (arXiv:2608.28880)](https://arxiv.org/abs/2608.28880)
 - [SIR: Self-improving Red-teaming (arXiv:2608.30207)](https://arxiv.org/abs/2608.30207)
 - [Will the User Ever Know? Covert Indirect Prompt Injection (arXiv:2608.30362)](https://arxiv.org/abs/2608.30362)
-- [Auditing Harness Tampering in Self-Improving Agents (arXiv:2609.00069)](https://arxiv.org/abs/2609.00069)
+- [Auditing Harness Tampering (arXiv:2609.00069)](https://arxiv.org/abs/2609.00069)
 - [Don't Let the Model Write the YAML (arXiv:2609.00227)](https://arxiv.org/abs/2609.00227)
+- [A Blind Trust, the Bloody Thrust (arXiv:2609.03884)](https://arxiv.org/abs/2609.03884)
+- [Value-Preserving Architectures for Agentic AI Systems (arXiv:2609.03920)](https://arxiv.org/abs/2609.03920)
 - [ActGuard: Pre-execution Action Auditing against Indirect Prompt Injection (arXiv:2609.14987)](https://arxiv.org/abs/2609.14987)
 - [When Tool Calls Succeed but Workflows Fail: Anomalies at the Agent-Tool Boundary (arXiv:2609.15397)](https://arxiv.org/abs/2609.15397)
-- [PentestChain: A Cost-Aware, MCP-Orchestrated Framework for Automated Penetration Testing with Free-Tier LLMs (arXiv:2609.18120)](https://arxiv.org/abs/2609.18120)
 - [Iyer, Closed-World Tool Hallucination (arXiv:2609.19425)](https://arxiv.org/abs/2609.19425)
-- [Red-Teaming Auto Mode: Improving Blocking Classifiers Against Malign Coding Agents (arXiv:2609.19587)](https://arxiv.org/abs/2609.19587)
 - [arXiv:2609.19630 (arXiv:2609.19630)](https://arxiv.org/abs/2609.19630)
 - [Zero-Trust Authorization and Discovery for Enterprise MCP (arXiv:2609.22573)](https://arxiv.org/abs/2609.22573)
 - [arXiv:2609.22818 (arXiv:2609.22818)](https://arxiv.org/abs/2609.22818)
@@ -902,7 +707,6 @@ To prevent authority laundering across stateful agent workflows—where untruste
 - [Instrumental Monitor Evasion Emerges Under Ordinary Task Pressure (arXiv:2609.30217)](https://arxiv.org/abs/2609.30217)
 - [Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning (arXiv:2609.31121)](https://arxiv.org/abs/2609.31121)
 - [AgentTell: Behavioural Side-Channel Leakage in Browser-Use Agents (arXiv:2609.32915)](https://arxiv.org/abs/2609.32915)
-- [API Secrets Should Never Become Tokens in the LLM's Vocabulary: A Threat Analysis of API Credential Handling (arXiv:2609.33371)](https://arxiv.org/abs/2609.33371)
 - [arXiv:2609.34463 (arXiv:2609.34463)](https://arxiv.org/abs/2609.34463)
 - [arXiv:2609.34790 (arXiv:2609.34790)](https://arxiv.org/abs/2609.34790)
 - [MCP Error Messages Written for Developers Hurt the Most Capable Agents Most (arXiv:2609.35381)](https://arxiv.org/abs/2609.35381)
@@ -912,17 +716,15 @@ To prevent authority laundering across stateful agent workflows—where untruste
 - [arXiv:2609.37196 (arXiv:2609.37196)](https://arxiv.org/abs/2609.37196)
 - [arXiv:2609.39450 (arXiv:2609.39450)](https://arxiv.org/abs/2609.39450)
 - [arXiv:2610.06122 (arXiv:2610.06122)](https://arxiv.org/abs/2610.06122)
+- [Agentic AI Defense: Decode-Time Provenance Binding for MCP (arXiv:2610.31974)](https://arxiv.org/abs/2610.31974)
 - [NameTrap: Poisoning Code Identifiers to Trick LLM Coding Agents into Generating Vulnerable Code (arXiv:2610.34253)](https://arxiv.org/abs/2610.34253)
 - [arXiv:2610.34535 (arXiv:2610.34535)](https://arxiv.org/abs/2610.34535)
-- [NovaFabric: A Black-Box Recorder for AI Agents with Sealed, Replayable, Diffable and Auditable Runs (arXiv:2610.34594)](https://arxiv.org/abs/2610.34594)
+- [arXiv:2610.34961 (arXiv:2610.34961)](https://arxiv.org/abs/2610.34961)
 - [arXiv:2610.36108 (arXiv:2610.36108)](https://arxiv.org/abs/2610.36108)
-- [arXiv:2610.38869 (arXiv:2610.38869)](https://arxiv.org/abs/2610.38869)
+- [arXiv:2610.37407 (arXiv:2610.37407)](https://arxiv.org/abs/2610.37407)
 - [arXiv:2610.39532 (arXiv:2610.39532)](https://arxiv.org/abs/2610.39532)
 - [arXiv:2610.39802 (arXiv:2610.39802)](https://arxiv.org/abs/2610.39802)
 - [arXiv:2610.41307 (arXiv:2610.41307)](https://arxiv.org/abs/2610.41307)
-- [Cross-Interface Authorization for AI Computer-Use Agents (arXiv:2610.41397)](https://arxiv.org/abs/2610.41397)
-- [arXiv:2611.01976 (arXiv:2611.01976)](https://arxiv.org/abs/2611.01976)
-- [arXiv:2611.03555 (arXiv:2611.03555)](https://arxiv.org/abs/2611.03555)
 - [Securing Web Agents with the Compile-Then-Execute Paradigm (arXiv:2611.06039)](https://arxiv.org/abs/2611.06039)
 - [arXiv:2611.06294 (arXiv:2611.06294)](https://arxiv.org/abs/2611.06294)
 - [Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks (arXiv:2611.07640)](https://arxiv.org/abs/2611.07640)
@@ -935,20 +737,24 @@ To prevent authority laundering across stateful agent workflows—where untruste
 - [OverServe: Resource Amplification Attacks on SaaS Agents via Tool--Prompt Co-Design (arXiv:2611.14808)](https://arxiv.org/abs/2611.14808)
 - [Scale-Induced Semantic Shift in Visual Prompt Injection Against VLMs and Web Agents (arXiv:2611.16744)](https://arxiv.org/abs/2611.16744)
 - [CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts (arXiv:2611.17115)](https://arxiv.org/abs/2611.17115)
+- [ProdPilot: A Layered Model Context Protocol System for Automated Production Readiness and Deployment of Vibe-Coded Projects (arXiv:2611.17381)](https://arxiv.org/abs/2611.17381)
+- [Only as Safe as the Weakest Agent: A Break That Appears Only When the System Is Multi-Agent (arXiv:2611.17520)](https://arxiv.org/abs/2611.17520)
+- [Auditable Authorization for LLM Agents: Empirical Evidence Across Model, Harness, and Workflow Layers (arXiv:2611.19237)](https://arxiv.org/abs/2611.19237)
 - [arXiv:2611.19319 (arXiv:2611.19319)](https://arxiv.org/abs/2611.19319)
 - [Beyond Prompts: Runtime Contracts for Coding Agents (arXiv:2611.19549)](https://arxiv.org/abs/2611.19549)
+- [Readie: Low-Latency Code Sandboxes for AI Agents (arXiv:2611.22171)](https://arxiv.org/abs/2611.22171)
 - [arXiv:2611.24231 (arXiv:2611.24231)](https://arxiv.org/abs/2611.24231)
 - [PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents (arXiv:2611.24362)](https://arxiv.org/abs/2611.24362)
-- [Isabelle Pool Server: a pooled verification service for prover training and multi-agent proving (arXiv:2611.24788)](https://arxiv.org/abs/2611.24788)
 - [Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents (arXiv:2611.25599)](https://arxiv.org/abs/2611.25599)
+- [SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research (arXiv:2611.26601)](https://arxiv.org/abs/2611.26601)
 - [Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents (arXiv:2611.27095)](https://arxiv.org/abs/2611.27095)
 - [MobileGrail: Learning Compact Guardrails for On-Device deployable Mobile GUI Agent Safety (arXiv:2611.29847)](https://arxiv.org/abs/2611.29847)
 - [Conartist: Adaptive Agentic Red-Teaming of Computer-Using Agents against Multi-Step Prompt Injection (arXiv:2611.29977)](https://arxiv.org/abs/2611.29977)
 - [Trustworthy agentic lunar robotics: safety-constrained contingent planning with a foundation-model planner (arXiv:2611.30179)](https://arxiv.org/abs/2611.30179)
+- [PRECEPT: Security Self-Improvement of Coding Agents via Evolving Principles (arXiv:2611.33519)](https://arxiv.org/abs/2611.33519)
 - [MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance (arXiv:2611.34188)](https://arxiv.org/abs/2611.34188)
 - [Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models (arXiv:2611.36401)](https://arxiv.org/abs/2611.36401)
 - [Fixed or just hidden? How AI safety penalties can select for concealed misbehavior (arXiv:2611.37511)](https://arxiv.org/abs/2611.37511)
-- [AI Agents Can Self-Govern (arXiv:2612.07908)](https://arxiv.org/abs/2612.07908)
 - [Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks (arXiv:2612.08233)](https://arxiv.org/abs/2612.08233)
 - [Which Tool Writes the Bytes? Measuring How AI Agents Produce PDF Documents (arXiv:2612.10139)](https://arxiv.org/abs/2612.10139)
 - [NXDirection: Bringing the NX-bit to the Residual Stream (arXiv:2612.11013)](https://arxiv.org/abs/2612.11013)
@@ -956,5 +762,4 @@ To prevent authority laundering across stateful agent workflows—where untruste
 - [arXiv:2612.12436 (arXiv:2612.12436)](https://arxiv.org/abs/2612.12436)
 - [arXiv:2612.13035 (arXiv:2612.13035)](https://arxiv.org/abs/2612.13035)
 - [arXiv:2612.15167 (arXiv:2612.15167)](https://arxiv.org/abs/2612.15167)
-- [Fast Agent-native Filesystem Recovery via Dependency-Guided Rollback with Lancet (arXiv:2612.19986)](https://arxiv.org/abs/2612.19986)
-- [CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents (arXiv:2612.28569)](https://arxiv.org/abs/2612.28569)
+- [ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security (arXiv:2612.25451)](https://arxiv.org/abs/2612.25451)

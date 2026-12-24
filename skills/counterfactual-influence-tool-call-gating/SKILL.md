@@ -123,8 +123,8 @@ Balance formal bound tightness ($K e^{\tau_f} p(M \mid c_0)$) against benign uti
 - **Research Briefs**:
   - [`../../research-briefs/task-tampering-indirect-prompt-injection.md`](../../research-briefs/task-tampering-indirect-prompt-injection.md) — Why non-imperative data-field tampering requires authoritative schema bindings (`arXiv:2611.07640`)
   - `../../research-briefs/srguard-provenance-reasoning-tool-call-auditing.md` — `7`-question provenance-chain tool-call auditing (`SRGuard`, `arXiv:2612.12436`)
-  - [`../../research-briefs/nxdirection-residual-stream-ipi-steering.md`](../../research-briefs/nxdirection-residual-stream-ipi-steering.md) — Residual-stream instruction-direction subtraction vs. classifier utility collapse (`NXDirection`, `arXiv:2612.11013`)
-  - [`../../research-briefs/shared-backbone-decision-model-surrogate-defensive-lessons.md`](../../research-briefs/shared-backbone-decision-model-surrogate-defensive-lessons.md) — Keeping internal logprob/confidence signals inaccessible to external callers (`arXiv:2612.11370`)
+  - `../../research-briefs/nxdirection-residual-stream-ipi-steering.md` — Residual-stream instruction-direction subtraction vs. classifier utility collapse (`NXDirection`, `arXiv:2612.11013`)
+  - `../../research-briefs/shared-backbone-decision-model-surrogate-defensive-lessons.md` — Keeping internal logprob/confidence signals inaccessible to external callers (`arXiv:2612.11370`)
 
 ## Sources
 

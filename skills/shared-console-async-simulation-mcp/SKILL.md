@@ -102,7 +102,7 @@ Live inspection (`execute_code` during `execute_task`) and mid-solve cancellatio
 - **Research Briefs**:
   - [`mcp-code-mode-return-shape-stubs-vs-routers.md`](../../research-briefs/mcp-code-mode-return-shape-stubs-vs-routers.md) — Two-meta-tool `Code Mode` (`search + execute`) trade-offs on stateless tool catalogs
   - [`mcp-vs-cli-tool-integration-analysis.md`](../../research-briefs/mcp-vs-cli-tool-integration-analysis.md) — Progressive disclosure token economics (`71%–99%` schema reduction)
-  - [`prompt-preanalysis-vs-mcp-uralic-translation.md`](../../research-briefs/prompt-preanalysis-vs-mcp-uralic-translation.md) — Tool-calling reliability differences across open-weight instruction checkpoints
+  - `prompt-preanalysis-vs-mcp-uralic-translation.md` — Tool-calling reliability differences across open-weight instruction checkpoints
 
 ## Sources
 

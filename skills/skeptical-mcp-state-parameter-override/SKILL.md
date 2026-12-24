@@ -101,7 +101,7 @@ Close the return-path privacy, summarization, and provenance gaps:
 - **Research Briefs**:
   - [`../../research-briefs/mcp-error-message-recovery.md`](../../research-briefs/mcp-error-message-recovery.md) — Why unactionable or caller-mismatched `MCP` errors stall recovery (`arXiv:2609.35381`)
   - [`../../research-briefs/mcp-fault-injection-resilience.md`](../../research-briefs/mcp-fault-injection-resilience.md) — Permanent vs. transient `MCP` faults and grounded-fulfillment scoring (`arXiv:2610.32555`)
-  - [`../../research-briefs/prompt-preanalysis-vs-mcp-uralic-translation.md`](../../research-briefs/prompt-preanalysis-vs-mcp-uralic-translation.md) — Open-weight `MCP` call silence and server-side alias resolution (`arXiv:2611.19439`)
+  - `../../research-briefs/prompt-preanalysis-vs-mcp-uralic-translation.md` — Open-weight `MCP` call silence and server-side alias resolution (`arXiv:2611.19439`)
 
 ## Sources
 

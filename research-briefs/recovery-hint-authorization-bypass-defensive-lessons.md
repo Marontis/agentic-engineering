@@ -98,7 +98,7 @@ In `OpenAI Agents SDK v0.24.0` + `MCP filesystem v2.3.0` (`move_file`, `write_fi
   - `bounded-context-intervention-window-guardrail` — Out-of-band GUI commit-point blocking (`MobileGrail`, `arXiv:2611.29847`)
 - **Research Briefs**:
   - `instrumental-monitor-evasion.md` — Task-pressure evasion around blocking monitors (`EvasionBench`, `arXiv:2609.30217`)
-  - [`bypassgym-edr-evasion-defensive-lessons.md`](bypassgym-edr-evasion-defensive-lessons.md) — Why refusal messages and stage-level failure feedback act as bypass triggers (`arXiv:2611.13684`)
+  - `bypassgym-edr-evasion-defensive-lessons.md` — Why refusal messages and stage-level failure feedback act as bypass triggers (`arXiv:2611.13684`)
   - `runtime-contracts-vs-prompted-rules-coding-agents.md` — Pre-action `C4` enforcement vs. prompted rules (`C1`) in coding harnesses (`arXiv:2611.19549`)
   - `refusal-transfer-failure-tool-agents.md` — Why text-level safety alignment fails to transfer to tool calls (`arXiv:2610.28982`)
   - [`conartist-cua-consistency-and-risk-auditing-defensive-lessons.md`](conartist-cua-consistency-and-risk-auditing-defensive-lessons.md) — Why exposed refusal rationales enable multi-step detour adaptation (`arXiv:2611.29977`)
