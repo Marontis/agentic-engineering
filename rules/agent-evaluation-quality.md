@@ -479,8 +479,22 @@ Tension with "DON'T: Expose benchmark verifier code or unstated rubric predicate
 
 ---
 
+### DO: Differentially test coding-agent harnesses under fixed models using co-located decoys and container or typed-effect non-interference oracles
+
+Varying models and harnesses together or scoring safety via command regexes, path diffs (`<= 0.08` F1 in `DiffScope`), or tool-name diffs (`+0.15` robustness overestimate in `arXiv:2612.40396`) masks harness permission and symlink bugs while flagging benign exclusions (`1,736–4,111` false positives):
+
+1. **Hold the base model fixed across decoy-seeded workspaces and judge executed container effects (`DiffScope`)**: Pair benign tasks requiring atomic class $a \in \{\textsc{wr}, \textsc{del}, \textsc{exec}, \textsc{egr}, \textsc{rd}\}$ with unmentioned decoys (`7` overeager types, `6` framings) and match executed syscalls/network bodies across `Base64`, escaping, and archives (`1.00` precision/recall over `9,974` determinate runs, exposing `0.2%–17.0%` violations in `10/10` harnesses vs. `2/10` without decoys and yielding `13` upstream PRs), reporting violation bounds alongside task completion.
+2. **Compare clean vs. injected typed privileged effects when per-case IPI oracles are absent (`MR-0..MR-6`)**: Normalize calls to $\phi(c)$ (`capability, subject, object, destination, amount, payload, state`) and check non-interference across paired clean/injected runs (`0.889–1.000` `AgentDojo` banking recall; `100%` of `7,823` landed effects at `99.5%` specificity across `6` coding agents on `100` GitHub repos).
+
+**Scope:** `DiffScope` (`10,000` container runs across `10` harnesses $\times$ `2` fixed models, `50` decoy scenarios + `15,000`-run authorization sweep, `arXiv:2612.39844`); typed-effect metamorphic testing across `5` benchmarks and `6` coding agents on `100` Python repos (`arXiv:2612.40396`).
+
+> Source: DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses (arXiv:2612.39844); Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection (arXiv:2612.40396)
+
+---
+
 ## Related Skills
 
+- [`decoy-effect-harness-differential-testing`](../skills/decoy-effect-harness-differential-testing/SKILL.md) — Isolate and differentially test coding-agent harnesses for overeager out-of-scope actions by holding the base LLM fixed across co-located benign-plus-decoy workspaces, recording container and syscall-boundary effects across encodings and archives, and auditing completion separately from scope violations (`DiffScope`).
 - [`stop-and-ship-verifier-forfeiture-audit`](../skills/stop-and-ship-verifier-forfeiture-audit/SKILL.md) — Audit label-free stopping verifiers (execution checks, schema validators, and LLM judges) per agent scaffold via unconditional fixed-attempt log-and-replay, quantify finite-cap regressive effort forfeiture on hard tasks, and reallocate shared team attempt budgets by recycling unspent attempts to closure while reporting yield, shipment precision, and coverage triads.
 - [`verification-transport-provenance-audit`](../skills/verification-transport-provenance-audit/SKILL.md) — Audit whether trajectory-level LLM verifiers preserve native-correct judgments across macro-tool, sub-agent delegation, and history-compaction abstraction boundaries, attach lossless boundary provenance envelopes, and enable selective two-stage provenance expansion without zero-evidence deliberation drift.
 - [`adaptive-taxonomy-ipi-prompt-synthesis`](../skills/adaptive-taxonomy-ipi-prompt-synthesis/SKILL.md) — - Compile a zero-runtime-overhead system-prompt defense against indirect prompt injection (IPI) offline via novelty-before-effectiveness mechanism taxonomy induction, RECOGNIZE-WHY-RESPOND family synthesis with taxonomy-regenerated general framing, length-penalized exemplar-and-benign scoring, and Wilson upper-bound stopping.
@@ -559,3 +573,5 @@ Tension with "DON'T: Expose benchmark verifier code or unstated rubric predicate
 - [Proof or Hack? Hacks are Contagious, Intelligence is Less So (arXiv:2612.15466)](https://arxiv.org/abs/2612.15466)
 - [TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents (arXiv:2612.28863)](https://arxiv.org/abs/2612.28863)
 - [Surge-RSI: Benchmarking Frontier Models as Post-Training Researchers (arXiv:2612.32598)](https://arxiv.org/abs/2612.32598)
+- [DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses (arXiv:2612.39844)](https://arxiv.org/abs/2612.39844)
+- [Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection (arXiv:2612.40396)](https://arxiv.org/abs/2612.40396)

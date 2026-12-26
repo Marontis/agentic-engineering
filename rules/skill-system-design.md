@@ -146,9 +146,11 @@ agent systems are vulnerable to skill injection attacks where adversaries
 insert malicious skills that persist across evolution rounds and propagate
 to unrelated tasks.  An unprovenanced skill is the primary attack vector.
 
-**Scope:** Reusable LLM-agent skill libraries and procedural memory stores.
+**Scope:** Reusable LLM-agent skill libraries and procedural memory stores (`arXiv:2608.30429`), plus `CrossCraft` cross-carrier composition evaluation across `48` validated pairs spanning `Skill`, `Memory`, and `MCP Tool` carriers on `gpt-5.6-terra` (`arXiv:2612.41397`).
 
-> Source: EvoSkill Injection (arXiv:2608.30429)
+**Evidence:** Splitting a violation across two carriers (`CrossCraft`, `arXiv:2612.41397`—e.g., an MCP query `UNION` broadening context paired with a skill appending rows verbatim) evaded single-carrier detectors (`MCP Scanner`, static skill triage, `LPG-4B`) on `48/48` pairs (`100%` evasion, `2.8%` utility delta) while violating boundaries in `50.8%` (`122/240`) of joint runs vs. `1/432` single-component controls (`43.3%` even with `Tool-Guard`), requiring joint cross-carrier composition and runtime boundary checks.
+
+> Source: EvoSkill Injection (arXiv:2608.30429); Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses (arXiv:2612.41397)
 
 ---
 
@@ -422,3 +424,4 @@ Tension with "DON'T: Trigger online detour cues on single errors or two-step rep
 - [arXiv:2611.41288 (arXiv:2611.41288)](https://arxiv.org/abs/2611.41288)
 - [Sentinel: Vetting Agent Skills at the NLIP Tool Boundary (arXiv:2612.09027)](https://arxiv.org/abs/2612.09027)
 - [arXiv:2612.14864 (arXiv:2612.14864)](https://arxiv.org/abs/2612.14864)
+- [Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses (arXiv:2612.41397)](https://arxiv.org/abs/2612.41397)

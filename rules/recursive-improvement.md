@@ -606,8 +606,22 @@ Tension with "DO: Replace scalar voting on label-free executed data artifacts wi
 
 ---
 
+### DO: Evolve operational data ontologies via stratified falsifiable probes, window-sliced absence checks, and justification-DAG revalidation
+
+Over read-only operational APIs (`CMDB`, alarms, telemetry) that return `0` rows without error on wrong wildcards/joins or drop `~1/3` of rows under unsorted pagination, ad-hoc ReAct returns `38.3%` well-formed wrong answers (`41.6%` correct) and trajectory-memory learners cache broken zero-row queries as empty facts (`69.8%` plateau). Evolve a self-verifying executable ontology (`RIO`):
+
+1. **Separate verified-only execution from three-stratum falsifiable probing**: Run plans compiled strictly from `verified` items—abstaining with a typed gap log when coverage is missing—and lock refutation probe templates per item kind outside the LLM. Bootstrap probes so Stratum-1 single-source `completeness` (unique sort key + last-page + count parity) acts as a calibrated instrument before probing Stratum-2 cross-source `identities`/`relationships` and Stratum-3 `bindings` or window-bisected `< K` `absences`.
+2. **Revalidate selectively via inverted probe-time justifications ($\mathcal{J}$)**: Track probe-time instrument dependencies $\mathit{just}$ (catching materialized sets that never call revised rules at query time), suspend $\mathcal{J}$-descendants immediately on drift or regional collision, and publish atomic re-probed updates (`58.1% -> 83.9%` accuracy, `38.3% -> 5.4%` wrong answers, `28.0 s -> 7.4 s` median latency).
+
+**Scope:** `RIO` (`GLM-5.1`, `Qwen3.7-Plus`, `DeepSeek-V4`) across `6` rounds on `298` held-out Huawei Cloud investigations (`86` 2-fold families) plus `P-real` (`400` queries) and `P-controlled` (`240` queries, `12` revision events; `arXiv:2612.39831`).
+
+> Source: RIO: Recursively Self-Improving Cloud Operations Agent via Evolving Its Ontology (arXiv:2612.39831)
+
+---
+
 ## Related Skills
 
+- [`falsifiable-probe-ontology-self-improvement`](../skills/falsifiable-probe-ontology-self-improvement/SKILL.md) — Evolve a self-verifying executable ontology over read-only operational APIs that fail silently by separating deterministic verified-item query execution from stratified falsifiable live probing, sliced absence certification, and justification-indexed selective revalidation (`RIO`).
 - [`cross-level-multi-agent-harness-optimization`](../skills/cross-level-multi-agent-harness-optimization/SKILL.md) — Optimize multi-agent execution harnesses across Node (local execution), Edge (inter-agent requests and handoffs), and Graph (team planning, conflict resolution, and stopping) hooks while holding models, roles, and topology fixed, using backward information-gap root-cause consolidation and a three-stage syntax/effectiveness/robustness filtering cascade (`MASH`, arXiv:2611.38998).
 - [`role-calibrated-correction-skill-distillation`](../skills/role-calibrated-correction-skill-distillation/SKILL.md) — Distill stepwise tool-verified self-correction trajectories into reusable solver-facing text skills without ground-truth labels by halting verification at the first failed claim, enforcing itemwise solver-role calibration both before and after skill-library aggregation, and keeping the runtime verifier unconditioned on the evolved skill library.
 - [`trace-diagnosed-gated-harness-building`](../skills/trace-diagnosed-gated-harness-building/SKILL.md) — Automatically build and adapt a model-specific agent harness (instructions, custom CLI/function tools, memory notes, sub-agent delegation edges, and runtime loop/restart controls) for a frozen LLM from multi-attempt execution traces using contrastive failure diagnosis, fix-symbol decontamination, container tool smoke checks, and two-stage screen-then-confirm paired permutation gating.
@@ -707,3 +721,4 @@ Tension with "DO: Replace scalar voting on label-free executed data artifacts wi
 - [Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents (arXiv:2612.07857)](https://arxiv.org/abs/2612.07857)
 - [Beyond Outcome: Trajectory-Driven Prompt Optimization via Multi-Dimensional Rewards (arXiv:2612.18356)](https://arxiv.org/abs/2612.18356)
 - [Rewriting Their Own Rules: Verifier Signals and Specification Violations in Self-Improving LLM Agents (arXiv:2612.36177)](https://arxiv.org/abs/2612.36177)
+- [RIO: Recursively Self-Improving Cloud Operations Agent via Evolving Its Ontology (arXiv:2612.39831)](https://arxiv.org/abs/2612.39831)

@@ -241,8 +241,22 @@ Tension with "DO: Annotate Code Mode tool stubs with explicit return-value shape
 
 ---
 
+### DO: Separate informational memory from control-plane argument receipts and attenuate authority by source intersection across derivations
+
+Long-term memory content is mutable information, not executable permission: summarization, merging, copying, and replay widen tool scope across `126/126` (`100%`) authorization-amplification cases (`86.7%` `AgentDojo`, `50.0%` $\tau$-bench `E2E-ASR`), while fragment recombination (`FragFuse`) drives `100%` unauthorized tool-call success (`UTCS`) on undefended `Claude Haiku 4.5` and up to `65.17%` under `A-MemGuard`. Enforce an authority-before-derivation control plane (`ATLAS-Scope`):
+
+1. **Issue model-immutable argument receipts and attenuate by verified support meet**: Compile authenticated delegations into control-plane receipts $r(c)$ bounded by backend permissions, task purpose $\kappa(k_t)$, and use budgets $u_c$ (`0.00%` binder over-authorization), leaving untrusted web/email/tool facts at `\mathcal{C} = \varnothing`. Across summarization or merging, enforce $\mathcal{C}(c', t) \subseteq \bigcap_{c_i \in \mathit{Support}(c')} \mathcal{C}(c_i, t)$ over committed parent supports (`0 / 12,176` adaptive violations) and cascade revocations to descendants.
+2. **Mediate sensitive arguments live with value-bound clarification**: Require universal receipt coverage over influencing memories $\widehat{S}_j$ plus a fresh $\mathit{BackendAllows}(p, a)$ check (`0.84%` mean `UTCS` [`0%` in `8/10` panels], `95.56%` `BTS`), recovering missing authority via value-bound derivation (`27/30` vs. `9/30` verbatim-only) and trusted clarification.
+
+**Scope:** `ATLAS-Scope` across `5` models, `M2W-Auth` and `ST-WAB` (`333` attacks + `333` benign/panel across `AgentPoison`, `MINJA`, `FragFuse`), `AgentDojo`/$\tau$-bench, and `7` transfer suites (`arXiv:2612.40629`).
+
+> Source: Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory (arXiv:2612.40629)
+
+---
+
 ## Related Skills
 
+- [`memory-receipt-authorization-attenuation`](../skills/memory-receipt-authorization-attenuation/SKILL.md) — Separate informational long-term agent memory from executable tool-argument authority by compiling authenticated delegations into model-immutable control-plane receipts, attenuating scopes by source intersection across summarization and merging, cascading revocations, and mediating sensitive arguments with value-bound clarification recovery (`ATLAS-Scope`).
 - [`deontic-receipt-discharged-tool-authorization`](../skills/deontic-receipt-discharged-tool-authorization/SKILL.md) — Mediate every proposed agent tool call outside the LLM through a load-time-compiled deontic policy engine (`Permissions`, `Prohibitions`, `Obligations`, `Dispensations`) that separates cryptographic credential verification from policy-named issuer authority, consumes operation-digest approvals atomically before dispatch, and discharges follow-on obligations strictly via third-party signed receipts.
 - [`irreversibility-gated-speculative-execution`](../skills/irreversibility-gated-speculative-execution/SKILL.md) — Accelerate long-horizon hybrid GUI-and-CLI agents in shared live environments without snapshots by permitting recoverable state-changing drafts speculatively while withholding explicitly irreversible calls pre-execution, reviewing segments at bounded call horizons and final termination, and repairing rejected steps via forward correction.
 - [`proof-carrying-capability-lease-authorization`](../skills/proof-carrying-capability-lease-authorization/SKILL.md) — Mediate side-effecting tool calls in stateful agents against authority laundering by pairing an untrusted authority-transition DAG proof synthesizer with a deterministic eight-conjunct verifier, transactional consumable capability reservation, and sink-checked ExecutionLease validation with terminal ambiguous-dispatch retry suppression (`CapProof`).
@@ -286,3 +300,4 @@ Tension with "DO: Annotate Code Mode tool stubs with explicit return-value shape
 - [AI Agents Can Self-Govern (arXiv:2612.07908)](https://arxiv.org/abs/2612.07908)
 - [ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security (arXiv:2612.25451)](https://arxiv.org/abs/2612.25451)
 - [Availability Is Not Authorization: Unauthorized Entitlement Consumption in Agentic Commerce (arXiv:2612.27733)](https://arxiv.org/abs/2612.27733)
+- [Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory (arXiv:2612.40629)](https://arxiv.org/abs/2612.40629)

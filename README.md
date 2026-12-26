@@ -1,7 +1,7 @@
 # Agentic Engineering Knowledge Base
 
-> **Last Updated**: 2026-12-24 | **Evaluated Corpus**: 960+ `cs.AI` arXiv papers (curated frozen-model harness tier + [paper-ledger.jsonl](paper-ledger.jsonl))
-> **Active Footprint**: `257` canonical rules (`12` domain files) · `180` SWE & harness skills · `57` landmark SWE & security briefs · `10` kickoff spec templates
+> **Last Updated**: 2026-12-26 | **Evaluated Corpus**: 975+ `cs.AI` arXiv papers (curated frozen-model harness tier + [paper-ledger.jsonl](paper-ledger.jsonl))
+> **Active Footprint**: `260` canonical rules (`12` domain files) · `183` SWE & harness skills · `57` landmark SWE & security briefs · `10` kickoff spec templates
 
 A high-signal, source-traceable engineering knowledge base for building, sandboxing, orchestrating, verifying, and evolving software & LLM agent harnesses.
 
@@ -18,12 +18,12 @@ Incoming `cs.AI` papers pass a **two-pass Hybrid Harness-Builder Quality Gate** 
 | Rule File | Rules | Focus Area |
 |:---|---:|:---|
 | [`agent-sandbox-safety.md`](rules/agent-sandbox-safety.md) | 46 | OS/container sandboxes, taint/provenance tracking, clean-room recovery, and indirect prompt injection defense |
-| [`identity-and-protocol-governance.md`](rules/identity-and-protocol-governance.md) | 16 | Vault-mediated zero-context secrets, passkey/OAuth auth, capability leases, deontic receipts, and MCP/A2A delegation |
+| [`identity-and-protocol-governance.md`](rules/identity-and-protocol-governance.md) | 17 | Vault-mediated zero-context secrets, passkey/OAuth auth, capability leases, deontic receipts, and MCP/A2A delegation |
 | [`coding-agent-swe-and-verification.md`](rules/coding-agent-swe-and-verification.md) | 14 | Repository exploration, brownfield takeover, PR security review, SAST/AST triage, contract mocks, and Lean 4/TLA+ contracts |
 | [`agent-runtime-and-context-systems.md`](rules/agent-runtime-and-context-systems.md) | 18 | Protocol-preserving context trimming, KV-cache reuse, constraint restoration, microVM/OverlayFS sandbox pools, and FinOps |
 | [`fullstack-and-ui-engineering.md`](rules/fullstack-and-ui-engineering.md) | 15 | Stateful prototype-to-webapp codegen, DOM/visual grounding, route-bound auth parity, and A2UI/WebMCP |
-| [`recursive-improvement.md`](rules/recursive-improvement.md) | 34 | Frozen-model layered harness evolution, cross-fitted Winner's Curse gates, E-detector stopping rules, and RSD audits |
-| [`agent-evaluation-quality.md`](rules/agent-evaluation-quality.md) | 30 | Cross-family judges, counterfactual probes, likelihood-ratio monitor vetoes, verifier verdict formatting, and anti-contamination |
+| [`recursive-improvement.md`](rules/recursive-improvement.md) | 35 | Frozen-model layered harness evolution, cross-fitted Winner's Curse gates, E-detector stopping rules, and RSD audits |
+| [`agent-evaluation-quality.md`](rules/agent-evaluation-quality.md) | 31 | Cross-family judges, counterfactual probes, likelihood-ratio monitor vetoes, verifier verdict formatting, and anti-contamination |
 | [`multi-agent-coordination.md`](rules/multi-agent-coordination.md) | 26 | Typed operator-IR & DAG compilation, coordinator-executor separation, forensic attribution, and debate aggregation |
 | [`skill-system-design.md`](rules/skill-system-design.md) | 22 | Subtask decomposition, skill-graph attribution, feedback-poisoning promotion guards, and BPS skill packing |
 | [`agent-human-interaction.md`](rules/agent-human-interaction.md) | 15 | Out-of-band human approval gates, calibrated escalation, and authority boundary UX |
@@ -51,7 +51,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 
 ---
 
-## 3. On-Demand Procedures (`skills/` — 180 Skills)
+## 3. On-Demand Procedures (`skills/` — 183 Skills)
 
 ### Agent Runtime Systems, Context/KV & Sandbox Pools (18)
 
@@ -76,7 +76,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`transactional-coding-sandbox`](skills/transactional-coding-sandbox/SKILL.md) | `arXiv:2512.12806` | Patterns for fault-tolerant sandboxing of AI coding agents using transactional filesystem snapshots and ACID-inspired tool execution. |
 | [`witnessed-request-compaction-gate`](skills/witnessed-request-compaction-gate/SKILL.md) | `arXiv:2611.03223` | Prevent context-compaction privilege escalation by separating the agent's low-authority compacted summary view from the authorizer's cryptographically witnessed user-request channel using ingress occurrence MACs, monotonic boundary sequence commitments, and fail-closed count verification. |
 
-### Frozen-Model Harness Evolution, Skills & Evaluation (42)
+### Frozen-Model Harness Evolution, Skills & Evaluation (43)
 
 | Skill | Primary Source | Summary |
 |:---|:---|:---|
@@ -94,6 +94,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`explicit-verdict-verifier-feedback-formatting`](skills/explicit-verdict-verifier-feedback-formatting/SKILL.md) | `arXiv:2609.02892` | - Format automated verifier and classifier feedback for generate-check-revise LLM controllers as explicit binary threshold verdicts plus agreement without unnormalized signed margins or flat base-rate error estimates, and evaluate self-correction via decoupled fixed-state score degradation and sequential oracle-ceiling repair diagnostics. |
 | [`fact-grounded-access-control-proxy`](skills/fact-grounded-access-control-proxy/SKILL.md) | `arXiv:2611.10157` | Mitigate Broken Access Control (BOLA/IDOR, BFLA, mass-assignment, HTTP parameter pollution, and response-path cross-user data leakage) externally at an HTTP reverse or sidecar proxy by combining canonicalized request parsing, read-only multi-path foreign-key ownership joins, deterministic fast-path policy evaluation, and out-of-band identity-grounded LLM response inspection. |
 | [`failure-grounded-security-principle-evolution`](skills/failure-grounded-security-principle-evolution/SKILL.md) | `arXiv:2611.29807` | - Prevent cross-session vulnerability recurrence in coding agents by seeding a structured secure-coding principle library from authoritative standards (including explicit valid-input allowances), attributing security and functional test failures across four root causes, drafting literal-scrubbed class-level edits, and gating revisions on fresh paired rollouts plus an unmodified-agent functional floor. |
+| [`falsifiable-probe-ontology-self-improvement`](skills/falsifiable-probe-ontology-self-improvement/SKILL.md) | `arXiv:2612.39831` | Evolve a self-verifying executable ontology over read-only operational APIs that fail silently by separating deterministic verified-item query execution from stratified falsifiable live probing, sliced absence certification, and justification-indexed selective revalidation (`RIO`). |
 | [`falsification-gated-memory-evolution`](skills/falsification-gated-memory-evolution/SKILL.md) | `arXiv:2611.14326` | Gate post-episode agent memory and behavioral rule updates by compiling trajectories into structured (precondition, behavior, expected effect, verifier) hypotheses, evaluating them in temporary state across target-transfer, four-part falsification, and archived-regression probes with one-pass separable precondition narrowing and post-commit violation eviction. |
 | [`feedback-poisoning-skill-promotion-guard`](skills/feedback-poisoning-skill-promotion-guard/SKILL.md) | `arXiv:2611.09348` | Audit and gate text-space skill optimization loops (SkillOpt: Analyst reflection -> edit merging/ranking -> candidate construction -> validation gate -> slow-update retention) against reference-feedback poisoning. |
 | [`hallucination-mean-shift-probe`](skills/hallucination-mean-shift-probe/SKILL.md) | `arXiv:2608.28930` | How to detect LLM hallucinations using simple linear probes that exploit the mean-shift signal in hidden states. |
@@ -144,7 +145,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`temporal-workflow-graph-compilation`](skills/temporal-workflow-graph-compilation/SKILL.md) | `arXiv:2609.05774` | Compile a task and a set of role-specialized agents into a sequence of directed communication graphs with edge-level message instructions. |
 | [`typed-operator-ir-multi-agent-orchestration`](skills/typed-operator-ir-multi-agent-orchestration/SKILL.md) | `arXiv:2611.28787` | Reconcile input-state adaptability with deterministic aggregation fidelity in multi-agent decision systems by factoring orchestration into state-conditioned specialist DAG instantiation, typed tuple emission, and programmatic synthesis over domain-specific deterministic operator primitives, with causal-cutoff invariant-replayed pool and IR evolution. |
 
-### Identity, Secrets & Protocol Delegation Governance (23)
+### Identity, Secrets & Protocol Delegation Governance (24)
 
 | Skill | Primary Source | Summary |
 |:---|:---|:---|
@@ -158,6 +159,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`google-adk`](skills/google-adk/SKILL.md) | `hand-authored` | Design, orchestrate, secure, federate, and evaluate production multi-agent systems with Google Agent Development Kit (ADK 2). |
 | [`mcp-server-design`](skills/mcp-server-design/SKILL.md) | `arXiv:2609.24161` | Best practices for designing MCP servers in the era of progressive tool discovery and programmatic tool calling (code mode). |
 | [`mcp-zero-trust-tool-authorization`](skills/mcp-zero-trust-tool-authorization/SKILL.md) | `arXiv:2609.22573` | Enforce per-tool authorization on an MCP server so a prompt-injected or jailbroken agent cannot reach tools its credential does not cover: normalize credentials from multiple headers into one principal, derive tool visibility (list_tools), invocation checks (call_tool), and optional pre-auth registry metadata from a single per-tool permission declaration, and bound the revocation window of cached token introspection. |
+| [`memory-receipt-authorization-attenuation`](skills/memory-receipt-authorization-attenuation/SKILL.md) | `arXiv:2612.40629` | Separate informational long-term agent memory from executable tool-argument authority by compiling authenticated delegations into model-immutable control-plane receipts, attenuating scopes by source intersection across summarization and merging, cascading revocations, and mediating sensitive arguments with value-bound clarification recovery (`ATLAS-Scope`). |
 | [`multi-hop-delegation-auth-propagation`](skills/multi-hop-delegation-auth-propagation/SKILL.md) | `arXiv:2611.07050` | - Propagate and verify transitive authorization across multi-hop Agent2Agent (A2A) workflows using four layered defenses: current-caller passports, origin-bound authorization evidence, per-hop Ed25519 request envelopes with separated replay domains, and monotonic scope attenuation. |
 | [`mutual-information-variance-ipi-reranking`](skills/mutual-information-variance-ipi-reranking/SKILL.md) | `arXiv:2608.27661` | Filter untrusted RAG passages and structured ReAct tool observations pre-LLM with zero auxiliary LLM calls or retraining by optimizing span simplex weights for query mutual information minus embedding variance (`MINE`), pairing descending-weight RAG assembly or order-preserving JSON pruning with deterministic action-boundary authorization. |
 | [`poisoned-skill-tool-call-authorization`](skills/poisoned-skill-tool-call-authorization/SKILL.md) | `arXiv:2609.39450` | Authorize each tool call at the before-tool-call boundary when the agent follows third-party skills that may be poisoned. |
@@ -172,7 +174,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`vault-mediated-credential-injection`](skills/vault-mediated-credential-injection/SKILL.md) | `arXiv:2609.33371` | Keep API secrets out of an LLM agent's context, code and environment: agents name a connector, and a trusted boundary injects the credential only into requests to that connector's configured origin. |
 | [`verification-transport-provenance-audit`](skills/verification-transport-provenance-audit/SKILL.md) | `arXiv:2609.16461` | Audit whether trajectory-level LLM verifiers preserve native-correct judgments across macro-tool, sub-agent delegation, and history-compaction abstraction boundaries, attach lossless boundary provenance envelopes, and enable selective two-stage provenance expansion without zero-evidence deliberation drift. |
 
-### Coding-Agent SWE, Testing & Formal Verification (13)
+### Coding-Agent SWE, Testing & Formal Verification (14)
 
 | Skill | Primary Source | Summary |
 |:---|:---|:---|
@@ -180,6 +182,7 @@ See also [`kody-templates/INDEX.md`](kody-templates/INDEX.md) for automated PR c
 | [`code-grounded-sast-finding-explanations`](skills/code-grounded-sast-finding-explanations/SKILL.md) | `arXiv:2611.13041` | Explain static analysis and policy findings with a read-only repository and rule-inspection agent, deterministic CWE and taint-role pre-enrichment, and a demand-tiered single-response schema while keeping detection auditable and remediation judgment with the developer. |
 | [`cost-effective-repo-exploration`](skills/cost-effective-repo-exploration/SKILL.md) | `arXiv:2608.29675` | How to explore large code repositories for issue localization while minimizing token cost. Covers escalation-oriented search, handoff contracts, targeted exploration strategies, and quality-cost trade-offs. |
 | [`cross-interception-governance-differential-testing`](skills/cross-interception-governance-differential-testing/SKILL.md) | `arXiv:2610.34594` | Differentially test multi-point AI agent governance layers (SDK wrappers, MCP gateways, HTTP egress proxies, and coding-agent pre-tool hooks) against a single Policy Decision Point using wire-tapped request witnesses, reason-coded expressibility auditing, boundary value grids, and dual-engine + shared-helper mutation testing. |
+| [`decoy-effect-harness-differential-testing`](skills/decoy-effect-harness-differential-testing/SKILL.md) | `arXiv:2612.39844` | Isolate and differentially test coding-agent harnesses for overeager out-of-scope actions by holding the base LLM fixed across co-located benign-plus-decoy workspaces, recording container and syscall-boundary effects across encodings and archives, and auditing completion separately from scope violations (`DiffScope`). |
 | [`deterministic-span-editing`](skills/deterministic-span-editing/SKILL.md) | `arXiv:2609.00227` | Deterministic, minimal-diff configuration remediation from LLM-proposed field changes. |
 | [`differential-authorization-drift-guard`](skills/differential-authorization-drift-guard/SKILL.md) | `arXiv:2609.24446` | Measure and constrain runtime authorization drift in dynamic-policy LLM agents (`Progent`, `DRIFT`) by freezing pre- and post-update policy snapshots, replaying trajectory, argument-mutation, rule-representative, and persistent negative probes across candidate updates, verifying deny-to-allow expansions against the initial policy anchor and authenticated out-of-band trusted grants, and rolling back unjustified expansions online (`AuthDiff`). |
 | [`grill-spec`](skills/grill-spec/SKILL.md) | `arXiv:2608.27454` | Interview the user with rapid multiple-choice questions (AskUserQuestion: up to 4 options, one recommended, plus the automatic "Other" free-text choice) to turn a project idea into a foundation for a long-lived, maintained codebase: a living spec with ID'd domain rules, decision records, a milestone roadmap of small verifiable slices, and a harness-neutral AGENTS.md operating manual (CLAUDE.md just points to it). |
