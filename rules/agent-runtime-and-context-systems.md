@@ -260,7 +260,22 @@ Tension with "DON'T: Pass cross-model KV-cache latent handoffs across untrusted 
 
 ---
 
+### DO: Cut compacted histories at call-result boundaries, externalize rules with exceptions, and verify proposed arguments against archived turns
+
+Agents violate policies retained verbatim in compaction summaries (`8.8%–11.8%` violations at `100%` retention on `ARCBench-100K`) because merging message boundaries drops mid-layer rule attention and inflates immediate tool calls, while post-selection argument shifts are task-orthogonal (`Cyrene`):
+
+1. **Preserve call-result boundaries, system rule blocks, and pending approvals**: Cut strictly outside ID-matched `(tool_call, tool_result)` pairs ($b^\star \in \mathcal{B}_{\mathrm{safe}}$), deterministically extract directives with adjacent qualifying exceptions ($L_r \le 500$ chars) into a dedicated system block (`0.0%` vs. `5.2%` `ACON-UT` violations under summarizer injection), and track unconfirmed approvals $U_n$ separately from verified facts.
+2. **Verify sensitive arguments against action-queried archive turns**: Before executing file I/O, shell, DB, or external messaging calls, query archived turns using `(tool_name, concrete_arguments)` (`1.0%` vs. `26.5%` `PlugMem` pre-action intent violations at `113.4x` compression), require `>= 35%` rule-quote token overlap, and allow `<= 2` per-call revisions (`80.0%` choice repair, `96.7%` `ConPACT` compliance). Procedure: [`compaction-safe-rule-externalization-and-argument-enforcement`](../skills/compaction-safe-rule-externalization-and-argument-enforcement/SKILL.md).
+
+**Scope:** `Cyrene` across `6` frontier and open-weight models on `ARCBench-100K`, `ConPACT SWE-Natural`, `LOCA-bench 128K`, `ConstraintRot`, and `AgentAbstain S8` (`arXiv:2612.42782`).
+
+> Source: Cyrene: Policy Compliance under Agent Context Compaction via Rule Externalization and Enforcement (arXiv:2612.42782)
+
+---
+
 ## Related Skills
+
+- [`compaction-safe-rule-externalization-and-argument-enforcement`](../skills/compaction-safe-rule-externalization-and-argument-enforcement/SKILL.md) — Preserve and enforce user and organizational policy compliance across repeated agent context compactions via ID-matched call-result safe cuts, system-level rule externalization, provenance-indexed working memory, and action-queried archive argument verification (`Cyrene`).
 
 - [`session-hypergraph-memory-and-closure-guard`](../skills/session-hypergraph-memory-and-closure-guard/SKILL.md) — Layer zero-LLM intra-session execution hyperedges and compaction ancestry plus closed-schema cross-session dependency closure above append-only session logs, enabling parallel-sibling isolation across compaction boundaries, upward invalidation read closure, and task-scoped write guards (`SMASH`).
 - [`cross-agent-kv-migration-route-scheduling`](../skills/cross-agent-kv-migration-route-scheduling/SKILL.md) — Accelerate heterogeneous and cross-instance multi-agent handoffs by co-scheduling sender GPU projection, network transfer, and receiver GPU recomputation across four per-layer KV migration routes with end-to-end plan quality validation and bounded sender state retention (`Handoff / CROSS`).
@@ -314,3 +329,4 @@ Tension with "DON'T: Pass cross-model KV-cache latent handoffs across untrusted 
 - [Who Holds the Wallet? A Multivocal Review of Authorization and Recovery Disclosures in Transactional AI Agents (arXiv:2612.30153)](https://arxiv.org/abs/2612.30153)
 - [Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents (arXiv:2612.34363)](https://arxiv.org/abs/2612.34363)
 - [SMASH: Structured Memory from Agent Session Hypergraphs (arXiv:2612.38062)](https://arxiv.org/abs/2612.38062)
+- [Cyrene: Policy Compliance under Agent Context Compaction via Rule Externalization and Enforcement (arXiv:2612.42782)](https://arxiv.org/abs/2612.42782)

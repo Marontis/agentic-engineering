@@ -212,7 +212,22 @@ Tension with "DON'T: Let the model author raw diffs or full rewrites for declara
 
 ---
 
+### DO: Persist tool calls before dispatch and report strictly verified harness knowledge across stops and crashes
+
+Across `15` coding harnesses (`144/226` scenario departures in `HarnessCheck`) and `7` provider CLIs (`70/105`), dropping interrupted calls or asserting `"rejected"`/`"cancelled"`/`"failed"` without evidence drives duplicate side effects (`29/30` shell repeats, `80` duplicate `Opus 5.5` invoices on mid-reply crash) or false undone replies (`14/15` `Opus 5.5` paid jobs):
+
+1. **Persist durable-before-dispatch and retain partial facts**: Flush every `tool_use` before OS/RPC launch (even mid-stream before `message_stop`), never prune unanswered calls on resume, commit finished parallel siblings and pre-hook file edits immediately, and forward captured stdout/HTTP bodies (`6/12 -> 0/12` unlistable-deploy repeats).
+2. **Report exact knowledge and pair remote MCP calls with `operation_status`**: Emit truthful `Stopped by the user` or `Outcome unknown` notices with `it may still be running` and `wait for it, or stop it` advice (`203/315` [`64.4%`] $\to$ `11/314` [`3.5%`] repeats across `5` harnesses $\times$ `5` model families; `CLAUDE.md` rules leave `6/15`), supervise child groups or expose live session IDs, and pair remote `MCP` writes with `operation_status` + idempotency keys (`15/15 -> 0/15` repeats). Procedure: [`truthful-interrupted-tool-call-accounting`](../skills/truthful-interrupted-tool-call-accounting/SKILL.md).
+
+**Scope:** `HarnessCheck` across `15` harnesses + `7` CLIs (`16` cuts) and live recovery runs across `8` open-weight families, `Claude Opus 5.5`, and `gpt-6.2-sol` (`arXiv:2612.46686`).
+
+> Source: Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls (arXiv:2612.46686)
+
+---
+
 ## Related Skills
+
+- [`truthful-interrupted-tool-call-accounting`](../skills/truthful-interrupted-tool-call-accounting/SKILL.md) — Prevent duplicate side-effect retries, still-running command races, and false non-execution user reports after `Ctrl-C`, timeout, stream fault, or crash interruptions via pre-dispatch persistence, truthful four-state harness accounts, and remote MCP `operation_status` pairing (`HarnessCheck`).
 
 - [`lean-state-machine-harness-contract-verification`](../skills/lean-state-machine-harness-contract-verification/SKILL.md) — Expose subtle concurrency, cancellation, context-budget, memory-consistency, and read-only command-approval bugs in production agent harnesses by building dependency-free executable Lean 4 extended state-machine models, checking correspondence via differential testing against live stores/executables, auditing proof axioms (`no sorryAx`), and running directed counterexample replay before proving repaired models (`KiroLean`).
 - [`two-sided-counterexample-translation-verification`](../skills/two-sided-counterexample-translation-verification/SKILL.md) — Verify and iteratively repair cross-system formal repository translations (Coq/Rocq or Isabelle to Lean 4, Lean to Isabelle, or cross-language formal specifications) using compiler-indexed dependency slices, role-matched elaborated signatures, branch-boundary candidate inputs, and native two-sided counterexample plus positive-witness replay.
@@ -258,3 +273,4 @@ Tension with "DON'T: Let the model author raw diffs or full rewrites for declara
 - [Proof or Hack? Hacks are Contagious, Intelligence is Less So (arXiv:2612.15466)](https://arxiv.org/abs/2612.15466)
 - [KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses (arXiv:2612.33911)](https://arxiv.org/abs/2612.33911)
 - [DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements? (arXiv:2612.37611)](https://arxiv.org/abs/2612.37611)
+- [Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls (arXiv:2612.46686)](https://arxiv.org/abs/2612.46686)

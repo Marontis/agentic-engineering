@@ -284,30 +284,13 @@ for gains. The
 
 ### DO: Stop self-evolution loops on sequential evidence, not a fixed round budget
 
-Fixed round budgets keep paying after proposals stop helping, and long
-runs can end by accepting a degenerate artifact that games the
-validation set. Watch proposal quality, not the incumbent's score: bet
-on per-item candidate-vs-incumbent outcomes against "expected gain is
-still at least ε", restart a bettor every round, stop when the best
-wealth crosses 1/δ_FA, and return the incumbent just before the
-estimated change point. The returned artifact still goes through "DO:
-Pass every self-modification through one acceptance gate" (above).
-Procedure:
-[`self-evolution-stopping-rule`](../skills/self-evolution-stopping-rule/SKILL.md).
+Fixed round budgets keep paying after proposals stop helping and can accept degenerate validation-gaming artifacts. Watch proposal quality rather than incumbent scores: bet on per-item candidate-vs-incumbent outcomes against expected gain $\ge \varepsilon$, restart a bettor each round, stop when max wealth crosses $1/\delta_{\mathrm{FA}}$, and pass the pre-changepoint incumbent through "DO: Pass every self-modification through one acceptance gate" (above). When improvement checks and deployment instead share one fixed total call budget $B$, cap improvement at `4%` of equal-priced calls $B$ rather than counting stalled rounds. Procedure: [`self-evolution-stopping-rule`](../skills/self-evolution-stopping-rule/SKILL.md).
 
-**Scope:** SkillOpt and GEPA; DeepSeek V4 Flash, Qwen3-32B, GPT-5.6
-Luna; SearchQA, GSM8K, OfficeQA, LiveMath, SpreadsheetBench; binary
-per-item outcomes; ε = 0.01, δ_FA = 0.05 (a false-alarm level, not the
-gate's noise margin δ); 40-round full budget in the main runs.
+**Scope:** `SkillOpt` and `GEPA` across `3` models and `5` benchmarks ($\varepsilon = 0.01, \delta_{\mathrm{FA}} = 0.05$, `40` rounds; `arXiv:2610.04756`); `823` prompt-optimizer, `GEPA`, and `HyperAgents` runs under shared call budgets $B \in [8{,}192,\ 262{,}144]$ (`arXiv:2612.45343`).
 
-**Evidence**: token savings of 48.4–91.6% on the three main benchmarks
-with unseen-test differences of +0.43, −0.80 and −1.16 pp (all 95% CIs
-include zero); SearchQA stopped at round 4 of 40. On LiveMath it
-alarmed at round 8, before the full run accepted an "always answer A"
-skill at round 16. It stayed silent on SpreadsheetBench, which kept
-improving (0.375 → 0.70 over 16 rounds).
+**Evidence**: Sequential betting saved `48.4–91.6%` of tokens (`+0.43`, `-0.80`, `-1.16` pp test diffs, 95% CIs include zero), stopping `LiveMath` at round `8` before round `16` accepted `"always answer A"` while letting `SpreadsheetBench` climb `0.375 -> 0.70`. Across `823` shared-budget runs (`arXiv:2612.45343`), stall counters carry `0.00` pp next-round signal and full runs spend `27%` of $B = 16{,}384$ for `-13%` net answers vs. no-improvement, whereas a `4%` share stays within `1%` of hindsight-optimal across `8K–262K` equal-priced calls (losing its lead under prompt-bloat token pricing).
 
-> Source: When Is Enough Enough in Self-Evolving LLM Systems? (arXiv:2610.04756)
+> Source: When Is Enough Enough in Self-Evolving LLM Systems? (arXiv:2610.04756); Constant Share: Compute-Optimal Recursive Self-Improvement (arXiv:2612.45343)
 
 ---
 
@@ -722,3 +705,4 @@ Over read-only operational APIs (`CMDB`, alarms, telemetry) that return `0` rows
 - [Beyond Outcome: Trajectory-Driven Prompt Optimization via Multi-Dimensional Rewards (arXiv:2612.18356)](https://arxiv.org/abs/2612.18356)
 - [Rewriting Their Own Rules: Verifier Signals and Specification Violations in Self-Improving LLM Agents (arXiv:2612.36177)](https://arxiv.org/abs/2612.36177)
 - [RIO: Recursively Self-Improving Cloud Operations Agent via Evolving Its Ontology (arXiv:2612.39831)](https://arxiv.org/abs/2612.39831)
+- [Constant Share: Compute-Optimal Recursive Self-Improvement (arXiv:2612.45343)](https://arxiv.org/abs/2612.45343)

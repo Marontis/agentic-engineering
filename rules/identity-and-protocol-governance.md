@@ -254,7 +254,22 @@ Long-term memory content is mutable information, not executable permission: summ
 
 ---
 
+### DO: Bind stateful authorization monitors to per-policy logical owners and compile continuity contracts
+
+Keying grant-wide budgets to runtime thread/session IDs fragments histories into false allows (`80/80` unsafe SDK commits; `1,152` `PersistAuthBench` false allows), while keying task-local IFC rules to `principal` couples histories into false denials (`200/280` shared-channel denials). Enforce per-policy ownership (`HistBound`):
+
+1. **Compile continuity contracts and domain invariants**: Declare $\mathcal{C}_P = (\mu_P, \Omega_P, \sigma_P, M_P, \rho_P, V_P)$ and verify $\Omega_P \Leftrightarrow_\Gamma \sigma_P$ and $\Omega_P \Leftrightarrow_\Gamma \kappa_P$ (`ACCEPT`/`REJECT`/`UNRESOLVED` in `17–37 μs`) over lifecycle-immutable relations plus family invariants $\Phi_{\mathrm{dom}}$ (`Grant` budgets, `Approval` consumption, `Task` local IFC; catching `160/160` contradictions and coherent `MasuGate C5` faults).
+2. **Reserve atomically and reconcile via receipts**: Bind retry-stable operation instances outside LLM handles or JSON-RPC IDs (`0/10` bypasses or duplicates), reserve multi-policy transitions in one DB transaction, finalize via provider receipts (`360/360` recoveries), hold unqueryable crashes in `DISPATCHED` up to $B_{\max}$, and fence stale versions (`480/480`). Procedure: [`policy-scoped-authorization-history-enforcement`](../skills/policy-scoped-authorization-history-enforcement/SKILL.md).
+
+**Scope:** `HistBound` across `45` policies, `16` OSS repos, `PersistAuthBench` (`2,304` episodes), `LangGraph`, `OpenAI Agents SDK`, stateless `MCP`, `AgentCore`/`MasuGate`, and `2` LLMs (`arXiv:2612.45906`).
+
+> Source: HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents (arXiv:2612.45906)
+
+---
+
 ## Related Skills
+
+- [`policy-scoped-authorization-history-enforcement`](../skills/policy-scoped-authorization-history-enforcement/SKILL.md) — Prevent stateful authorization history fragmentation and coupling across persistent agent sessions, worker handoffs, and stateless MCP transports by compiling per-policy continuity contracts and enforcing version-pinned mappings through transactional effect gates (`HistBound`).
 
 - [`memory-receipt-authorization-attenuation`](../skills/memory-receipt-authorization-attenuation/SKILL.md) — Separate informational long-term agent memory from executable tool-argument authority by compiling authenticated delegations into model-immutable control-plane receipts, attenuating scopes by source intersection across summarization and merging, cascading revocations, and mediating sensitive arguments with value-bound clarification recovery (`ATLAS-Scope`).
 - [`deontic-receipt-discharged-tool-authorization`](../skills/deontic-receipt-discharged-tool-authorization/SKILL.md) — Mediate every proposed agent tool call outside the LLM through a load-time-compiled deontic policy engine (`Permissions`, `Prohibitions`, `Obligations`, `Dispensations`) that separates cryptographic credential verification from policy-named issuer authority, consumes operation-digest approvals atomically before dispatch, and discharges follow-on obligations strictly via third-party signed receipts.
@@ -301,3 +316,4 @@ Long-term memory content is mutable information, not executable permission: summ
 - [ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security (arXiv:2612.25451)](https://arxiv.org/abs/2612.25451)
 - [Availability Is Not Authorization: Unauthorized Entitlement Consumption in Agentic Commerce (arXiv:2612.27733)](https://arxiv.org/abs/2612.27733)
 - [Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory (arXiv:2612.40629)](https://arxiv.org/abs/2612.40629)
+- [HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents (arXiv:2612.45906)](https://arxiv.org/abs/2612.45906)

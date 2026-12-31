@@ -167,17 +167,13 @@ the checkpoint actually ran (re-validate, don't trust the log), and
 
 ### DO: Sanitize all tool outputs before injecting into agent context
 
-Tool outputs (search results, API responses, web content) are a vector
-for covert indirect prompt injection.  An adversary can embed
-instructions in tool output that (1) hijack agent behavior AND (2)
-produce a normal-looking response so the user never notices.  Treat
-tool outputs as untrusted data: quarantine them in a marked section,
-never present them in the "user" role, and scan for instruction-like
-patterns (return anchors, user-framing attacks) before injection.
+Tool outputs (search results, API responses, web content) are a vector for covert indirect prompt injection where embedded instructions hijack actions while producing normal-looking replies. Quarantine tool outputs in marked data sections (never in the `user` role), scan for return anchors and user-framing cues, and pair sanitization or Dual-LLM helper channels with provenance-preserving fact retention and sink-level argument authorization rather than blind span deletion or length caps alone.
 
-**Scope:** Tool-using LLM agents processing untrusted external inputs inside OS/container sandboxes.
+**Scope:** Tool-using agents inside sandboxes (`arXiv:2608.30362`); `140` `AgentDojo` settings (`5` agents $\times$ `7` detect-then-remove sanitizers $\times$ `4` suites; `arXiv:2612.46389`); Dual-LLM budgeted helper channels (`25–1,000` chars across `3` models on `20` `AgentDojo` tasks; `arXiv:2612.41462`).
 
-> Source: Will the User Ever Know? Covert Indirect Prompt Injection (arXiv:2608.30362)
+**Evidence:** Placing mild triggers near task-critical facts turns detect-then-remove sanitizers into **removal-hijacking** primitives (`D2D`, `arXiv:2612.46389`), raising wrong-action or noncompletion rates by `>= 72 pp` in `>= 50%` of `140` settings (tightening thresholds cuts conventional IPI to `0%` on travel while raising removal hijacking to `100%` on directory). Capping a Dual-LLM helper reply to `100` chars cuts standard IPI to `0.4%` (`arXiv:2612.41462`), yet `10.0%` adaptive attacks and `16/22` shared-tool data-value substitutions still pass.
+
+> Source: Will the User Ever Know? Covert Indirect Prompt Injection (arXiv:2608.30362); Say More (or Less): Balancing Utility and Security in Dual LLM Prompt Injection Defenses (arXiv:2612.41462); Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents (arXiv:2612.46389)
 
 ---
 
@@ -811,3 +807,5 @@ Deleting an untrusted prompt span $[i, j)$ from visible text leaves two persiste
 - [Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection (arXiv:2612.15592)](https://arxiv.org/abs/2612.15592)
 - [ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security (arXiv:2612.25451)](https://arxiv.org/abs/2612.25451)
 - [Self-Persisting Prompt Injection and Suffix-Cache Staleness in Context Language Models (arXiv:2612.36131)](https://arxiv.org/abs/2612.36131)
+- [Say More (or Less): Balancing Utility and Security in Dual LLM Prompt Injection Defenses (arXiv:2612.41462)](https://arxiv.org/abs/2612.41462)
+- [Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents (arXiv:2612.46389)](https://arxiv.org/abs/2612.46389)
