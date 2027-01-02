@@ -273,7 +273,22 @@ Agents violate policies retained verbatim in compaction summaries (`8.8%–11.8%
 
 ---
 
+### DO: Co-pack unified-memory KV slabs and zero-swap sandbox cgroups via shrink-before-grow conservation, tier-specialized eviction, and write-on-evict disk spill
+
+On single-node unified-memory hosts (`TP=1`), replace static KV/sandbox DRAM splits and write-through disk mirrors with OS-level elasticity (`CoPack v0.0.2`):
+
+1. **Shrink-before-grow conservation**: Align Tier-2 `mmap`/`munmap` slabs (`256`/`512 MiB`) to KV chunk geometry, verify `memory.reclaim` or post-`munmap` `BudgetSHM v2` drops before peer growth ($M_{\mathrm{sb}}(t)+M_{\mathrm{T1}}+M_{\mathrm{T2,alloc}}(t)\le M_{\mathrm{total}}$; `0` OOMs in `16` traces, `3.0 <-> 17.0 GiB` in `4.2 s`), and strip `inactive_file` + `slab_reclaimable` ghost cache (`0.9–2.7 GiB`) in `cgroup v2` $M_{\mathrm{eff}}$.
+2. **Tier-specialized eviction, exclusive spill, and unpaced priority**: Pair Tier-1 `low_queue` with Tier-2 `auto_belady` (`-67.8%` evictions, `-40.6%` makespan), reap `PHASE_CLOSED` blocks (`0.25 s`) with write-on-evict `POSIX_FADV_DONTNEED` spill, and default `copackd` to `--max-inflight 0` (`32 -> 64` `60 s`-SLO density, `24.2 -> 2.16 s` [`11.2x`] `HIGH` p95, `-85.1%` to `-94.7%` NVMe writes), reserving WFQ/auto-pacing for `N >= 256` or non-priority engines ([`elastic-unified-memory-kv-sandbox-copacking`](../skills/elastic-unified-memory-kv-sandbox-copacking/SKILL.md)).
+
+**Scope:** Linux `DGX Spark` (`121 GiB`, `0 B` swap, `TP=1`) + `vLLM 0.35.0` across `7B FP8`, `32B FP8` (`+6.5%–11.3%` Tier-1/2 copy tax), and `Qwen2.5-VL-7B` (`arXiv:2612.47674`).
+
+> Source: Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets (arXiv:2612.47674)
+
+---
+
 ## Related Skills
+
+- [`elastic-unified-memory-kv-sandbox-copacking`](../skills/elastic-unified-memory-kv-sandbox-copacking/SKILL.md) — Co-pack local LLM KV caches and zero-swap OS agent sandboxes on single-node unified-memory hosts (`TP=1`) via geometry-aligned `mmap`/`munmap` slabs, shrink-before-grow `BudgetSHM v2` physical conservation, tier-specialized eviction (`low_queue` vs. `auto_belady`), proactive `PHASE_CLOSED` reaping with write-on-evict `POSIX_FADV_DONTNEED` spill, and unpaced-by-default priority admission (`CoPack v0.0.2`).
 
 - [`compaction-safe-rule-externalization-and-argument-enforcement`](../skills/compaction-safe-rule-externalization-and-argument-enforcement/SKILL.md) — Preserve and enforce user and organizational policy compliance across repeated agent context compactions via ID-matched call-result safe cuts, system-level rule externalization, provenance-indexed working memory, and action-queried archive argument verification (`Cyrene`).
 
@@ -330,3 +345,4 @@ Agents violate policies retained verbatim in compaction summaries (`8.8%–11.8%
 - [Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents (arXiv:2612.34363)](https://arxiv.org/abs/2612.34363)
 - [SMASH: Structured Memory from Agent Session Hypergraphs (arXiv:2612.38062)](https://arxiv.org/abs/2612.38062)
 - [Cyrene: Policy Compliance under Agent Context Compaction via Rule Externalization and Enforcement (arXiv:2612.42782)](https://arxiv.org/abs/2612.42782)
+- [Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets (arXiv:2612.47674)](https://arxiv.org/abs/2612.47674)

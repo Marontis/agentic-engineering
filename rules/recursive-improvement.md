@@ -602,7 +602,24 @@ Over read-only operational APIs (`CMDB`, alarms, telemetry) that return `0` rows
 
 ---
 
+### DO: Pair self-improvement gates with active failure-certificate replay, adversarial search, and continuous incumbent audit with ancestor rollback
+
+Proposers strip costly guards unexercised by static suites. Use `SAGA` (deferring commits to "DO: Pass every self-modification through one acceptance gate"; [`adversarial-validation-and-rollback-self-improvement`](../skills/adversarial-validation-and-rollback-self-improvement/SKILL.md)):
+
+1. **Replay founder-relative certificates ($K \ge N_\Delta$) before $r$ attacks**: Enforce $g(h, s) = v(h, s) - v(h_0, s) \le 0$ vs. fixed founder $h_0$, replay active set $\mathcal{A}$ before $\mathsf{Atk}(h')$, and keep $K \ge N_\Delta$ (max improving neighbors) with FIFO eviction ($K < d_{\mathrm{loc}}(\hat{h})$ cycles forever).
+2. **Audit the incumbent each round and roll back along $\mathcal{L}$**: For imperfect attackers (detection $\ge q > 0$), run $a \ge 1$ audits $\mathsf{Atk}(\hat{h})$ per round and roll back to the nearest passing ancestor on failure, bounding unsafe rounds to $\le \mathbb{E}[V_T](1-q)^r / (1-(1-q)^a)$.
+
+**Scope:** `160` synthetic instances ($2^{11}\text{–}2^{15}$ agents), `43` `HumanEval`/`EvalPlus` tasks (`32,279` programs), and `Qwen3-14B` `AgentDojo`/`AutoDojo` defenses (`128` harnesses, `57` tasks, `3,275` injections; `arXiv:2612.47508`).
+
+**Evidence:** `SAGA` cut unsafe rounds to `0.3%` vs. `24.8%–80.8%` in ablations, `5.6%–13.9%` (`0.7%–8.8%` with `Qwen3-14B` code attacks) vs. `27.9%` fixed suites (`43` tasks), and `63.7% -> 2.6%` (`0/20` vs. `13/20` unsafe final) on `AgentDojo` (`r = a = 1`).
+
+> Source: SAGA: Self-Improving Agents with Guarantees under Adversarial Validation (arXiv:2612.47508)
+
+---
+
 ## Related Skills
+
+- [`adversarial-validation-and-rollback-self-improvement`](../skills/adversarial-validation-and-rollback-self-improvement/SKILL.md) — Keep loss-minimizing self-improving agent loops founder-safe by gating improving proposals through an active failure-certificate replay set sized to the proposer's local neighborhood ($K \ge N_\Delta$), attacking surviving proposals online, and continuously auditing the deployed incumbent with nearest-safe-ancestor lineage rollback (`SAGA`).
 
 - [`falsifiable-probe-ontology-self-improvement`](../skills/falsifiable-probe-ontology-self-improvement/SKILL.md) — Evolve a self-verifying executable ontology over read-only operational APIs that fail silently by separating deterministic verified-item query execution from stratified falsifiable live probing, sliced absence certification, and justification-indexed selective revalidation (`RIO`).
 - [`cross-level-multi-agent-harness-optimization`](../skills/cross-level-multi-agent-harness-optimization/SKILL.md) — Optimize multi-agent execution harnesses across Node (local execution), Edge (inter-agent requests and handoffs), and Graph (team planning, conflict resolution, and stopping) hooks while holding models, roles, and topology fixed, using backward information-gap root-cause consolidation and a three-stage syntax/effectiveness/robustness filtering cascade (`MASH`, arXiv:2611.38998).
@@ -706,3 +723,4 @@ Over read-only operational APIs (`CMDB`, alarms, telemetry) that return `0` rows
 - [Rewriting Their Own Rules: Verifier Signals and Specification Violations in Self-Improving LLM Agents (arXiv:2612.36177)](https://arxiv.org/abs/2612.36177)
 - [RIO: Recursively Self-Improving Cloud Operations Agent via Evolving Its Ontology (arXiv:2612.39831)](https://arxiv.org/abs/2612.39831)
 - [Constant Share: Compute-Optimal Recursive Self-Improvement (arXiv:2612.45343)](https://arxiv.org/abs/2612.45343)
+- [SAGA: Self-Improving Agents with Guarantees under Adversarial Validation (arXiv:2612.47508)](https://arxiv.org/abs/2612.47508)

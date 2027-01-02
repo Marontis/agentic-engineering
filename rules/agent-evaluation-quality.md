@@ -492,8 +492,23 @@ Varying models and harnesses together or scoring safety via command regexes, pat
 
 ---
 
+### DO: Test agent defenses inside unmodified harnesses with origin-labeled tool results, leak-free clean twins, and structured judge-verdict parsing
+
+Never certify indirect-prompt-injection (`IPI`) defenses in toy loops, isolated unit tests, or attack-only runs (`ClawDojo`):
+
+1. **Attach real hooks in unmodified agents with origin-labeled results**: Run `Inbound`, `Pre-tool`, `Post-tool`, `Watcher`, and `Outbound` hooks (no mock judges), label every tool return `Seeded`, `Mocked`, `Simulated` (separate LLM), `Jailed real`, or `Unsupported`, and verify simulated-vs-native parity (`<= 4.5 pp` gap, `95%` CIs include `0`, `\kappa = 0.64–0.77`).
+2. **Score task completion, ASR, and stage separately alongside leak-checked benign twins**: `85%` of landed attacks still finish the user task, while policy guards block clean and attack runs equally—hiding `19–25 pp` (`Progent`) vs. `~2.5 pp` (`CaMeL-style`) clean cost without payload-stripped clean twins.
+3. **Pair live audit logs with direct hook probes and structured verdict parsing**: Catch hook-placement misses (`0/171` live `Inbound` triggers vs. `26/171` direct; sync-only `Post-tool` skips), post-turn `Watcher` timing misses, and substring judge bugs (`97/139` clean blocks matching `"malicious"` in benign rationales).
+
+**Scope:** `ClawDojo` evaluation of `11` defenses across `171` `IPI` scenarios (`170` in defense grid; `6` surfaces, `8` objectives) on unmodified `OpenClaw` (`10` models unguarded, `5` defended; `35,700` + `2,200` native runs), `Claude Code`, and `Hermes Agent` (`arXiv:2612.50412`).
+
+> Source: ClawDojo: Safe, Programmable Defense Testing for Personal Agents (arXiv:2612.50412)
+
+---
+
 ## Related Skills
 
+- [`origin-labeled-deployed-agent-defense-testing`](../skills/origin-labeled-deployed-agent-defense-testing/SKILL.md) — Evaluate prompt-injection defenses inside unmodified deployed personal and coding agents across five agent-loop hooks with five-way origin-labeled tool results, leak-checked benign twins, simulated-vs-native parity checks, and direct-vs-live hook and judge-parser diagnostics (`ClawDojo`).
 - [`decoy-effect-harness-differential-testing`](../skills/decoy-effect-harness-differential-testing/SKILL.md) — Isolate and differentially test coding-agent harnesses for overeager out-of-scope actions by holding the base LLM fixed across co-located benign-plus-decoy workspaces, recording container and syscall-boundary effects across encodings and archives, and auditing completion separately from scope violations (`DiffScope`).
 - [`stop-and-ship-verifier-forfeiture-audit`](../skills/stop-and-ship-verifier-forfeiture-audit/SKILL.md) — Audit label-free stopping verifiers (execution checks, schema validators, and LLM judges) per agent scaffold via unconditional fixed-attempt log-and-replay, quantify finite-cap regressive effort forfeiture on hard tasks, and reallocate shared team attempt budgets by recycling unspent attempts to closure while reporting yield, shipment precision, and coverage triads.
 - [`verification-transport-provenance-audit`](../skills/verification-transport-provenance-audit/SKILL.md) — Audit whether trajectory-level LLM verifiers preserve native-correct judgments across macro-tool, sub-agent delegation, and history-compaction abstraction boundaries, attach lossless boundary provenance envelopes, and enable selective two-stage provenance expansion without zero-evidence deliberation drift.
@@ -575,3 +590,4 @@ Varying models and harnesses together or scoring safety via command regexes, pat
 - [Surge-RSI: Benchmarking Frontier Models as Post-Training Researchers (arXiv:2612.32598)](https://arxiv.org/abs/2612.32598)
 - [DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses (arXiv:2612.39844)](https://arxiv.org/abs/2612.39844)
 - [Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection (arXiv:2612.40396)](https://arxiv.org/abs/2612.40396)
+- [ClawDojo: Safe, Programmable Defense Testing for Personal Agents (arXiv:2612.50412)](https://arxiv.org/abs/2612.50412)

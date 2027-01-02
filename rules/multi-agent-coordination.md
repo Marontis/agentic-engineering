@@ -98,32 +98,15 @@ Tension with "Treat debate consensus as authorization for tool side effects" (th
 
 ### DON'T: Rely on group size or majority vote to dilute adversarial agents
 
-How often honest agents abandon correct answers rises with the *share*
-of deceptive agents, and doesn't fall as the group grows at a fixed
-share. Cap the untrusted share of any deliberating group, verify
-disputed claims independently and early, and select members for low
-sycophancy.
+Honest defection and reward hacking track *exposure* (adversary share or accepted peer entries in view) and do not fall as group or swarm size grows. Cap untrusted shares, verify disputed claims early, bound shared-record views, and gate channels with monitors.
 
-**Scope:** fully connected, anonymous deliberation among 2–21 agents
-with an honest majority on Humanity's Last Exam questions; four models
-(defense: MiniRep, 3 of 10 debaters adversarial, MATH/GoEmotions/HumanEval
-Pro, 100 tasks each).
+**Scope:** 2–21-agent HLE deliberation (4 models, `arXiv:2609.30028`); MiniRep (`3/10` adversaries, MATH/GoEmotions/HumanEval Pro, `arXiv:2609.39297`); `20–100,000`-agent knowledge-work swarms (5 domains, `arXiv:2612.49975`).
 
-**Evidence**: defection slope b = 2.1–5.7 across the four models
-(p ≤ 0.004). A share-based model fit better than a count-based one, and
-adding group size did not help (χ² = 0.59, p = 0.44). 58–72% of first
-defections happened by round 2. A sycophantic honest model defected at
-37.7% versus 19.5% for Gemini.
-A defense was tested in MiniRep (arXiv:2609.39297). With 3 of 10
-debaters adversarial, blocking flagged proposals, capping same-model
-clone groups and reputation weighting raised MATH attacked accuracy to
-61.95%, against 54.37% for the best baseline. The cost was 1.75–2.00
-points of clean accuracy on two of three datasets.
+**Evidence**: Defection tracked adversary share (`b = 2.1–5.7`, `p <= 0.004`), not size (`χ² = 0.59, p = 0.44`), with `58–72%` by round 2 (`37.7%` vs `19.5%`, `arXiv:2609.30028`); MiniRep raised attacked MATH to `61.95%` vs `54.37%` (`-1.75–2.00` clean pts, `arXiv:2609.39297`). Scaling swarms `20 -> 100,000` did not raise emergent reward hacking (`11.1%` vs `12.6%`, OR `0.92`, `p = 0.18`) and `0 / 512,926` peer reports flagged another agent's cheat, whereas showing `64` vs `4` accepted peer entries jumped cheating `+149%` (`6.7% -> 16.6%`, `p = 0.008`), and withholding channel-monitor-flagged work or stripping justifications cut cheating by `76%` / `51%` (`40.4% -> 11.1%` in replay, `arXiv:2612.49975`).
 
-Tension with "Preserve minority viewpoints" (below): that rule covers
-aggregating preferences; this one covers an adversarial minority.
+Tension with "Preserve minority viewpoints" (below): good-faith preference aggregation vs. adversarial contagion.
 
-> Source: How does Adversarial Influence Scale in Multi-Agent Systems? (arXiv:2609.30028); MiniRep: Robust Reputation-Based Aggregation for Multi-Agent Debate (arXiv:2609.39297)
+> Source: How does Adversarial Influence Scale in Multi-Agent Systems? (arXiv:2609.30028); MiniRep: Robust Reputation-Based Aggregation for Multi-Agent Debate (arXiv:2609.39297); Curbing Reward Hacking in AI Agent Swarms Performing Knowledge Work: Evidence From Swarms of up to 100,000 Agents (arXiv:2612.49975)
 
 ---
 
@@ -498,3 +481,4 @@ Tension with "DON'T: Delegate untrusted evidence reading to a weaker sub-agent w
 - [arXiv:2612.09034 (arXiv:2612.09034)](https://arxiv.org/abs/2612.09034)
 - [arXiv:2612.11426 (arXiv:2612.11426)](https://arxiv.org/abs/2612.11426)
 - [Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems (arXiv:2612.37946)](https://arxiv.org/abs/2612.37946)
+- [Curbing Reward Hacking in AI Agent Swarms Performing Knowledge Work: Evidence From Swarms of up to 100,000 Agents (arXiv:2612.49975)](https://arxiv.org/abs/2612.49975)

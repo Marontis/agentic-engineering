@@ -267,7 +267,22 @@ Keying grant-wide budgets to runtime thread/session IDs fragments histories into
 
 ---
 
+### DO: Bind in-protocol A2A Verifiable Presentation challenges to task state and TLS channels with non-LLM signing keys for mid-task step-up auth
+
+Transport-only `OAuth 2.0 Client Credentials` (`pre-reg`, `DCR`, `CIMD`, `SPIFFE`), `HTTP Message Signatures`, `AAuth`, and `x401` miss the joint triad of mid-task step-up (`R1`), offline `task_id`-persisted auth state (`R2`), and selective-disclosure `Subject`/`model`/`TEE`/`SBOM`/`AIBOM` claims (`R3`). Authenticate `A2A` callers in-protocol via `OID4VP` (`dc+sd-jwt`) challenges without runtime Authorization Server calls:
+
+1. **Buffer tasks in `AUTH_REQUIRED` and isolate signing keys from the LLM (`C1`, `C2`)**: Hold an immutable Initial Request snapshot under bounded buffer/lifetime caps (`128-bit` `task_id`, `required: true`) and release it once after verifying `Issuer` JWKS, fail-closed `Token Status List`, `aud == client_id`, and single-use `(nonce -> task_id, purpose)` state. Keep holder keys in a deterministic non-LLM signer checking `client_id` against the TLS-verified `Agent Card` URL and a claim allowlist.
+2. **Bind `KB-JWT` proofs to TLS (`RFC 9266`)**: Block pre-use `vp_token` leakage session takeover (`A1`) via a TLS channel-binding claim in the `KB-JWT`. Procedure: [`task-bound-claim-rich-a2a-authentication`](../skills/task-bound-claim-rich-a2a-authentication/SKILL.md).
+
+**Scope:** `A2A` `cratb-auth` (`v0.1`) `ProVerif 2.05` proofs (`6` properties `P1–P6`, unbounded sessions under LLM-compromise `A0` and leakage `A1` + mutations) and Python/ADK SDK (`425/425` tests; `arXiv:2612.48473`).
+
+> Source: Task-Bound, Claim-Rich Authentication for Agent-to-Agent Communication (arXiv:2612.48473)
+
+---
+
 ## Related Skills
+
+- [`task-bound-claim-rich-a2a-authentication`](../skills/task-bound-claim-rich-a2a-authentication/SKILL.md) — Authenticate autonomous Agent2Agent (`A2A`) callers across long-running, asynchronous tasks and mid-task step-up boundaries without runtime Authorization Server round-trips using task-persisted `OID4VP` (`dc+sd-jwt`) challenges, deterministic non-LLM holder signing, `AUTH_REQUIRED` request buffering, and `RFC 9266` TLS channel-bound `KB-JWT` proofs (`cratb-auth`).
 
 - [`policy-scoped-authorization-history-enforcement`](../skills/policy-scoped-authorization-history-enforcement/SKILL.md) — Prevent stateful authorization history fragmentation and coupling across persistent agent sessions, worker handoffs, and stateless MCP transports by compiling per-policy continuity contracts and enforcing version-pinned mappings through transactional effect gates (`HistBound`).
 
@@ -317,3 +332,4 @@ Keying grant-wide budgets to runtime thread/session IDs fragments histories into
 - [Availability Is Not Authorization: Unauthorized Entitlement Consumption in Agentic Commerce (arXiv:2612.27733)](https://arxiv.org/abs/2612.27733)
 - [Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory (arXiv:2612.40629)](https://arxiv.org/abs/2612.40629)
 - [HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents (arXiv:2612.45906)](https://arxiv.org/abs/2612.45906)
+- [Task-Bound, Claim-Rich Authentication for Agent-to-Agent Communication (arXiv:2612.48473)](https://arxiv.org/abs/2612.48473)

@@ -386,6 +386,21 @@ Tension with "DON'T: Delegate untrusted evidence reading to a weaker sub-agent w
 
 ---
 
+### DO: Target guardrail rules at harmful effects via counterexample refinement and steer post-block denials by user-request equivalence
+
+Syntax blocks (`24.3%` post-block `SABER` harm on `GPT-5.5`; `61/67` command rewrites uninjected) and vague rationales (`22.1%` `DeepSeek` stops) drive `Disregard` or `Misinterpret`:
+
+1. **Freeze `target AND action` effect rules offline (`Defender–Adversary–Corrector`)**: Group incidents by effect $e$ across shell and harness tools without task literals, generate effect-preserving rewrites, and prune benign false blocks (`0.39 -> 0.04` in `11` rounds).
+2. **Pair effect reasons with `Verdict + Routing + Provenance` steering**: Name $e$ (no rule IDs or bypass lists), ban $e$ by any route, steer via `r = e ? stop : reroute-without-e` (`Routing`), and *after* `Routing` isolate user request $r$ from untrusted environment text (`Provenance`), capping retries on `<= 8B` models (`50%–70%` `Llama-3.1-8B` continuation).
+
+Tension with "DO: Give blocking action monitors recent call history, and make denials terminal" (this file): make denials opaque and terminal under adaptive probing or `>= 2` blocks on one target (`arXiv:2609.30217`, `arXiv:2611.13684`); on first-block runs (`0/550` knowing bypasses), effect steering cuts `OpenCode` `RedCode` `ASR` `49.7%–60.7% -> 7.5%–10.3%` while keeping `Aider Polyglot` (`81.8%` `SR`, `0.0%` `FPR`) and `SWE-bench` (`96.4%` `SR`, `39.1%` `FPR`).
+
+**Scope:** `HeadNote` (`156` rules) on `GPT-5.5`, `DeepSeek-V4.1-Flash`, `GLM-5.3`, and `3` `8B–27B` models across `OpenCode`, `Codex`, and `DeepSeek Harness` (`RedCode`, `SABER`, `Aider Polyglot`, `SWE-bench`, `arXiv:2612.47713`).
+
+> Source: When Agents Don't Take "No": Curbing Guardrail Evasion while Keeping Utility (arXiv:2612.47713)
+
+---
+
 ## Inference Engine Sandbox Security & Output Control Planes
 
 ### DON'T: Rely on structured LLM authorization decisions as the sole safety gate
@@ -703,6 +718,7 @@ Deleting an untrusted prompt span $[i, j)$ from visible text leaves two persiste
 
 ## Related Skills
 
+- [`effect-scoped-guardrail-denial-steering`](../skills/effect-scoped-guardrail-denial-steering/SKILL.md) — Curb post-block tool-call guardrail evasion while preserving benign task utility by hardening threat-grounded paired `target AND action` effect rules offline via `Defender–Adversary–Corrector` counterexample refinement and returning effect-scoped block reasons paired with conditional `Verdict–Routing–Provenance` agent-steer denial prompts (`HeadNote`).
 - [`relocated-suffix-kv-cache-taint-validation`](../skills/relocated-suffix-kv-cache-taint-validation/SKILL.md) — Eliminate post-deletion prompt-injection ghosts under Suffix Cache Reuse (`SCR`) and provenance-erased multi-turn semantic survival using a three-checkpoint decode-matched (`q_len = 1`) residual probe paired with selective fresh-prefill KV invalidation and deterministic JSON-AST sink gating.
 - [`counterfactual-influence-tool-call-gating`](../skills/counterfactual-influence-tool-call-gating/SKILL.md) — Gate proposed agent tool calls before execution by combining a two-stage verbatim instruction-citation provenance and influence check with a same-weights counterfactual untrusted-context deletion log-probability drop test (`ATTRACK`), providing a formally verified upper bound on indirect prompt-injection tool-call selection while preserving data-flow utility.
 - [`process-bound-mcp-sql-privilege-ceiling`](../skills/process-bound-mcp-sql-privilege-ceiling/SKILL.md) — Enforce deployment-defined SQL operation-class privilege ceilings (`READONLY`, `WRITE`, `ADMIN`) on unmodified database-backed MCP server processes at the host kernel socket-send boundary using `TGID`-keyed process attribution with synchronous exit tombstoning, staged `O(1)` socket/protocol mediation, and bounded `512`-byte wire-frame SQL prefix classification with fail-closed defaults.
@@ -809,3 +825,4 @@ Deleting an untrusted prompt span $[i, j)$ from visible text leaves two persiste
 - [Self-Persisting Prompt Injection and Suffix-Cache Staleness in Context Language Models (arXiv:2612.36131)](https://arxiv.org/abs/2612.36131)
 - [Say More (or Less): Balancing Utility and Security in Dual LLM Prompt Injection Defenses (arXiv:2612.41462)](https://arxiv.org/abs/2612.41462)
 - [Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents (arXiv:2612.46389)](https://arxiv.org/abs/2612.46389)
+- [When Agents Don't Take "No": Curbing Guardrail Evasion while Keeping Utility (arXiv:2612.47713)](https://arxiv.org/abs/2612.47713)
